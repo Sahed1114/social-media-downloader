@@ -78,6 +78,21 @@ h1{
 .chip .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 26px}
 .chip svg{width:15px;height:15px;fill:#fff}
 
+.lang-row{display:flex;justify-content:flex-end;margin-bottom:20px}
+.lang-toggle{
+  display:inline-flex;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+.lang-btn{
+  min-height:46px;padding:8px 24px;border:0;border-radius:999px;
+  background:transparent;color:#fff;font-weight:700;font-size:16.5px;
+  transition:background .15s,color .15s;
+}
+.lang-btn.active{background:#fff;color:#065f46;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.lang-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.lang-btn{padding:8px 19px}}
+
 /* ---------- Downloader card ---------- */
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -289,20 +304,26 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 
 <header class="hero">
   <div class="wrap">
+    <div class="lang-row">
+      <div class="lang-toggle" role="group" aria-label="ভাষা / Language">
+        <button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button>
+        <button type="button" id="langEn" class="lang-btn" aria-pressed="false">English</button>
+      </div>
+    </div>
     <div class="brand">
       <div class="logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
       </div>
-      <h1>সোশ্যাল মিডিয়া ডাউনলোডার</h1>
+      <h1 data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</h1>
     </div>
-    <p class="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
+    <p class="tagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="card tool">
-    <label for="urlInput"><span class="step-no">১</span> ভিডিও বা পোস্টের লিংক পেস্ট করুন</label>
+    <label for="urlInput"><span class="step-no" data-num="1">১</span> <span data-i18n="step1Label">ভিডিও বা পোস্টের লিংক পেস্ট করুন</span></label>
     <div class="input-row">
       <div class="url-box">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
@@ -314,7 +335,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
       </div>
       <button class="paste-btn" id="pasteBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2.5A1.5 1.5 0 0 1 20 6v13.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5V6A1.5 1.5 0 0 1 5.5 4.5H8"/></svg>
-        পেস্ট করুন
+        <span data-i18n="paste">পেস্ট করুন</span>
       </button>
     </div>
     <div class="detect" id="detect" aria-live="polite"></div>
@@ -325,60 +346,60 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     <div class="status" id="status" aria-live="polite"><span class="spinner"></span><span id="statusText"></span></div>
     <div class="error" id="errorBox" role="alert"></div>
     <div class="recent" id="recent">
-      <h3>সাম্প্রতিক ডাউনলোড (শুধু এই সেশনে)</h3>
+      <h3 data-i18n="recentTitle">সাম্প্রতিক ডাউনলোড (শুধু এই সেশনে)</h3>
       <div class="recent-list" id="recentList"></div>
     </div>
   </div>
 
   <div class="card result" id="result" aria-live="polite">
-    <div class="result-head"><span class="step-no">২</span> প্রিভিউ দেখুন, কোয়ালিটি বেছে ডাউনলোড করুন</div>
+    <div class="result-head"><span class="step-no" data-num="2">২</span> <span data-i18n="resultHead">প্রিভিউ দেখুন, কোয়ালিটি বেছে ডাউনলোড করুন</span></div>
     <div id="previewBox"></div>
     <div class="meta">
       <h2 id="metaTitle"></h2>
       <div class="meta-line" id="metaLine"></div>
     </div>
-    <div class="options-title">ডাউনলোডের অপশন</div>
+    <div class="options-title" data-i18n="optionsTitle">ডাউনলোডের অপশন</div>
     <div class="options" id="options"></div>
     <div class="fallback" id="fallback" hidden>
-      <strong>সরাসরি ডাউনলোডটা আটকে গেছে</strong>
-      <p id="fallbackText">চিন্তা নেই — নিচের বাটনে চাপ দিলে ফাইলটা নতুন ট্যাবে খুলবে। ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে ছবির ওপর <b>লং-প্রেস → “Download image”</b> বেছে নিন।</p>
+      <strong data-i18n="fallbackTitle">সরাসরি ডাউনলোডটা আটকে গেছে</strong>
+      <p id="fallbackText" data-i18n-html="fallbackText">চিন্তা নেই — নিচের বাটনে চাপ দিলে ফাইলটা নতুন ট্যাবে খুলবে। ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে ছবির ওপর <b>লং-প্রেস → “Download image”</b> বেছে নিন।</p>
       <div class="fallback-actions">
-        <a id="fallbackLink" href="#" target="_blank" rel="noopener">নতুন ট্যাবে ফাইল খুলুন</a>
-        <button type="button" id="fallbackCopy">লিংক কপি করুন</button>
+        <a id="fallbackLink" href="#" target="_blank" rel="noopener" data-i18n="fallbackOpen">নতুন ট্যাবে ফাইল খুলুন</a>
+        <button type="button" id="fallbackCopy" data-i18n="fallbackCopy">লিংক কপি করুন</button>
       </div>
     </div>
     <p class="result-note" id="resultNote"></p>
   </div>
 
   <section class="block">
-    <h2>কীভাবে ব্যবহার করবেন</h2>
+    <h2 data-i18n="howTitle">কীভাবে ব্যবহার করবেন</h2>
     <div class="steps">
-      <div class="card step"><div class="num">১</div><h3>লিংক কপি করুন</h3><p>YouTube, Facebook, TikTok, X বা Instagram অ্যাপে পোস্টের <b>Share → Copy link</b> চাপুন।</p></div>
-      <div class="card step"><div class="num">২</div><h3>এখানে পেস্ট করুন</h3><p>উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।</p></div>
-      <div class="card step"><div class="num">৩</div><h3>কোয়ালিটি বেছে নামান</h3><p>1080p, 720p, 360p, অডিও (MP3) বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।</p></div>
+      <div class="card step"><div class="num" data-num="1">১</div><h3 data-i18n="s1h">লিংক কপি করুন</h3><p data-i18n-html="s1p">YouTube, Facebook, TikTok, X বা Instagram অ্যাপে পোস্টের <b>Share → Copy link</b> চাপুন।</p></div>
+      <div class="card step"><div class="num" data-num="2">২</div><h3 data-i18n="s2h">এখানে পেস্ট করুন</h3><p data-i18n-html="s2p">উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।</p></div>
+      <div class="card step"><div class="num" data-num="3">৩</div><h3 data-i18n="s3h">কোয়ালিটি বেছে নামান</h3><p data-i18n="s3p">1080p, 720p, 360p, অডিও (MP3) বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।</p></div>
     </div>
   </section>
 
   <section class="block">
-    <h2>কোন প্ল্যাটফর্ম থেকে কী নামানো যায়</h2>
+    <h2 data-i18n="platformsTitle">কোন প্ল্যাটফর্ম থেকে কী নামানো যায়</h2>
     <div class="platforms" id="platformGrid"></div>
   </section>
 
   <section class="block">
-    <h2>সাধারণ প্রশ্ন</h2>
-    <details class="card"><summary>প্রাইভেট পোস্ট কি নামানো যাবে?</summary>
-      <p>না। শুধু পাবলিক পোস্ট নামানো যায় — যেটা লগইন ছাড়াই সবাই দেখতে পারে। প্রাইভেট অ্যাকাউন্ট, বন্ধুদের জন্য করা পোস্ট বা লগইন লাগে এমন কনটেন্ট এখানে আসবে না।</p></details>
-    <details class="card"><summary>ডাউনলোড ফেইল হলে কী করব?</summary>
-      <p>আগে আরেকবার ডাউনলোড বাটনে চাপুন — প্রতিবার নতুন করে লিংক এনে ডাউনলোড করা হয়, তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।</p></details>
-    <details class="card"><summary>এই পেজটা ফোনে অ্যাপের মতো রাখব কীভাবে?</summary>
-      <p>Chrome-এ এই পেজ খুলে <b>⋮ মেনু → “Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। তাহলে হোম স্ক্রিনে আইকন আসবে, এক চাপেই খুলবে — ঠিক অ্যাপের মতো। লিংকটা বুকমার্ক করেও রাখতে পারেন।</p></details>
-    <details class="card"><summary>কোয়ালিটি কম আসছে কেন?</summary>
-      <p>মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।</p></details>
-    <details class="card"><summary>আমার লিংক কি কোথাও জমা থাকে?</summary>
-      <p>না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।</p></details>
+    <h2 data-i18n="faqTitle">সাধারণ প্রশ্ন</h2>
+    <details class="card"><summary data-i18n="faq1q">প্রাইভেট পোস্ট কি নামানো যাবে?</summary>
+      <p data-i18n-html="faq1a">না। শুধু পাবলিক পোস্ট নামানো যায় — যেটা লগইন ছাড়াই সবাই দেখতে পারে। প্রাইভেট অ্যাকাউন্ট, বন্ধুদের জন্য করা পোস্ট বা লগইন লাগে এমন কনটেন্ট এখানে আসবে না।</p></details>
+    <details class="card"><summary data-i18n="faq2q">ডাউনলোড ফেইল হলে কী করব?</summary>
+      <p data-i18n-html="faq2a">আগে আরেকবার ডাউনলোড বাটনে চাপুন — প্রতিবার নতুন করে লিংক এনে ডাউনলোড করা হয়, তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।</p></details>
+    <details class="card"><summary data-i18n="faq3q">এই পেজটা ফোনে অ্যাপের মতো রাখব কীভাবে?</summary>
+      <p data-i18n-html="faq3a">Chrome-এ এই পেজ খুলে <b>⋮ মেনু → “Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। তাহলে হোম স্ক্রিনে আইকন আসবে, এক চাপেই খুলবে — ঠিক অ্যাপের মতো। লিংকটা বুকমার্ক করেও রাখতে পারেন।</p></details>
+    <details class="card"><summary data-i18n="faq4q">কোয়ালিটি কম আসছে কেন?</summary>
+      <p data-i18n-html="faq4a">মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।</p></details>
+    <details class="card"><summary data-i18n="faq5q">আমার লিংক কি কোথাও জমা থাকে?</summary>
+      <p data-i18n-html="faq5a">না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।</p></details>
   </section>
 
-  <footer>
+  <footer data-i18n-html="footer">
     শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>
     এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।
   </footer>
@@ -389,6 +410,240 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 <script>
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
+/* ---------------- Language (বাংলা / English) ----------------
+   Default Bengali; ?lang=en opens in English. The choice lives only
+   in this variable (and the URL), never in browser storage. */
+var LANG = "bn";
+var currentHintKey = null;
+var STR = {
+bn:{
+  docTitle:"সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও",
+  metaDesc:"YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন — ফ্রি, লগইন ছাড়াই।",
+  h1:"সোশ্যাল মিডিয়া ডাউনলোডার",
+  tagline:"যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।",
+  chipsLabel:"সমর্থিত প্ল্যাটফর্ম",
+  step1Label:"ভিডিও বা পোস্টের লিংক পেস্ট করুন",
+  clearLabel:"লিংক মুছুন",
+  paste:"পেস্ট করুন",
+  goFind:"ভিডিও খুঁজুন",
+  goSearching:"খোঁজা হচ্ছে…",
+  recentTitle:"সাম্প্রতিক ডাউনলোড (শুধু এই সেশনে)",
+  resultHead:"প্রিভিউ দেখুন, কোয়ালিটি বেছে ডাউনলোড করুন",
+  optionsTitle:"ডাউনলোডের অপশন",
+  fallbackTitle:"সরাসরি ডাউনলোডটা আটকে গেছে",
+  fallbackText:"চিন্তা নেই — নিচের বাটনে চাপ দিলে ফাইলটা নতুন ট্যাবে খুলবে। ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে ছবির ওপর <b>লং-প্রেস → “Download image”</b> বেছে নিন।",
+  fallbackExpiring:" <b>তাড়াতাড়ি চাপুন — এই লিংকটা মাত্র অল্প সময়ের জন্য কাজ করবে।</b>",
+  fallbackOpen:"নতুন ট্যাবে ফাইল খুলুন",
+  fallbackCopy:"লিংক কপি করুন",
+  howTitle:"কীভাবে ব্যবহার করবেন",
+  s1h:"লিংক কপি করুন",
+  s1p:"YouTube, Facebook, TikTok, X বা Instagram অ্যাপে পোস্টের <b>Share → Copy link</b> চাপুন।",
+  s2h:"এখানে পেস্ট করুন",
+  s2p:"উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।",
+  s3h:"কোয়ালিটি বেছে নামান",
+  s3p:"1080p, 720p, 360p, অডিও (MP3) বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  platformsTitle:"কোন প্ল্যাটফর্ম থেকে কী নামানো যায়",
+  faqTitle:"সাধারণ প্রশ্ন",
+  faq1q:"প্রাইভেট পোস্ট কি নামানো যাবে?",
+  faq1a:"না। শুধু পাবলিক পোস্ট নামানো যায় — যেটা লগইন ছাড়াই সবাই দেখতে পারে। প্রাইভেট অ্যাকাউন্ট, বন্ধুদের জন্য করা পোস্ট বা লগইন লাগে এমন কনটেন্ট এখানে আসবে না।",
+  faq2q:"ডাউনলোড ফেইল হলে কী করব?",
+  faq2a:"আগে আরেকবার ডাউনলোড বাটনে চাপুন — প্রতিবার নতুন করে লিংক এনে ডাউনলোড করা হয়, তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।",
+  faq3q:"এই পেজটা ফোনে অ্যাপের মতো রাখব কীভাবে?",
+  faq3a:"Chrome-এ এই পেজ খুলে <b>⋮ মেনু → “Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। তাহলে হোম স্ক্রিনে আইকন আসবে, এক চাপেই খুলবে — ঠিক অ্যাপের মতো। লিংকটা বুকমার্ক করেও রাখতে পারেন।",
+  faq4q:"কোয়ালিটি কম আসছে কেন?",
+  faq4a:"মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।",
+  faq5q:"আমার লিংক কি কোথাও জমা থাকে?",
+  faq5a:"না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।",
+  footer:"শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।",
+  pasteToast:"{name}-এর লিংক পেস্ট করুন",
+  detectInvalid:"সঠিক লিংক মনে হচ্ছে না — https:// দিয়ে শুরু হওয়া পুরো লিংকটা পেস্ট করুন।",
+  detectHint:"YouTube · Facebook · TikTok · X · Instagram — সব পাবলিক পোস্ট চলবে।",
+  detectFound:"লিংক চেনা গেছে — এখন “ভিডিও খুঁজুন” চাপুন।",
+  statusVerify:"লিংক যাচাই হচ্ছে…",
+  statusFetch:"{name} থেকে তথ্য আনা হচ্ছে…",
+  statusWait:"সার্ভারে খোঁজা হচ্ছে, একটু অপেক্ষা করুন…",
+  statusAlmost:"প্রায় হয়ে গেছে…",
+  errBadLink:"আগে একটা সঠিক লিংক পেস্ট করুন। যেমন: https://www.youtube.com/watch?v=… অথবা কোনো রিল/ভিডিওর Share লিংক।",
+  clipboardNoLink:"ক্লিপবোর্ডে কোনো লিংক পাওয়া যায়নি — আগে লিংকটা কপি করুন",
+  clipboardLongPress:"বাক্সে লং-প্রেস করে Paste চাপুন",
+  copyDone:"লিংক কপি হয়েছে — Chrome-এর ঠিকানার বাক্সে পেস্ট করে খুলুন",
+  copyFail:"কপি হয়নি — “নতুন ট্যাবে ফাইল খুলুন” বাটনটাই ব্যবহার করুন",
+  useOpenBtn:"“নতুন ট্যাবে ফাইল খুলুন” বাটনটাই ব্যবহার করুন",
+  downloadingWait:"একটা ডাউনলোড চলছে — শেষ হওয়া পর্যন্ত অপেক্ষা করুন",
+  doneToast:"হয়ে গেছে ✓ ফাইলটা ফোনের Download ফোল্ডারে সেভ হচ্ছে",
+  tooLargeToast:"ফাইলটা অনেক বড় — নিচের বাটন দিয়ে সরাসরি নামান",
+  fallbackToast:"সরাসরি ডাউনলোড আটকে গেছে — নিচের বাটনটা ব্যবহার করুন",
+  freshLink:"নতুন ডাউনলোড লিংক আনা হচ্ছে…",
+  retryFreshLink:"আবার চেষ্টা করা হচ্ছে, নতুন লিংক আনা হচ্ছে…",
+  saving:"সেভ হচ্ছে…",
+  downloadingPct:"ডাউনলোড হচ্ছে… {pct}% ({got} / {total})",
+  downloadingGot:"ডাউনলোড হচ্ছে… {got} এসেছে",
+  downloading:"ডাউনলোড হচ্ছে…",
+  durationLabel:"দৈর্ঘ্য",
+  viewsLabel:"{n} বার দেখা হয়েছে",
+  readyTitle:"ডাউনলোডের জন্য প্রস্তুত",
+  resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  ytNote:"মূল ভিডিওতে যে কোয়ালিটি আছে তার বেশি পাওয়া যাবে না — যেমন 720p ভিডিওতে 1080p বেছে নিলে 720p-ই নামবে। বাটনে চাপ দিলে নতুন করে লিংক এনে ফাইলটা নামানো হবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে, শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  bestQualityMp4:"সেরা কোয়ালিটি · MP4",
+  mp4Video:"MP4 ভিডিও",
+  mp4Small:"MP4 ভিডিও · ছোট ফাইল",
+  mp4Smallest:"MP4 ভিডিও · সবচেয়ে ছোট",
+  audioMp3:"অডিও MP3",
+  audioOnly:"শুধু শব্দ",
+  thumbPhoto:"থাম্বনেইল ছবি",
+  jpgPhoto:"JPG ছবি",
+  ytVideo:"YouTube ভিডিও",
+  ytBadLink:"এই YouTube লিংকটা বোঝা যায়নি। ভিডিও খুলে Share → Copy link দিয়ে আবার কপি করুন।",
+  playVideo:"ভিডিও চালান",
+  thumbAlt:"ভিডিওর থাম্বনেইল",
+  postImageAlt:"পোস্টের ছবি",
+  tiktokPost:"TikTok পোস্ট",
+  photoN:"ছবি {n}",
+  videoN:"ভিডিও {n}",
+  photoDownloadN:"ছবি {n} ডাউনলোড",
+  videoDownloadN:"ভিডিও {n} ডাউনলোড",
+  hdVideo:"HD ভিডিও",
+  noWatermark:"ওয়াটারমার্ক ছাড়া",
+  normalVideo:"সাধারণ ভিডিও",
+  withWatermark:"ওয়াটারমার্কসহ",
+  originalLogo:"মূল TikTok লোগোসহ",
+  postAudio:"পোস্টের গান / শব্দ",
+  coverPhoto:"কভার ছবি",
+  postTitle:"{name} পোস্ট",
+  tapPlay:"প্রিভিউ দেখতে প্লে বাটনে চাপুন",
+  loadingVideo:"ভিডিও আনা হচ্ছে…",
+  bestQualityHd:"সেরা কোয়ালিটি (HD)",
+  mp4Best:"MP4 ভিডিও · সেরা কোয়ালিটি",
+  imageDownload:"ছবি ডাউনলোড",
+  originalImage:"মূল ছবি",
+  smallFileLabel:"360p · ছোট ফাইল",
+  audioPost:"পোস্টের শব্দ",
+  errEmpty:"এই লিংক থেকে কিছু পাওয়া যায়নি। পোস্টটা পাবলিক তো? প্রাইভেট পোস্ট, মুছে ফেলা পোস্ট বা শুধু লেখা (ভিডিও/ফটো ছাড়া) পোস্ট নামানো যায় না। লিংকটা ঠিকমতো কপি হয়েছে কিনা দেখে আবার চেষ্টা করুন।",
+  errYtBlocked:"YouTube এই মুহূর্তে সার্ভারকে আটকে দিচ্ছে। একটু পরে আবার চেষ্টা করুন, অথবা অন্য কোয়ালিটি বেছে দেখুন।",
+  errRate:"সার্ভারে এখন অনেক চাপ। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
+  errServer:"ডাউনলোড সার্ভার এই মুহূর্তে সাড়া দিচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+  errGeneric:"দুঃখিত, এই লিংকটা থেকে ডাউনলোড আনা যায়নি। লিংকটা পাবলিক পোস্টের কিনা যাচাই করে আবার চেষ্টা করুন।",
+  otherName:"অন্যান্য সাইট"
+},
+en:{
+  docTitle:"Social Media Downloader — Video, Reels, Photos, Audio",
+  metaDesc:"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose — free, no login needed.",
+  h1:"Social Media Downloader",
+  tagline:"Paste the link of any public post — download the video, reel, photo or audio directly, in the quality you choose. Free, no login needed.",
+  chipsLabel:"Supported platforms",
+  step1Label:"Paste the video or post link",
+  clearLabel:"Clear the link",
+  paste:"Paste",
+  goFind:"Find video",
+  goSearching:"Searching…",
+  recentTitle:"Recent downloads (this session only)",
+  resultHead:"Preview it, then pick a quality to download",
+  optionsTitle:"Download options",
+  fallbackTitle:"The direct download got stuck",
+  fallbackText:"No worries — tap the button below and the file will open in a new tab. For a video, once it starts playing tap the <b>⋮ (three-dot) menu → Download</b>; for a photo, <b>long-press the image → “Download image”</b>.",
+  fallbackExpiring:" <b>Tap soon — this link only works for a short time.</b>",
+  fallbackOpen:"Open file in new tab",
+  fallbackCopy:"Copy link",
+  howTitle:"How to use it",
+  s1h:"Copy the link",
+  s1p:"In the YouTube, Facebook, TikTok, X or Instagram app, tap <b>Share → Copy link</b> on the post.",
+  s2h:"Paste it here",
+  s2p:"Paste the link in the box above and tap the <b>“Find video”</b> button. The preview will appear.",
+  s3h:"Pick a quality and download",
+  s3p:"1080p, 720p, 360p, audio (MP3) or photo — tap the one you want and the button itself shows how much has downloaded. Do not close this page until it finishes.",
+  platformsTitle:"What you can download from each platform",
+  faqTitle:"Common questions",
+  faq1q:"Can I download a private post?",
+  faq1a:"No. Only public posts can be downloaded — ones anyone can see without logging in. Private accounts, friends-only posts, or anything that needs a login will not work here.",
+  faq2q:"What if the download fails?",
+  faq2a:"First tap the download button again — a fresh link is fetched every time, so even if it got stuck once it usually works the next time. If it still gets stuck, an <b>“Open file in new tab”</b> button appears below the options: tap it, and for a video tap the <b>⋮ (three-dot) menu → Download</b> once it plays; for a photo, long-press and choose <b>“Download image”</b>. Do not close the page while downloading, and for big files a lower quality (480p/360p) downloads faster.",
+  faq3q:"How do I keep this page on my phone like an app?",
+  faq3a:"Open this page in Chrome and tap the <b>⋮ menu → “Add to Home screen”</b>. An icon will appear on your home screen and open with one tap — just like an app. You can also bookmark the link.",
+  faq4q:"Why is the quality lower than expected?",
+  faq4a:"You cannot get more quality than the original post has. For example, if the video was uploaded in 720p, choosing 1080p will still give you 720p. Some platforms also do not give their best quality without a login.",
+  faq5q:"Is my link stored anywhere?",
+  faq5a:"No, this page keeps no account and no records. The “Recent downloads” list lives only in this session's memory — close or reload the page and it is gone, saved nowhere. Your link is sent only to a public download service to fetch the video, then the file downloads straight to your phone.",
+  footer:"Download only for your own personal use, and respect the content creator's rights.<br>This page is not affiliated with YouTube, Facebook, TikTok, X or Instagram.",
+  pasteToast:"Paste a {name} link",
+  detectInvalid:"This does not look like a proper link — paste the full link starting with https://.",
+  detectHint:"YouTube · Facebook · TikTok · X · Instagram — all public posts work.",
+  detectFound:"Link recognised — now tap “Find video”.",
+  statusVerify:"Checking the link…",
+  statusFetch:"Fetching info from {name}…",
+  statusWait:"Searching the server, please wait a moment…",
+  statusAlmost:"Almost there…",
+  errBadLink:"Paste a proper link first. For example: https://www.youtube.com/watch?v=… or a reel/video Share link.",
+  clipboardNoLink:"No link found on the clipboard — copy the link first",
+  clipboardLongPress:"Long-press the box and tap Paste",
+  copyDone:"Link copied — paste it into Chrome's address bar to open it",
+  copyFail:"Copy failed — use the “Open file in new tab” button instead",
+  useOpenBtn:"Use the “Open file in new tab” button instead",
+  downloadingWait:"A download is already running — wait until it finishes",
+  doneToast:"Done ✓ The file is saving to your phone's Download folder",
+  tooLargeToast:"The file is very large — download it directly with the button below",
+  fallbackToast:"The direct download got stuck — use the button below",
+  freshLink:"Fetching a fresh download link…",
+  retryFreshLink:"Trying again, fetching a fresh link…",
+  saving:"Saving…",
+  downloadingPct:"Downloading… {pct}% ({got} / {total})",
+  downloadingGot:"Downloading… {got} received",
+  downloading:"Downloading…",
+  durationLabel:"Length",
+  viewsLabel:"{n} views",
+  readyTitle:"Ready to download",
+  resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. Do not close the page until it finishes.",
+  ytNote:"You cannot get more quality than the original video has — for example, choosing 1080p on a 720p video downloads 720p. Tapping a button fetches a fresh link and downloads the file — the button shows how much has arrived, so do not close the page until it finishes.",
+  bestQualityMp4:"Best quality · MP4",
+  mp4Video:"MP4 video",
+  mp4Small:"MP4 video · small file",
+  mp4Smallest:"MP4 video · smallest",
+  audioMp3:"Audio MP3",
+  audioOnly:"Sound only",
+  thumbPhoto:"Thumbnail image",
+  jpgPhoto:"JPG image",
+  ytVideo:"YouTube video",
+  ytBadLink:"This YouTube link could not be understood. Open the video and copy it again with Share → Copy link.",
+  playVideo:"Play the video",
+  thumbAlt:"Video thumbnail",
+  postImageAlt:"Post image",
+  tiktokPost:"TikTok post",
+  photoN:"Photo {n}",
+  videoN:"Video {n}",
+  photoDownloadN:"Download photo {n}",
+  videoDownloadN:"Download video {n}",
+  hdVideo:"HD video",
+  noWatermark:"No watermark",
+  normalVideo:"Standard video",
+  withWatermark:"With watermark",
+  originalLogo:"With the original TikTok logo",
+  postAudio:"The post's song / sound",
+  coverPhoto:"Cover image",
+  postTitle:"{name} post",
+  tapPlay:"Tap the play button to see the preview",
+  loadingVideo:"Fetching the video…",
+  bestQualityHd:"Best quality (HD)",
+  mp4Best:"MP4 video · best quality",
+  imageDownload:"Download image",
+  originalImage:"Original image",
+  smallFileLabel:"360p · small file",
+  audioPost:"The post's sound",
+  errEmpty:"Nothing could be found from this link. Is the post public? Private posts, deleted posts, or text-only posts (no video/photo) cannot be downloaded. Check the link copied correctly and try again.",
+  errYtBlocked:"YouTube is blocking the server right now. Try again in a little while, or pick a different quality.",
+  errRate:"The server is very busy right now. Wait a minute and try again.",
+  errServer:"The download server is not responding right now. Try again in a little while.",
+  errGeneric:"Sorry, the download could not be fetched from this link. Check that it is a public post and try again.",
+  otherName:"Other sites"
+}};
+function t(key, vars){
+  var str = (STR[LANG] && STR[LANG][key]) || STR.bn[key] || key;
+  if(vars) Object.keys(vars).forEach(function(k){
+    str = str.split("{" + k + "}").join(String(vars[k]));
+  });
+  return str;
+}
+function val(x){ return typeof x === "function" ? x() : x; }
+function digit(n){ return LANG === "bn" ? "০১২৩৪৫৬৭৮৯"[n] : String(n); }
+
 
 /* ---------------- Platforms ---------------- */
 var ICONS = {
@@ -400,18 +655,30 @@ var ICONS = {
   other:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm7 6h-3.4a15 15 0 0 0-1.3-3.4A8 8 0 0 1 19 9ZM12 5.2c.8 1 1.7 2.3 2.2 3.8H9.8C10.3 7.5 11.2 6.2 12 5.2ZM5 9a8 8 0 0 1 4.7-3.4A15 15 0 0 0 8.4 9H5Zm-.2 4c-.1-.6-.1-1.4 0-2h3.4c-.1.7-.1 1.3 0 2H4.8Zm.2 2h3.4c.3 1.2.7 2.4 1.3 3.4A8 8 0 0 1 5 15Zm7 3.8c-.8-1-1.7-2.3-2.2-3.8h4.4c-.5 1.5-1.4 2.8-2.2 3.8Zm2.3-.4c.6-1 1-2.2 1.3-3.4H19a8 8 0 0 1-4.7 3.4Zm1.3-5.4c.1-.7.1-1.3 0-2h3.4c.1.6.1 1.4 0 2h-3.4Z"/>'
 };
 var PLATFORMS = {
-  youtube:{name:"YouTube", color:"#dc2626", hint:"https://www.youtube.com/watch?v=… অথবা Shorts-এর লিংক",
-    desc:"ভিডিও ও Shorts — 1080p / 720p / 480p / 360p, অডিও (MP3) আর থাম্বনেইল ছবি।"},
-  facebook:{name:"Facebook", color:"#1877f2", hint:"https://www.facebook.com/reel/… অথবা fb.watch/…",
-    desc:"পাবলিক ভিডিও ও রিল — HD কোয়ালিটি আর অডিও (MP3)।"},
-  tiktok:{name:"TikTok", color:"#111827", hint:"https://www.tiktok.com/@user/video/… অথবা vt.tiktok.com/…",
-    desc:"ওয়াটারমার্ক ছাড়া HD ভিডিও, ফটো পোস্টের সব ছবি আর অডিও।"},
-  x:{name:"X (Twitter)", color:"#000000", hint:"https://x.com/user/status/…",
-    desc:"পোস্টের ভিডিও ও ফটো — সেরা কোয়ালিটিতে, অডিওসহ।"},
-  instagram:{name:"Instagram", color:"#c13584", hint:"https://www.instagram.com/reel/… অথবা /p/…",
-    desc:"পাবলিক রিল, ভিডিও ও ফটো পোস্ট — সব ছবিসহ।"},
-  other:{name:"অন্যান্য সাইট", color:"#059669", hint:"যেকোনো পাবলিক ভিডিও পোস্টের লিংক",
-    desc:"Reddit, Pinterest, Vimeo, Twitch ক্লিপসহ আরও অনেক সাইটের পাবলিক পোস্ট।"}
+  youtube:{name:"YouTube", color:"#dc2626",
+    hint:{bn:"https://www.youtube.com/watch?v=… অথবা Shorts-এর লিংক", en:"https://www.youtube.com/watch?v=… or a Shorts link"},
+    desc:{bn:"ভিডিও ও Shorts — 1080p / 720p / 480p / 360p, অডিও (MP3) আর থাম্বনেইল ছবি।",
+          en:"Videos and Shorts — 1080p / 720p / 480p / 360p, audio (MP3) and the thumbnail image."}},
+  facebook:{name:"Facebook", color:"#1877f2",
+    hint:{bn:"https://www.facebook.com/reel/… অথবা fb.watch/…", en:"https://www.facebook.com/reel/… or fb.watch/…"},
+    desc:{bn:"পাবলিক ভিডিও ও রিল — HD কোয়ালিটি আর অডিও (MP3)।",
+          en:"Public videos and reels — HD quality and audio (MP3)."}},
+  tiktok:{name:"TikTok", color:"#111827",
+    hint:{bn:"https://www.tiktok.com/@user/video/… অথবা vt.tiktok.com/…", en:"https://www.tiktok.com/@user/video/… or vt.tiktok.com/…"},
+    desc:{bn:"ওয়াটারমার্ক ছাড়া HD ভিডিও, ফটো পোস্টের সব ছবি আর অডিও।",
+          en:"HD video without a watermark, every photo from photo posts, and audio."}},
+  x:{name:"X (Twitter)", color:"#000000",
+    hint:{bn:"https://x.com/user/status/…", en:"https://x.com/user/status/…"},
+    desc:{bn:"পোস্টের ভিডিও ও ফটো — সেরা কোয়ালিটিতে, অডিওসহ।",
+          en:"Videos and photos from posts — best quality, with audio."}},
+  instagram:{name:"Instagram", color:"#c13584",
+    hint:{bn:"https://www.instagram.com/reel/… অথবা /p/…", en:"https://www.instagram.com/reel/… or /p/…"},
+    desc:{bn:"পাবলিক রিল, ভিডিও ও ফটো পোস্ট — সব ছবিসহ।",
+          en:"Public reels, videos and photo posts — with every photo."}},
+  other:{name:"অন্যান্য সাইট", color:"#059669",
+    hint:{bn:"যেকোনো পাবলিক ভিডিও পোস্টের লিংক", en:"A link to any public video post"},
+    desc:{bn:"Reddit, Pinterest, Vimeo, Twitch ক্লিপসহ আরও অনেক সাইটের পাবলিক পোস্ট।",
+          en:"Public posts from many more sites, including Reddit, Pinterest, Vimeo and Twitch clips."}}
 };
 function platformOf(url){
   var u = url.toLowerCase();
@@ -422,34 +689,42 @@ function platformOf(url){
   if(/instagram\.com/.test(u)) return "instagram";
   return "other";
 }
+function platName(key){
+  return key === "other" ? t("otherName") : PLATFORMS[key].name;
+}
 function badgeHTML(key){
   var p = PLATFORMS[key];
   return '<span class="dot" style="background:'+p.color+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[key]+'</svg></span>';
 }
 
 /* Chips + platform grid */
+function buildPlatformGrid(){
+  var grid = $("platformGrid"); grid.innerHTML = "";
+  Object.keys(PLATFORMS).forEach(function(key){
+    var p = PLATFORMS[key];
+    var d = document.createElement("div");
+    d.className = "card plat";
+    d.innerHTML = badgeHTML(key) + "<div><h3>" + platName(key) + "</h3><p>" + p.desc[LANG] + "</p></div>";
+    grid.appendChild(d);
+  });
+}
 (function(){
-  var chips = $("chips"), grid = $("platformGrid");
+  var chips = $("chips");
   ["youtube","facebook","tiktok","x","instagram"].forEach(function(key){
     var p = PLATFORMS[key];
     var b = document.createElement("button");
     b.type = "button"; b.className = "chip";
     b.innerHTML = badgeHTML(key) + p.name;
     b.addEventListener("click", function(){
-      $("urlInput").placeholder = p.hint;
+      currentHintKey = key;
+      $("urlInput").placeholder = p.hint[LANG];
       $("urlInput").focus();
       window.scrollTo({top:0, behavior:"smooth"});
-      toast(p.name + "-এর লিংক পেস্ট করুন");
+      toast(t("pasteToast", {name:p.name}));
     });
     chips.appendChild(b);
   });
-  Object.keys(PLATFORMS).forEach(function(key){
-    var p = PLATFORMS[key];
-    var d = document.createElement("div");
-    d.className = "card plat";
-    d.innerHTML = badgeHTML(key) + "<div><h3>"+p.name+"</h3><p>"+p.desc+"</p></div>";
-    grid.appendChild(d);
-  });
+  buildPlatformGrid();
 })();
 
 /* ---------------- Helpers ---------------- */
@@ -470,8 +745,8 @@ function fmtDur(sec){
   var mm = h ? String(m).padStart(2,"0") : String(m);
   return (h ? h+":" : "") + mm + ":" + String(s).padStart(2,"0");
 }
-function bnNum(n){
-  return Number(n).toLocaleString("bn-BD");
+function numFmt(n){
+  return Number(n).toLocaleString(LANG === "bn" ? "bn-BD" : "en-US");
 }
 var toastTimer = null;
 function toast(msg, ms){
@@ -558,14 +833,14 @@ function cobalt(url, quality, mode, startAt){
 function cobaltErrorText(err){
   var code = err && err.message ? err.message : "";
   if(/fetch\.empty|fetch\.fail|link\.invalid|unsupported/.test(code))
-    return "এই লিংক থেকে কিছু পাওয়া যায়নি। পোস্টটা পাবলিক তো? প্রাইভেট পোস্ট, মুছে ফেলা পোস্ট বা শুধু লেখা (ভিডিও/ফটো ছাড়া) পোস্ট নামানো যায় না। লিংকটা ঠিকমতো কপি হয়েছে কিনা দেখে আবার চেষ্টা করুন।";
+    return t("errEmpty");
   if(/youtube\.login|youtube\.decipher|youtube\.token/.test(code))
-    return "YouTube এই মুহূর্তে সার্ভারকে আটকে দিচ্ছে। একটু পরে আবার চেষ্টা করুন, অথবা অন্য কোয়ালিটি বেছে দেখুন।";
+    return t("errYtBlocked");
   if(/rate|limit/.test(code))
-    return "সার্ভারে এখন অনেক চাপ। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।";
+    return t("errRate");
   if(/auth|jwt|turnstile/.test(code))
-    return "ডাউনলোড সার্ভার এই মুহূর্তে সাড়া দিচ্ছে না। একটু পরে আবার চেষ্টা করুন।";
-  return "দুঃখিত, এই লিংকটা থেকে ডাউনলোড আনা যায়নি। লিংকটা পাবলিক পোস্টের কিনা যাচাই করে আবার চেষ্টা করুন।";
+    return t("errServer");
+  return t("errGeneric");
 }
 
 /* ---------------- Download mechanics ----------------
@@ -616,17 +891,19 @@ function saveBlob(blob, filename){
   triggerAnchor(obj, filename, false);
   setTimeout(function(){ URL.revokeObjectURL(obj); }, 120000);
 }
+var lastFallbackFile = null;
 function hideFallback(){ $("fallback").hidden = true; }
+function setFallbackText(file){
+  var expiring = /[?&]exp=\d+/.test(file.url);
+  $("fallbackText").innerHTML = t("fallbackText") +
+    (expiring ? t("fallbackExpiring") : "");
+}
 function showFallback(file){
+  lastFallbackFile = file;
   var link = $("fallbackLink");
   link.href = file.url;
   link.setAttribute("download", file.filename || "download");
-  var expiring = /[?&]exp=\d+/.test(file.url);
-  $("fallbackText").innerHTML =
-    "চিন্তা নেই — নিচের বাটনে চাপ দিলে ফাইলটা নতুন ট্যাবে খুলবে। ভিডিও চালু হলে " +
-    "<b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে ছবির ওপর " +
-    "<b>লং-প্রেস → “Download image”</b> বেছে নিন।" +
-    (expiring ? " <b>তাড়াতাড়ি চাপুন — এই লিংকটা মাত্র অল্প সময়ের জন্য কাজ করবে।</b>" : "");
+  setFallbackText(file);
   $("fallback").hidden = false;
   setTimeout(function(){
     $("fallback").scrollIntoView({behavior:"smooth", block:"center"});
@@ -636,10 +913,10 @@ $("fallbackCopy").addEventListener("click", function(){
   var url = $("fallbackLink").href;
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(url).then(function(){
-      toast("লিংক কপি হয়েছে — Chrome-এর ঠিকানার বাক্সে পেস্ট করে খুলুন");
-    }).catch(function(){ toast("কপি হয়নি — “নতুন ট্যাবে ফাইল খুলুন” বাটনটাই ব্যবহার করুন"); });
+      toast(t("copyDone"));
+    }).catch(function(){ toast(t("copyFail")); });
   } else {
-    toast("“নতুন ট্যাবে ফাইল খুলুন” বাটনটাই ব্যবহার করুন");
+    toast(t("useOpenBtn"));
   }
 });
 
@@ -704,10 +981,10 @@ function fetchFileBlob(url, btn){
         }
         if(total > 0){
           var pct = Math.round(got / total * 100);
-          setBtnProgress(btn, "ডাউনলোড হচ্ছে… " + pct + "% (" +
-            fmtBytes(got) + " / " + fmtBytes(total) + ")", pct);
+          setBtnProgress(btn, t("downloadingPct",
+            {pct:pct, got:fmtBytes(got), total:fmtBytes(total)}), pct);
         } else {
-          setBtnProgress(btn, "ডাউনলোড হচ্ছে… " + fmtBytes(got) + " এসেছে", null);
+          setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
         }
         return readStep();
       }, function(err){
@@ -715,7 +992,7 @@ function fetchFileBlob(url, btn){
         throw err;
       });
     }
-    setBtnProgress(btn, "ডাউনলোড হচ্ছে…", total > 0 ? 0 : null);
+    setBtnProgress(btn, t("downloading"), total > 0 ? 0 : null);
     return readStep();
   }).then(function(out){
     if(!out.blob || out.blob.size === 0) throw new Error("empty-file");
@@ -730,7 +1007,7 @@ function fetchFileBlob(url, btn){
    was fetched fresh for this tap — never a search-time link. */
 function attemptDownload(getFile, btn){
   if(downloading){
-    toast("একটা ডাউনলোড চলছে — শেষ হওয়া পর্যন্ত অপেক্ষা করুন");
+    toast(t("downloadingWait"));
     return Promise.resolve();
   }
   downloading = true;
@@ -742,17 +1019,15 @@ function attemptDownload(getFile, btn){
   var lastFile = null, lastErr = null;
 
   function tryOnce(attempt){
-    setBtnProgress(btn, attempt === 0
-      ? "নতুন ডাউনলোড লিংক আনা হচ্ছে…"
-      : "আবার চেষ্টা করা হচ্ছে, নতুন লিংক আনা হচ্ছে…", null);
+    setBtnProgress(btn, attempt === 0 ? t("freshLink") : t("retryFreshLink"), null);
     return getFile(attempt).then(function(file){
       if(!file || !file.url) throw new Error("no-file");
       file.filename = safeFilename(file.filename, "download", file.ext || "");
       lastFile = file;
       return fetchFileBlob(file.url, btn).then(function(blob){
-        setBtnProgress(btn, "সেভ হচ্ছে…", 100);
+        setBtnProgress(btn, t("saving"), 100);
         saveBlob(blob, file.filename);
-        toast("হয়ে গেছে ✓ ফাইলটা ফোনের Download ফোল্ডারে সেভ হচ্ছে");
+        toast(t("doneToast"));
         return true;
       });
     });
@@ -766,9 +1041,7 @@ function attemptDownload(getFile, btn){
     lastErr = err;
     if(lastFile){
       showFallback(lastFile);
-      toast(err && err.code === "too-large"
-        ? "ফাইলটা অনেক বড় — নিচের বাটন দিয়ে সরাসরি নামান"
-        : "সরাসরি ডাউনলোড আটকে গেছে — নিচের বাটনটা ব্যবহার করুন", 6000);
+      toast(err && err.code === "too-large" ? t("tooLargeToast") : t("fallbackToast"), 6000);
     } else {
       toast(cobaltErrorText(lastErr), 6000);
     }
@@ -776,6 +1049,7 @@ function attemptDownload(getFile, btn){
     downloading = false;
     allBtns.forEach(function(b){ b.disabled = false; });
     clearBtnProgress(btn, oldSub);
+    refreshOptionLabels();
   });
 }
 
@@ -813,30 +1087,53 @@ function downloadDirect(url, filename, btn, ext){
 }
 
 /* ---------------- Result rendering ---------------- */
+var lastResult = null;
 var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>';
+/* label/sub/title/note may be plain strings or functions returning
+   the text in the current language, so switching language can
+   re-label an already-shown result without re-fetching anything. */
+function metaLineHTML(data){
+  var bits = [];
+  bits.push("<span><b>" + esc(platName(data.platform)) + "</b></span>");
+  if(data.author) bits.push("<span>" + esc(data.author) + "</span>");
+  if(data.duration) bits.push("<span>" + esc(t("durationLabel")) + ": <b>" + fmtDur(data.duration) + "</b></span>");
+  if(data.views) bits.push("<span><b>" + esc(t("viewsLabel", {n:numFmt(data.views)})) + "</b></span>");
+  return bits.join("");
+}
+function refreshOptionLabels(){
+  if(!lastResult) return;
+  var btns = document.querySelectorAll("#options .opt");
+  Array.prototype.forEach.call(btns, function(b, i){
+    var opt = lastResult.options[i]; if(!opt) return;
+    var label = b.querySelector(".opt-label");
+    if(label) label.innerHTML = DL_ICON + esc(val(opt.label));
+    var sub = b.querySelector(".opt-sub");
+    if(sub && !downloading) sub.textContent = val(opt.sub) || "";
+  });
+}
+function refreshResultText(){
+  if(!lastResult) return;
+  $("metaTitle").textContent = val(lastResult.title) || t("readyTitle");
+  $("metaLine").innerHTML = metaLineHTML(lastResult);
+  $("resultNote").textContent = val(lastResult.note) || t("resultNote");
+  refreshOptionLabels();
+}
 function renderResult(data){
   /* data: {title, author, platform, duration, views, previewHTML, options:[{label,sub,primary,run(btn)}], note} */
+  lastResult = data;
   $("previewBox").innerHTML = data.previewHTML || "";
-  $("metaTitle").textContent = data.title || "ডাউনলোডের জন্য প্রস্তুত";
-  var bits = [];
-  bits.push("<span><b>" + esc(PLATFORMS[data.platform].name) + "</b></span>");
-  if(data.author) bits.push("<span>" + esc(data.author) + "</span>");
-  if(data.duration) bits.push("<span>দৈর্ঘ্য: <b>" + fmtDur(data.duration) + "</b></span>");
-  if(data.views) bits.push("<span><b>" + bnNum(data.views) + "</b> বার দেখা হয়েছে</span>");
-  $("metaLine").innerHTML = bits.join("");
   var box = $("options"); box.innerHTML = "";
   data.options.forEach(function(opt){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "opt" + (opt.primary ? " primary" : "");
-    b.innerHTML = '<span class="opt-label">' + DL_ICON + esc(opt.label) + '</span>' +
-                  '<span class="opt-sub">' + esc(opt.sub || "") + '</span>' +
+    b.innerHTML = '<span class="opt-label">' + DL_ICON + esc(val(opt.label)) + '</span>' +
+                  '<span class="opt-sub">' + esc(val(opt.sub) || "") + '</span>' +
                   '<span class="bar"><i></i></span>';
     b.addEventListener("click", function(){ opt.run(b); });
     box.appendChild(b);
   });
-  $("resultNote").textContent = data.note ||
-    "ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।";
+  refreshResultText();
   hideFallback();
   var r = $("result");
   r.classList.add("show");
@@ -850,7 +1147,7 @@ function videoPreview(src, poster, portrait){
 }
 function imagePreview(src, portrait){
   return '<div class="preview' + (portrait ? " portrait" : "") + '">' +
-    '<img class="main" src="' + esc(src) + '" alt="পোস্টের ছবি"></div>';
+    '<img class="main" src="' + esc(src) + '" alt="' + esc(t("postImageAlt")) + '" data-alt-key="postImageAlt"></div>';
 }
 
 /* ---------------- Per-platform fetchers ---------------- */
@@ -860,14 +1157,17 @@ function ytId(url){
 }
 function fetchYouTube(url){
   var id = ytId(url);
-  if(!id) return Promise.reject(new Error("এই YouTube লিংকটা বোঝা যায়নি। ভিডিও খুলে Share → Copy link দিয়ে আবার কপি করুন।"));
+  if(!id){
+    var badYt = new Error("bad-youtube-link"); badYt.key = "ytBadLink";
+    return Promise.reject(badYt);
+  }
   var thumbMax = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
   var thumbHq  = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-  var meta = {title:"YouTube ভিডিও", author:"", duration:0, views:0};
+  var meta = {title:"", titleIsDefault:true, author:"", duration:0, views:0};
   var oembed = fetchTimeout("https://www.youtube.com/oembed?format=json&url=" +
       encodeURIComponent("https://www.youtube.com/watch?v=" + id), {}, 10000)
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ if(d){ meta.title = d.title || meta.title; meta.author = d.author_name || ""; } })
+    .then(function(d){ if(d){ if(d.title){ meta.title = d.title; meta.titleIsDefault = false; } meta.author = d.author_name || ""; } })
     .catch(function(){});
   var piped = Promise.any([
       "https://api.piped.private.coffee/streams/" + id,
@@ -877,7 +1177,7 @@ function fetchYouTube(url){
         if(!r.ok) throw new Error("piped"); return r.json();
       });
     })).then(function(d){
-      if(d.title) meta.title = d.title;
+      if(d.title){ meta.title = d.title; meta.titleIsDefault = false; }
       if(d.uploader) meta.author = d.uploader;
       meta.duration = d.duration || 0;
       meta.views = d.views || 0;
@@ -885,36 +1185,38 @@ function fetchYouTube(url){
   return Promise.all([oembed, piped]).then(function(){
     var isShort = /\/shorts\//.test(url);
     var preview = '<div class="preview' + (isShort ? " portrait" : "") + '">' +
-      '<img class="main" src="' + thumbMax + '" alt="ভিডিওর থাম্বনেইল" ' +
+      '<img class="main" src="' + thumbMax + '" alt="' + esc(t("thumbAlt")) + '" data-alt-key="thumbAlt" ' +
       'onerror="this.onerror=null;this.src=\'' + thumbHq + '\'">' +
-      '<button type="button" class="play-overlay" id="ytPlay" aria-label="ভিডিও চালান">' +
+      '<button type="button" class="play-overlay" id="ytPlay" aria-label="' + esc(t("playVideo")) + '">' +
       '<span class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>';
+    var fileTitle = meta.titleIsDefault ? t("ytVideo") : meta.title;
     var opts = [
-      {label:"1080p Full HD", sub:"সেরা কোয়ালিটি · MP4", primary:true,
-       run:function(b){ return downloadCobalt(url, "1080", "auto", b, meta.title); }},
-      {label:"720p HD", sub:"MP4 ভিডিও",
-       run:function(b){ return downloadCobalt(url, "720", "auto", b, meta.title); }},
-      {label:"480p", sub:"MP4 ভিডিও · ছোট ফাইল",
-       run:function(b){ return downloadCobalt(url, "480", "auto", b, meta.title); }},
-      {label:"360p", sub:"MP4 ভিডিও · সবচেয়ে ছোট",
-       run:function(b){ return downloadCobalt(url, "360", "auto", b, meta.title); }},
-      {label:"অডিও MP3", sub:"শুধু শব্দ",
-       run:function(b){ return downloadCobalt(url, "1080", "audio", b, meta.title); }},
-      {label:"থাম্বনেইল ছবি", sub:"JPG ছবি",
-       run:function(b){ return downloadDirect(thumbMax, cleanName(meta.title,"thumbnail") + ".jpg", b, ".jpg"); }}
+      {label:"1080p Full HD", sub:function(){ return t("bestQualityMp4"); }, primary:true,
+       run:function(b){ return downloadCobalt(url, "1080", "auto", b, fileTitle); }},
+      {label:"720p HD", sub:function(){ return t("mp4Video"); },
+       run:function(b){ return downloadCobalt(url, "720", "auto", b, fileTitle); }},
+      {label:"480p", sub:function(){ return t("mp4Small"); },
+       run:function(b){ return downloadCobalt(url, "480", "auto", b, fileTitle); }},
+      {label:"360p", sub:function(){ return t("mp4Smallest"); },
+       run:function(b){ return downloadCobalt(url, "360", "auto", b, fileTitle); }},
+      {label:function(){ return t("audioMp3"); }, sub:function(){ return t("audioOnly"); },
+       run:function(b){ return downloadCobalt(url, "1080", "audio", b, fileTitle); }},
+      {label:function(){ return t("thumbPhoto"); }, sub:function(){ return t("jpgPhoto"); },
+       run:function(b){ return downloadDirect(thumbMax, cleanName(fileTitle,"thumbnail") + ".jpg", b, ".jpg"); }}
     ];
     renderResult({
-      title: meta.title, author: meta.author, platform: "youtube",
+      title: function(){ return meta.titleIsDefault ? t("ytVideo") : meta.title; },
+      author: meta.author, platform: "youtube",
       duration: meta.duration, views: meta.views,
       previewHTML: preview, options: opts,
-      note: "মূল ভিডিওতে যে কোয়ালিটি আছে তার বেশি পাওয়া যাবে না — যেমন 720p ভিডিওতে 1080p বেছে নিলে 720p-ই নামবে। বাটনে চাপ দিলে নতুন করে লিংক এনে ফাইলটা নামানো হবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে, শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।"
+      note: function(){ return t("ytNote"); }
     });
     var play = $("ytPlay");
     if(play) play.addEventListener("click", function(){
       play.parentNode.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id +
-        '?autoplay=1&rel=0" title="ভিডিও প্রিভিউ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        '?autoplay=1&rel=0" title="' + esc(t("playVideo")) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     });
-    return meta.title;
+    return fileTitle;
   });
 }
 
@@ -938,7 +1240,8 @@ function fetchTikTok(url){
   return tikwm(url).then(function(d){
     var author = d.author ? ("@" + (d.author.unique_id || "") +
       (d.author.nickname ? " · " + d.author.nickname : "")) : "";
-    var title = d.title || "TikTok পোস্ট";
+    var titleIsDefault = !d.title;
+    var title = d.title || t("tiktokPost");
     var base = cleanName(title, "tiktok-" + (d.id || "video"));
     var opts = [], preview = "";
     /* Every tap re-asks tikwm for a fresh file link (CDN links expire);
@@ -959,42 +1262,49 @@ function fetchTikTok(url){
     }
     if(d.images && d.images.length){
       preview = '<div class="gallery">' + d.images.map(function(src, i){
-        return '<figure><img src="' + esc(src) + '" alt="ছবি ' + (i+1) + '" loading="lazy">' +
-               '<figcaption>ছবি ' + bnNum(i+1) + '</figcaption></figure>';
+        return '<figure><img src="' + esc(src) + '" alt="' + esc(t("photoN", {n:numFmt(i+1)})) +
+               '" data-cap-type="photo" data-cap-n="' + (i+1) + '" loading="lazy">' +
+               '<figcaption data-cap-type="photo" data-cap-n="' + (i+1) + '">' +
+               esc(t("photoN", {n:numFmt(i+1)})) + '</figcaption></figure>';
       }).join("") + '</div>';
       d.images.forEach(function(src, i){
         opts.push({
-          label: "ছবি " + bnNum(i+1), sub: "JPG ছবি", primary: i === 0,
+          label: (function(n){ return function(){ return t("photoN", {n:numFmt(n)}); }; })(i+1),
+          sub: function(){ return t("jpgPhoto"); }, primary: i === 0,
           run: fresh("images", i, base + "-" + (i+1) + ".jpg", ".jpg", src)
         });
       });
     } else {
       preview = videoPreview(d.play || d.hdplay, d.cover, true);
       if(d.hdplay) opts.push({
-        label:"HD ভিডিও", sub:"ওয়াটারমার্ক ছাড়া" + (d.hd_size ? " · " + fmtBytes(d.hd_size) : ""),
+        label:function(){ return t("hdVideo"); },
+        sub:function(){ return t("noWatermark") + (d.hd_size ? " · " + fmtBytes(d.hd_size) : ""); },
         primary:true,
         run: fresh("hdplay", null, base + ".mp4", ".mp4", d.hdplay)
       });
       if(d.play) opts.push({
-        label:"সাধারণ ভিডিও", sub:"ওয়াটারমার্ক ছাড়া" + (d.size ? " · " + fmtBytes(d.size) : ""),
+        label:function(){ return t("normalVideo"); },
+        sub:function(){ return t("noWatermark") + (d.size ? " · " + fmtBytes(d.size) : ""); },
         primary: !d.hdplay,
         run: fresh("play", null, base + ".mp4", ".mp4", d.play)
       });
       if(d.wmplay) opts.push({
-        label:"ওয়াটারমার্কসহ", sub:"মূল TikTok লোগোসহ" + (d.wm_size ? " · " + fmtBytes(d.wm_size) : ""),
+        label:function(){ return t("withWatermark"); },
+        sub:function(){ return t("originalLogo") + (d.wm_size ? " · " + fmtBytes(d.wm_size) : ""); },
         run: fresh("wmplay", null, base + "-wm.mp4", ".mp4", d.wmplay)
       });
     }
     if(d.music) opts.push({
-      label:"অডিও MP3", sub:"পোস্টের গান / শব্দ",
+      label:function(){ return t("audioMp3"); }, sub:function(){ return t("postAudio"); },
       run: fresh("music", null, base + ".mp3", ".mp3", d.music)
     });
     if(d.cover) opts.push({
-      label:"কভার ছবি", sub:"JPG ছবি",
+      label:function(){ return t("coverPhoto"); }, sub:function(){ return t("jpgPhoto"); },
       run: fresh("cover", null, base + "-cover.jpg", ".jpg", d.cover)
     });
     renderResult({
-      title: title, author: author, platform: "tiktok",
+      title: function(){ return titleIsDefault ? t("tiktokPost") : title; },
+      author: author, platform: "tiktok",
       duration: d.duration, views: d.play_count,
       previewHTML: preview, options: opts
     });
@@ -1022,17 +1332,19 @@ function fetchX(url){
    re-requests a fresh link when tapped, because tunnel links expire
    in about 90 seconds and CDN links expire too. */
 function renderCobaltResult(url, platform, data, meta){
-  var title = PLATFORMS[platform].name + " পোস্ট", author = "";
+  var title = "", titleIsDefault = true, author = "";
   if(meta && meta.author_name) author = meta.author_name;
   if(meta && meta.html){
     var tmp = document.createElement("div");
     tmp.innerHTML = meta.html;
     var text = (tmp.textContent || "").replace(/\s+/g, " ").trim();
     text = text.replace(/—[^—]*$/, "").trim();
-    if(text) title = text.length > 140 ? text.slice(0,140) + "…" : text;
+    if(text){ title = text.length > 140 ? text.slice(0,140) + "…" : text; titleIsDefault = false; }
   } else if(data.filename){
-    title = data.filename.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim() || title;
+    title = data.filename.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim();
+    if(title) titleIsDefault = false;
   }
+  if(titleIsDefault) title = t("postTitle", {name:platName(platform)});
   var base = cleanName(title, platform + "-download");
   var opts = [], preview = "", bindPreview = null;
   var portrait = platform === "instagram" || platform === "tiktok" ||
@@ -1046,19 +1358,25 @@ function renderCobaltResult(url, platform, data, meta){
         : videoPreview(items[0].url, items[0].thumb, portrait);
     } else {
       preview = '<div class="gallery">' + items.map(function(it, i){
+        var capType = it.type === "photo" ? "photo" : "video";
+        var cap = t(capType === "photo" ? "photoN" : "videoN", {n:numFmt(i+1)});
         var inner = it.type === "photo"
-          ? '<img src="' + esc(it.url) + '" alt="ছবি ' + (i+1) + '" loading="lazy">'
+          ? '<img src="' + esc(it.url) + '" alt="' + esc(cap) + '" data-cap-type="photo" data-cap-n="' + (i+1) + '" loading="lazy">'
           : '<video src="' + esc(it.url) + '" muted playsinline preload="metadata"' +
             (it.thumb ? ' poster="' + esc(it.thumb) + '"' : "") + '></video>';
-        return '<figure>' + inner + '<figcaption>' +
-          (it.type === "photo" ? "ছবি " : "ভিডিও ") + bnNum(i+1) + '</figcaption></figure>';
+        return '<figure>' + inner + '<figcaption data-cap-type="' + capType +
+          '" data-cap-n="' + (i+1) + '">' + esc(cap) + '</figcaption></figure>';
       }).join("") + '</div>';
     }
     items.forEach(function(it, i){
       var ext = it.type === "photo" ? ".jpg" : ".mp4";
       opts.push({
-        label:(it.type === "photo" ? "ছবি " : "ভিডিও ") + bnNum(i+1) + " ডাউনলোড",
-        sub: it.type === "photo" ? "JPG ছবি" : "MP4 ভিডিও · সেরা কোয়ালিটি",
+        label:(function(type, n){ return function(){
+          return t(type === "photo" ? "photoDownloadN" : "videoDownloadN", {n:numFmt(n)});
+        }; })(it.type, i+1),
+        sub:(function(type){ return function(){
+          return t(type === "photo" ? "jpgPhoto" : "mp4Best");
+        }; })(it.type),
         primary: i === 0,
         run:(function(index, e){ return function(btn){
           return downloadCobaltOption(url, "1080", "auto", btn, function(fresh){
@@ -1070,7 +1388,7 @@ function renderCobaltResult(url, platform, data, meta){
       });
     });
     if(data.audio) opts.push({
-      label:"অডিও MP3", sub:"পোস্টের শব্দ",
+      label:function(){ return t("audioMp3"); }, sub:function(){ return t("audioPost"); },
       run:function(btn){
         return downloadCobaltOption(url, "1080", "audio", btn, function(fresh){
           if(fresh.audio) return {url:fresh.audio,
@@ -1092,31 +1410,31 @@ function renderCobaltResult(url, platform, data, meta){
          and has no range support, so the player would pull the whole
          file). Fetch a fresh one only when play is tapped. */
       preview = '<div class="preview' + (portrait ? " portrait" : "") + '">' +
-        '<button type="button" class="play-overlay" id="cobaltPlay" aria-label="ভিডিও চালান">' +
+        '<button type="button" class="play-overlay" id="cobaltPlay" aria-label="' + esc(t("playVideo")) + '">' +
         '<span class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>' +
-        '<div class="preview-empty">প্রিভিউ দেখতে প্লে বাটনে চাপুন</div></div>';
+        '<div class="preview-empty">' + esc(t("tapPlay")) + '</div></div>';
       bindPreview = function(){
         var play = $("cobaltPlay");
         if(!play) return;
         play.addEventListener("click", function(){
           play.disabled = true;
           var label = play.parentNode.querySelector(".preview-empty");
-          if(label) label.textContent = "ভিডিও আনা হচ্ছে…";
+          if(label){ label.dataset.state = "loading"; label.textContent = t("loadingVideo"); }
           cobalt(url, "720", "auto").then(function(fresh){
             var file = cobaltFile(fresh, base, ".mp4");
             play.parentNode.innerHTML =
               '<video controls playsinline autoplay src="' + esc(file.url) + '"></video>';
           }).catch(function(err){
             play.disabled = false;
-            if(label) label.textContent = "প্রিভিউ দেখতে প্লে বাটনে চাপুন";
+            if(label){ label.dataset.state = ""; label.textContent = t("tapPlay"); }
             toast(cobaltErrorText(err), 6000);
           });
         });
       };
     }
     opts.push({
-      label: isImage ? "ছবি ডাউনলোড" : "সেরা কোয়ালিটি (HD)",
-      sub: isImage ? "মূল ছবি" : "MP4 ভিডিও",
+      label: function(){ return t(isImage ? "imageDownload" : "bestQualityHd"); },
+      sub: function(){ return t(isImage ? "originalImage" : "mp4Video"); },
       primary:true,
       run:function(btn){
         return downloadCobaltOption(url, "1080", "auto", btn, function(fresh){
@@ -1125,21 +1443,24 @@ function renderCobaltResult(url, platform, data, meta){
       }
     });
     if(!isImage){
-      [["720p HD","720"],["480p","480"],["360p · ছোট ফাইল","360"]].forEach(function(q){
+      [["720p HD","720"],["480p","480"],[null,"360"]].forEach(function(q){
         opts.push({
-          label:q[0], sub:"MP4 ভিডিও",
+          label: q[0] || function(){ return t("smallFileLabel"); },
+          sub: function(){ return t("mp4Video"); },
           run:(function(quality){ return function(btn){
             return downloadCobalt(url, quality, "auto", btn, title);
           }; })(q[1])
         });
       });
       opts.push({
-        label:"অডিও MP3", sub:"শুধু শব্দ",
+        label:function(){ return t("audioMp3"); }, sub:function(){ return t("audioOnly"); },
         run:function(btn){ return downloadCobalt(url, "1080", "audio", btn, title); }
       });
     }
   }
-  renderResult({title:title, author:author, platform:platform,
+  renderResult({
+    title: function(){ return titleIsDefault ? t("postTitle", {name:platName(platform)}) : title; },
+    author:author, platform:platform,
     previewHTML:preview, options:opts, bindPreview:bindPreview});
   return title;
 }
@@ -1152,14 +1473,25 @@ var busy = false, statusTimer = null;
    clears the list. */
 var recentItems = [];
 
+var statusState = null; /* {step, platform} while a search runs */
+var lastErrorFn = null;
+function statusStepText(step, platform){
+  if(step === 0) return t("statusVerify");
+  if(step === 1) return t("statusFetch", {name:platName(platform)});
+  if(step === 2) return t("statusWait");
+  return t("statusAlmost");
+}
 function setStatus(text){
   $("statusText").textContent = text;
   $("status").classList.toggle("show", !!text);
 }
+/* msg may be a function so a language switch can re-word the error */
 function showError(msg){
   var e = $("errorBox");
-  e.textContent = msg;
-  e.classList.toggle("show", !!msg);
+  lastErrorFn = (typeof msg === "function") ? msg : null;
+  var text = val(msg) || "";
+  e.textContent = text;
+  e.classList.toggle("show", !!text);
 }
 function updateDetect(){
   var raw = input.value.trim();
@@ -1167,14 +1499,12 @@ function updateDetect(){
   var box = $("detect");
   var url = firstUrl(raw);
   if(!url){
-    box.innerHTML = raw
-      ? "সঠিক লিংক মনে হচ্ছে না — https:// দিয়ে শুরু হওয়া পুরো লিংকটা পেস্ট করুন।"
-      : "YouTube · Facebook · TikTok · X · Instagram — সব পাবলিক পোস্ট চলবে।";
+    box.textContent = raw ? t("detectInvalid") : t("detectHint");
     return;
   }
   var key = platformOf(url);
-  box.innerHTML = '<span class="badge">' + badgeHTML(key) + PLATFORMS[key].name + '</span>' +
-    "<span>লিংক চেনা গেছে — এখন “ভিডিও খুঁজুন” চাপুন।</span>";
+  box.innerHTML = '<span class="badge">' + badgeHTML(key) + esc(platName(key)) + '</span>' +
+    "<span>" + esc(t("detectFound")) + "</span>";
 }
 input.addEventListener("input", updateDetect);
 input.addEventListener("keydown", function(e){ if(e.key === "Enter") search(); });
@@ -1186,33 +1516,36 @@ $("pasteBtn").addEventListener("click", function(){
     navigator.clipboard.readText().then(function(text){
       var url = firstUrl(text) || text.trim();
       if(url){ input.value = url; updateDetect(); search(); }
-      else toast("ক্লিপবোর্ডে কোনো লিংক পাওয়া যায়নি — আগে লিংকটা কপি করুন");
+      else toast(t("clipboardNoLink"));
     }).catch(function(){
       input.focus();
-      toast("বাক্সে লং-প্রেস করে Paste চাপুন");
+      toast(t("clipboardLongPress"));
     });
   } else {
     input.focus();
-    toast("বাক্সে লং-প্রেস করে Paste চাপুন");
+    toast(t("clipboardLongPress"));
   }
 });
 
-function addRecent(url, title, platform){
-  recentItems = recentItems.filter(function(r){ return r.url !== url; });
-  recentItems.unshift({url:url, title:title || PLATFORMS[platform].name, platform:platform});
-  recentItems = recentItems.slice(0, 6);
+function renderRecent(){
   var list = $("recentList"); list.innerHTML = "";
   recentItems.forEach(function(r){
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = PLATFORMS[r.platform].name + " · " + r.title;
+    b.textContent = platName(r.platform) + " · " + r.title;
     b.title = r.url;
     b.addEventListener("click", function(){
       input.value = r.url; updateDetect(); search();
     });
     list.appendChild(b);
   });
-  $("recent").classList.add("show");
+  $("recent").classList.toggle("show", recentItems.length > 0);
+}
+function addRecent(url, title, platform){
+  recentItems = recentItems.filter(function(r){ return r.url !== url; });
+  recentItems.unshift({url:url, title:title || platName(platform), platform:platform});
+  recentItems = recentItems.slice(0, 6);
+  renderRecent();
 }
 
 function search(){
@@ -1220,7 +1553,7 @@ function search(){
   var url = firstUrl(input.value) || input.value.trim();
   showError("");
   if(!/^https?:\/\/\S+\.\S+/i.test(url)){
-    showError("আগে একটা সঠিক লিংক পেস্ট করুন। যেমন: https://www.youtube.com/watch?v=… অথবা কোনো রিল/ভিডিওর Share লিংক।");
+    showError(function(){ return t("errBadLink"); });
     input.focus();
     return;
   }
@@ -1228,17 +1561,15 @@ function search(){
   var platform = platformOf(url);
   busy = true;
   goBtn.disabled = true;
-  goLabel.textContent = "খোঁজা হচ্ছে…";
+  goLabel.textContent = t("goSearching");
   $("result").classList.remove("show");
-  var steps = [
-    "লিংক যাচাই হচ্ছে…",
-    PLATFORMS[platform].name + " থেকে তথ্য আনা হচ্ছে…",
-    "সার্ভারে খোঁজা হচ্ছে, একটু অপেক্ষা করুন…",
-    "প্রায় হয়ে গেছে…"
-  ];
-  var si = 0; setStatus(steps[0]);
+  var si = 0;
+  statusState = {step:si, platform:platform};
+  setStatus(statusStepText(si, platform));
   statusTimer = setInterval(function(){
-    si = Math.min(si + 1, steps.length - 1); setStatus(steps[si]);
+    si = Math.min(si + 1, 3);
+    statusState = {step:si, platform:platform};
+    setStatus(statusStepText(si, platform));
   }, 3500);
 
   var job;
@@ -1252,28 +1583,93 @@ function search(){
   job.then(function(title){
     addRecent(url, title, platform);
   }).catch(function(err){
-    var msg = (err && err.message && /[\u0980-\u09FF]/.test(err.message))
-      ? err.message : cobaltErrorText(err);
-    showError(msg);
+    showError(function(){
+      return (err && err.key) ? t(err.key) : cobaltErrorText(err);
+    });
   }).then(function(){
     busy = false;
     goBtn.disabled = false;
-    goLabel.textContent = "ভিডিও খুঁজুন";
+    goLabel.textContent = t("goFind");
     clearInterval(statusTimer);
+    statusState = null;
     setStatus("");
   });
 }
 goBtn.addEventListener("click", search);
-updateDetect();
 
-/* Opened with ?url=… (or shared text): fill in and search right away. */
+/* Switch the whole page between Bengali and English. Static text is
+   tagged with data-i18n; dynamic areas (detect line, status, error,
+   result labels, fallback, recent list) are re-worded in place, so
+   nothing is re-fetched and a playing preview keeps playing. */
+function applyLang(lang, updateUrl){
+  LANG = (lang === "en") ? "en" : "bn";
+  document.documentElement.lang = LANG;
+  document.title = t("docTitle");
+  var meta = document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute("content", t("metaDesc"));
+  var bnBtn = $("langBn"), enBtn = $("langEn");
+  bnBtn.classList.toggle("active", LANG === "bn");
+  enBtn.classList.toggle("active", LANG === "en");
+  bnBtn.setAttribute("aria-pressed", LANG === "bn" ? "true" : "false");
+  enBtn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function(el){
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-num]"), function(el){
+    el.textContent = digit(Number(el.getAttribute("data-num")));
+  });
+  $("chips").setAttribute("aria-label", t("chipsLabel"));
+  $("clearBtn").setAttribute("aria-label", t("clearLabel"));
+  if(currentHintKey) input.placeholder = PLATFORMS[currentHintKey].hint[LANG];
+  goLabel.textContent = busy ? t("goSearching") : t("goFind");
+  buildPlatformGrid();
+  updateDetect();
+  if(statusState) setStatus(statusStepText(statusState.step, statusState.platform));
+  if(lastErrorFn && $("errorBox").classList.contains("show")){
+    $("errorBox").textContent = lastErrorFn();
+  }
+  if(lastResult && $("result").classList.contains("show")) refreshResultText();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cap-type]"), function(el){
+    var cap = t(el.getAttribute("data-cap-type") === "photo" ? "photoN" : "videoN",
+      {n:numFmt(Number(el.getAttribute("data-cap-n")))});
+    if(el.tagName === "IMG") el.alt = cap; else el.textContent = cap;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-alt-key]"), function(el){
+    el.alt = t(el.getAttribute("data-alt-key"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".play-overlay"), function(el){
+    el.setAttribute("aria-label", t("playVideo"));
+  });
+  var empty = document.querySelector(".preview-empty");
+  if(empty) empty.textContent = empty.dataset.state === "loading" ? t("loadingVideo") : t("tapPlay");
+  if(lastFallbackFile && !$("fallback").hidden) setFallbackText(lastFallbackFile);
+  renderRecent();
+  if(updateUrl){
+    try{
+      var q = new URLSearchParams(location.search);
+      q.set("lang", LANG);
+      history.replaceState(null, "", "?" + q.toString());
+    }catch(e){}
+  }
+}
+$("langBn").addEventListener("click", function(){ applyLang("bn", true); });
+$("langEn").addEventListener("click", function(){ applyLang("en", true); });
+
+/* Opened with ?lang=en and/or ?url=… (or shared text): apply the
+   language first, then fill in and search right away. */
 (function(){
+  var shared = "";
   try{
     var q = new URLSearchParams(location.search);
-    var shared = q.get("url") || q.get("text") || q.get("link") || "";
-    var url = firstUrl(shared);
-    if(url){ input.value = url; updateDetect(); search(); }
+    if(q.get("lang") === "en") LANG = "en";
+    shared = q.get("url") || q.get("text") || q.get("link") || "";
   }catch(e){}
+  applyLang(LANG, false);
+  var url = firstUrl(shared);
+  if(url){ input.value = url; updateDetect(); search(); }
 })();
 </script>
 </body>
