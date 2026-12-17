@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন — ফ্রি, লগইন ছাড়াই।">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12v26m0 0 11-11M32 38 21 27M16 46h32v6H16z' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f1; --card:#ffffff; --card2:#f4f8f6; --ink:#10231c; --muted:#557065;
+  --line:#d8e4de; --brand:#059669; --brand-d:#047857; --brand-soft:#d9f2e6;
+  --accent:#f97316; --accent-d:#ea580c; --danger:#dc2626; --danger-bg:#fef2f2;
+  --hero1:#062e2b; --hero2:#065f46; --shadow:0 18px 44px rgba(6,60,45,.14);
+  --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1210; --card:#13201b; --card2:#0f1a16; --ink:#e8f3ee; --muted:#93ada2;
+    --line:#22362e; --brand:#10b981; --brand-d:#34d399; --brand-soft:#123528;
+    --danger:#f87171; --danger-bg:#2a1414; --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+  font-size:16.5px; line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:
+    radial-gradient(circle at 88% -10%,rgba(249,115,22,.35),transparent 42%),
+    radial-gradient(circle at 6% 115%,rgba(16,185,129,.4),transparent 46%),
+    linear-gradient(140deg,var(--hero1),var(--hero2));
+  color:#fff; padding:34px 0 92px; position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.16;
+  background-image:radial-gradient(rgba(255,255,255,.9) 1.2px,transparent 1.3px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);
+          mask-image:linear-gradient(180deg,#000,transparent 78%);
+}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:58px;height:58px;flex:0 0 58px;border-radius:17px;
+  background:linear-gradient(150deg,#f97316,#ea580c);
+  display:grid;place-items:center;box-shadow:0 10px 26px rgba(249,115,22,.45);
+}
+.logo svg{width:32px;height:32px}
+h1{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:clamp(27px,6vw,40px);line-height:1.15;margin:0;font-weight:800;
+}
+.tagline{margin:14px 0 0;color:#cdeadd;font-size:clamp(15.5px,3.6vw,18px);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;
+  padding:7px 15px 7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:15px;
+  transition:background .15s,transform .15s;
+}
+.chip:hover{background:rgba(255,255,255,.22)}
+.chip:active{transform:scale(.97)}
+.chip .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 26px}
+.chip svg{width:15px;height:15px;fill:#fff}
+
+/* ---------- Downloader card ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.tool{margin-top:-68px;position:relative;z-index:2;padding:22px}
+.tool label{font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px}
+.step-no{
+  width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;
+  display:inline-grid;place-items:center;font-size:14.5px;font-weight:700;flex:0 0 26px;
+}
+.input-row{display:flex;gap:10px;margin-top:13px}
+.url-box{
+  flex:1;display:flex;align-items:center;gap:8px;min-width:0;
+  border:2px solid var(--line);border-radius:14px;padding:0 8px 0 14px;background:var(--card2);
+  transition:border-color .15s;
+}
+.url-box:focus-within{border-color:var(--brand)}
+.url-box svg{flex:0 0 20px;width:20px;height:20px;stroke:var(--muted)}
+#urlInput{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  min-height:52px;font-size:16px;padding:10px 0;
+}
+#urlInput::placeholder{color:var(--muted)}
+.icon-btn{
+  flex:0 0 auto;min-width:44px;min-height:44px;border-radius:11px;border:0;
+  background:transparent;color:var(--muted);display:grid;place-items:center;
+}
+.icon-btn:hover{background:var(--brand-soft);color:var(--brand-d)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor}
+.icon-btn[hidden]{display:none}
+.paste-btn{
+  flex:0 0 auto;min-height:56px;padding:0 20px;border-radius:14px;
+  border:2px solid var(--brand);background:var(--brand-soft);color:var(--brand-d);
+  font-weight:700;display:inline-flex;align-items:center;gap:8px;
+}
+.paste-btn svg{width:19px;height:19px;stroke:currentColor}
+.paste-btn:active{transform:scale(.98)}
+.detect{margin-top:11px;min-height:26px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+.detect .badge{
+  display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--brand-d);
+  background:var(--brand-soft);border-radius:999px;padding:3px 13px 3px 9px;
+}
+.detect .badge .dot{width:22px;height:22px;border-radius:7px;display:grid;place-items:center}
+.detect .badge svg{width:12px;height:12px;fill:#fff}
+.go-btn{
+  width:100%;margin-top:12px;min-height:60px;border:0;border-radius:15px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-d));color:#fff;
+  font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 12px 28px rgba(249,115,22,.35);transition:transform .12s,opacity .15s;
+}
+.go-btn svg{width:23px;height:23px;stroke:#fff}
+.go-btn:active{transform:scale(.985)}
+.go-btn:disabled{opacity:.55;cursor:wait;box-shadow:none}
+.spinner{
+  width:22px;height:22px;border-radius:50%;flex:0 0 22px;
+  border:3px solid rgba(255,255,255,.35);border-top-color:#fff;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
+.status{margin-top:14px;display:none;align-items:center;gap:11px;color:var(--muted);font-weight:600}
+.status.show{display:flex}
+.status .spinner{border-color:var(--brand-soft);border-top-color:var(--brand)}
+.error{
+  display:none;margin-top:14px;background:var(--danger-bg);color:var(--danger);
+  border:1px solid currentColor;border-radius:13px;padding:13px 16px;font-weight:600;
+}
+.error.show{display:block}
+.recent{margin-top:16px;display:none}
+.recent.show{display:block}
+.recent h3{margin:0 0 8px;font-size:14.5px;color:var(--muted);font-weight:600}
+.recent-list{display:flex;flex-wrap:wrap;gap:8px}
+.recent button{
+  border:1px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:999px;padding:8px 14px;min-height:40px;font-size:14.5px;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* ---------- Result ---------- */
+.result{margin-top:22px;padding:22px;display:none}
+.result.show{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.result.show{animation:none}}
+.result-head{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;margin-bottom:15px}
+.preview{
+  position:relative;border-radius:16px;overflow:hidden;background:#000;
+  aspect-ratio:16/9;display:grid;place-items:center;
+}
+.preview.portrait{aspect-ratio:4/5;max-height:560px;margin:0 auto;width:min(100%,448px)}
+.preview video,.preview img.main{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.preview iframe{width:100%;height:100%;border:0;display:block}
+.play-overlay{
+  position:absolute;inset:0;border:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));
+  display:grid;place-items:center;cursor:pointer;width:100%;
+}
+.play-circle{
+  width:74px;height:74px;border-radius:50%;background:rgba(220,38,38,.94);
+  display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.45);
+}
+.play-circle svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.gallery figure{margin:0;position:relative;border-radius:13px;overflow:hidden;background:#000;aspect-ratio:1}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{
+  position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;
+  font-size:12.5px;font-weight:600;border-radius:7px;padding:2px 9px;
+}
+.meta{margin-top:16px}
+.meta h2{margin:0;font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+.meta-line{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:7px;color:var(--muted);font-size:15px}
+.meta-line b{color:var(--ink);font-weight:600}
+.options-title{margin:20px 0 11px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px}
+.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px}
+.opt{
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:15px;padding:14px 15px;min-height:74px;text-align:left;
+  display:flex;flex-direction:column;gap:2px;justify-content:center;
+  transition:border-color .15s,transform .12s;
+}
+.opt:hover{border-color:var(--brand)}
+.opt:active{transform:scale(.98)}
+.opt:disabled{opacity:.6;cursor:wait}
+.opt .opt-label{font-weight:700;font-size:17.5px;display:flex;align-items:center;gap:8px}
+.opt .opt-label svg{width:19px;height:19px;stroke:var(--brand);flex:0 0 19px}
+.opt .opt-sub{color:var(--muted);font-size:13.5px}
+.opt.primary{
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));border-color:transparent;color:#fff;
+  box-shadow:0 10px 24px rgba(5,150,105,.32);
+}
+.opt.primary .opt-label svg{stroke:#fff}
+.opt.primary .opt-sub{color:#cdeadd}
+.opt .bar{height:6px;border-radius:99px;background:var(--brand-soft);margin-top:8px;overflow:hidden;display:none}
+.opt .bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .2s}
+.opt.primary .bar{background:rgba(255,255,255,.3)}
+.opt.primary .bar i{background:#fff}
+.result-note{margin-top:15px;color:var(--muted);font-size:14.5px}
+
+/* ---------- Sections ---------- */
+section.block{margin-top:40px}
+section.block>h2{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:25px;margin:0 0 16px;
+}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.step{padding:20px 18px}
+.step .num{
+  width:40px;height:40px;border-radius:13px;background:var(--brand-soft);color:var(--brand-d);
+  font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:20px;display:grid;place-items:center;
+}
+.step h3{margin:13px 0 5px;font-size:17.5px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+.plat{padding:18px;display:flex;gap:14px;align-items:flex-start}
+.plat .dot{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 46px}
+.plat .dot svg{width:23px;height:23px;fill:#fff}
+.plat h3{margin:1px 0 3px;font-size:17px}
+.plat p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+details.card{padding:0 20px;margin-bottom:11px}
+details summary{
+  min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-weight:700;cursor:pointer;list-style:none;padding:8px 0;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:24px;color:var(--brand);font-weight:400;flex:0 0 auto}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--muted)}
+footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;line-height:1.7}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px);z-index:50;max-width:min(92vw,480px);
+  background:#10231c;color:#eafff4;border-radius:14px;padding:14px 19px;font-weight:600;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);transition:transform .3s ease;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:640px){
+  .hero{padding:26px 0 84px}
+  .tool{padding:18px 16px}
+  .result{padding:18px 16px}
+  .input-row{flex-direction:column}
+  .paste-btn{justify-content:center;min-height:52px}
+  .steps{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr 1fr}
+  .opt{padding:13px 12px}
+  .opt .opt-label{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+      </div>
+      <h1>সোশ্যাল মিডিয়া ডাউনলোডার</h1>
+    </div>
+    <p class="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
+    <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card tool">
+    <label for="urlInput"><span class="step-no">১</span> ভিডিও বা পোস্টের লিংক পেস্ট করুন</label>
+    <div class="input-row">
+      <div class="url-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <input id="urlInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="https://www.youtube.com/watch?v=…">
+        <button class="icon-btn" id="clearBtn" type="button" aria-label="লিংক মুছুন" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <button class="paste-btn" id="pasteBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2.5A1.5 1.5 0 0 1 20 6v13.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5V6A1.5 1.5 0 0 1 5.5 4.5H8"/></svg>
+        পেস্ট করুন
+      </button>
+    </div>
+    <div class="detect" id="detect" aria-live="polite"></div>
+    <button class="go-btn" id="goBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+      <span id="goLabel">ভিডিও খুঁজুন</span>
+    </button>
+    <div class="status" id="status" aria-live="polite"><span class="spinner"></span><span id="statusText"></span></div>
+    <div class="error" id="errorBox" role="alert"></div>
+    <div class="recent" id="recent">
+      <h3>সাম্প্রতিক ডাউনলোড (শুধু এই সেশনে)</h3>
+      <div class="recent-list" id="recentList"></div>
+    </div>
+  </div>
+
+  <div class="card result" id="result" aria-live="polite">
+    <div class="result-head"><span class="step-no">২</span> প্রিভিউ দেখুন, কোয়ালিটি বেছে ডাউনলোড করুন</div>
+    <div id="previewBox"></div>
+    <div class="meta">
+      <h2 id="metaTitle"></h2>
+      <div class="meta-line" id="metaLine"></div>
+    </div>
+    <div class="options-title">ডাউনলোডের অপশন</div>
+    <div class="options" id="options"></div>
+    <p class="result-note" id="resultNote"></p>
+  </div>
+
+  <section class="block">
+    <h2>কীভাবে ব্যবহার করবেন</h2>
+    <div class="steps">
+      <div class="card step"><div class="num">১</div><h3>লিংক কপি করুন</h3><p>YouTube, Facebook, TikTok, X বা Instagram অ্যাপে পোস্টের <b>Share → Copy link</b> চাপুন।</p></div>
+      <div class="card step"><div class="num">২</div><h3>এখানে পেস্ট করুন</h3><p>উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।</p></div>
+      <div class="card step"><div class="num">৩</div><h3>কোয়ালিটি বেছে নামান</h3><p>1080p, 720p, 360p, অডিও (MP3) বা ফটো — যেটা চান সেটাতে চাপ দিলেই ডাউনলোড শুরু হবে।</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>কোন প্ল্যাটফর্ম থেকে কী নামানো যায়</h2>
+    <div class="platforms" id="platformGrid"></div>
+  </section>
+
+  <section class="block">
+    <h2>সাধারণ প্রশ্ন</h2>
+    <details class="card"><summary>প্রাইভেট পোস্ট কি নামানো যাবে?</summary>
+      <p>না। শুধু পাবলিক পোস্ট নামানো যায় — যেটা লগইন ছাড়াই সবাই দেখতে পারে। প্রাইভেট অ্যাকাউন্ট, বন্ধুদের জন্য করা পোস্ট বা লগইন লাগে এমন কনটেন্ট এখানে আসবে না।</p></details>
+    <details class="card"><summary>ডাউনলোড শুরু না হয়ে ভিডিও চালু হয়ে গেলে কী করব?</summary>
+      <p>কখনো কখনো ব্রাউজার ফাইলটা নতুন ট্যাবে খুলে চালিয়ে দেয়। তখন ওই ট্যাবের <b>⋮ (তিন ডট) মেনু → Download</b> চাপলেই সেভ হয়ে যাবে। ফটোর ক্ষেত্রে ছবির ওপর লং-প্রেস করে <b>“Download image”</b> বেছে নিন।</p></details>
+    <details class="card"><summary>এই পেজটা ফোনে অ্যাপের মতো রাখব কীভাবে?</summary>
+      <p>Chrome-এ এই পেজ খুলে <b>⋮ মেনু → “Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। তাহলে হোম স্ক্রিনে আইকন আসবে, এক চাপেই খুলবে — ঠিক অ্যাপের মতো। লিংকটা বুকমার্ক করেও রাখতে পারেন।</p></details>
+    <details class="card"><summary>কোয়ালিটি কম আসছে কেন?</summary>
+      <p>মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।</p></details>
+    <details class="card"><summary>আমার লিংক কি কোথাও জমা থাকে?</summary>
+      <p>না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।</p></details>
+  </section>
+
+  <footer>
+    শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>
+    এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------------- Platforms ---------------- */
+var ICONS = {
+  youtube:'<path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2C23 15.85 23 12 23 12ZM9.8 15.5v-7l6 3.5-6 3.5Z"/>',
+  facebook:'<path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8Z"/>',
+  tiktok:'<path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.5-2.5 5.7-5.8 5.7A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.6 6-5.4v3.1c-1.6-.3-3 .8-3 2.3 0 1.3 1.1 2.4 2.5 2.4 1.5 0 2.7-1.1 2.7-2.9V3h3.2Z"/>',
+  x:'<path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.3l7.3-8.3L2 3h6.4l4.4 5.9L17.9 3Zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3Z"/>',
+  instagram:'<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/>',
+  other:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm7 6h-3.4a15 15 0 0 0-1.3-3.4A8 8 0 0 1 19 9ZM12 5.2c.8 1 1.7 2.3 2.2 3.8H9.8C10.3 7.5 11.2 6.2 12 5.2ZM5 9a8 8 0 0 1 4.7-3.4A15 15 0 0 0 8.4 9H5Zm-.2 4c-.1-.6-.1-1.4 0-2h3.4c-.1.7-.1 1.3 0 2H4.8Zm.2 2h3.4c.3 1.2.7 2.4 1.3 3.4A8 8 0 0 1 5 15Zm7 3.8c-.8-1-1.7-2.3-2.2-3.8h4.4c-.5 1.5-1.4 2.8-2.2 3.8Zm2.3-.4c.6-1 1-2.2 1.3-3.4H19a8 8 0 0 1-4.7 3.4Zm1.3-5.4c.1-.7.1-1.3 0-2h3.4c.1.6.1 1.4 0 2h-3.4Z"/>'
+};
+var PLATFORMS = {
+  youtube:{name:"YouTube", color:"#dc2626", hint:"https://www.youtube.com/watch?v=… অথবা Shorts-এর লিংক",
+    desc:"ভিডিও ও Shorts — 1080p / 720p / 480p / 360p, অডিও (MP3) আর থাম্বনেইল ছবি।"},
+  facebook:{name:"Facebook", color:"#1877f2", hint:"https://www.facebook.com/reel/… অথবা fb.watch/…",
+    desc:"পাবলিক ভিডিও ও রিল — HD কোয়ালিটি আর অডিও (MP3)।"},
+  tiktok:{name:"TikTok", color:"#111827", hint:"https://www.tiktok.com/@user/video/… অথবা vt.tiktok.com/…",
+    desc:"ওয়াটারমার্ক ছাড়া HD ভিডিও, ফটো পোস্টের সব ছবি আর অডিও।"},
+  x:{name:"X (Twitter)", color:"#000000", hint:"https://x.com/user/status/…",
+    desc:"পোস্টের ভিডিও ও ফটো — সেরা কোয়ালিটিতে, অডিওসহ।"},
+  instagram:{name:"Instagram", color:"#c13584", hint:"https://www.instagram.com/reel/… অথবা /p/…",
+    desc:"পাবলিক রিল, ভিডিও ও ফটো পোস্ট — সব ছবিসহ।"},
+  other:{name:"অন্যান্য সাইট", color:"#059669", hint:"যেকোনো পাবলিক ভিডিও পোস্টের লিংক",
+    desc:"Reddit, Pinterest, Vimeo, Twitch ক্লিপসহ আরও অনেক সাইটের পাবলিক পোস্ট।"}
+};
+function platformOf(url){
+  var u = url.toLowerCase();
+  if(/(youtube\.com|youtu\.be)/.test(u)) return "youtube";
+  if(/(facebook\.com|fb\.watch|fb\.com|fb\.gg)/.test(u)) return "facebook";
+  if(/tiktok\.com/.test(u)) return "tiktok";
+  if(/(^|\/\/|\.)(x\.com|twitter\.com)/.test(u)) return "x";
+  if(/instagram\.com/.test(u)) return "instagram";
+  return "other";
+}
+function badgeHTML(key){
+  var p = PLATFORMS[key];
+  return '<span class="dot" style="background:'+p.color+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[key]+'</svg></span>';
+}
+
+/* Chips + platform grid */
+(function(){
+  var chips = $("chips"), grid = $("platformGrid");
+  ["youtube","facebook","tiktok","x","instagram"].forEach(function(key){
+    var p = PLATFORMS[key];
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.innerHTML = badgeHTML(key) + p.name;
+    b.addEventListener("click", function(){
+      $("urlInput").placeholder = p.hint;
+      $("urlInput").focus();
+      window.scrollTo({top:0, behavior:"smooth"});
+      toast(p.name + "-এর লিংক পেস্ট করুন");
+    });
+    chips.appendChild(b);
+  });
+  Object.keys(PLATFORMS).forEach(function(key){
+    var p = PLATFORMS[key];
+    var d = document.createElement("div");
+    d.className = "card plat";
+    d.innerHTML = badgeHTML(key) + "<div><h3>"+p.name+"</h3><p>"+p.desc+"</p></div>";
+    grid.appendChild(d);
+  });
+})();
+
+/* ---------------- Helpers ---------------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmtBytes(n){
+  n = Number(n); if(!n || n <= 0) return "";
+  var units = ["B","KB","MB","GB"], i = 0;
+  while(n >= 1024 && i < 3){ n /= 1024; i++; }
+  return (n >= 100 ? Math.round(n) : n.toFixed(1)) + " " + units[i];
+}
+function fmtDur(sec){
+  sec = Math.round(Number(sec) || 0); if(!sec) return "";
+  var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+  var mm = h ? String(m).padStart(2,"0") : String(m);
+  return (h ? h+":" : "") + mm + ":" + String(s).padStart(2,"0");
+}
+function bnNum(n){
+  return Number(n).toLocaleString("bn-BD");
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4200);
+}
+function fetchTimeout(url, opts, ms){
+  opts = opts || {};
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  if(ctrl) opts.signal = ctrl.signal;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms || 20000) : null;
+  return fetch(url, opts).then(function(r){
+    if(timer) clearTimeout(timer); return r;
+  }, function(e){
+    if(timer) clearTimeout(timer); throw e;
+  });
+}
+function firstUrl(text){
+  var m = String(text || "").match(/https?:\/\/[^\s"'<>]+/i);
+  return m ? m[0].replace(/[)\].,]+$/,"") : "";
+}
+function cleanName(name, fallback){
+  name = String(name || "").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim();
+  if(name.length > 90) name = name.slice(0,90).trim();
+  return name || fallback;
+}
+
+/* ---------------- Cobalt (public instances, browser-direct) ---------------- */
+var COBALT = [
+  "https://rue-cobalt.xenon.zone",
+  "https://cobaltapi.cjs.nz",
+  "https://api.cobalt.liubquanti.click"
+];
+function cobaltOnce(instance, url, quality, mode){
+  var body = {
+    url: url,
+    videoQuality: String(quality || "1080"),
+    downloadMode: mode || "auto",
+    filenameStyle: "pretty",
+    youtubeVideoCodec: "h264",
+    audioFormat: "mp3",
+    tiktokFullAudio: true
+  };
+  return fetchTimeout(instance + "/", {
+    method: "POST",
+    headers: {"Accept":"application/json","Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  }, 30000).then(function(r){
+    return r.json().catch(function(){ throw new Error("bad"); }).then(function(data){
+      if(data && (data.status === "tunnel" || data.status === "redirect" || data.status === "picker")){
+        data._instance = instance; return data;
+      }
+      var code = data && data.error && data.error.code ? data.error.code : "unknown";
+      throw new Error(code);
+    });
+  });
+}
+function cobalt(url, quality, mode){
+  var attempts = COBALT.map(function(inst){ return cobaltOnce(inst, url, quality, mode); });
+  if(Promise.any) return Promise.any(attempts);
+  return new Promise(function(resolve, reject){
+    var left = attempts.length, lastErr = null;
+    attempts.forEach(function(p){
+      p.then(resolve, function(e){ lastErr = e; if(--left === 0) reject(lastErr); });
+    });
+  });
+}
+function cobaltErrorText(err){
+  var code = err && err.message ? err.message : "";
+  if(/fetch\.empty|fetch\.fail|link\.invalid|unsupported/.test(code))
+    return "এই লিংক থেকে কিছু পাওয়া যায়নি। পোস্টটা পাবলিক তো? প্রাইভেট পোস্ট, মুছে ফেলা পোস্ট বা শুধু লেখা (ভিডিও/ফটো ছাড়া) পোস্ট নামানো যায় না। লিংকটা ঠিকমতো কপি হয়েছে কিনা দেখে আবার চেষ্টা করুন।";
+  if(/youtube\.login|youtube\.decipher|youtube\.token/.test(code))
+    return "YouTube এই মুহূর্তে সার্ভারকে আটকে দিচ্ছে। একটু পরে আবার চেষ্টা করুন, অথবা অন্য কোয়ালিটি বেছে দেখুন।";
+  if(/rate|limit/.test(code))
+    return "সার্ভারে এখন অনেক চাপ। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(/auth|jwt|turnstile/.test(code))
+    return "ডাউনলোড সার্ভার এই মুহূর্তে সাড়া দিচ্ছে না। একটু পরে আবার চেষ্টা করুন।";
+  return "দুঃখিত, এই লিংকটা থেকে ডাউনলোড আনা যায়নি। লিংকটা পাবলিক পোস্টের কিনা যাচাই করে আবার চেষ্টা করুন।";
+}
+
+/* ---------------- Download mechanics ---------------- */
+function triggerAnchor(url, filename, newTab){
+  var a = document.createElement("a");
+  a.href = url;
+  if(filename) a.download = filename;
+  if(newTab){ a.target = "_blank"; a.rel = "noopener"; }
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function isTunnel(url){
+  return COBALT.some(function(inst){ return url.indexOf(inst + "/") === 0; });
+}
+function downloadDirect(url, filename, btn){
+  /* Cobalt tunnels answer with an attachment header: a plain click downloads. */
+  if(isTunnel(url)){ triggerAnchor(url, filename, false); toast("ডাউনলোড শুরু হয়েছে ⬇"); return Promise.resolve(); }
+  var sub = btn ? btn.querySelector(".opt-sub") : null;
+  var bar = btn ? btn.querySelector(".bar") : null;
+  var fill = bar ? bar.querySelector("i") : null;
+  var oldSub = sub ? sub.textContent : "";
+  if(btn) btn.disabled = true;
+  if(sub) sub.textContent = "ডাউনলোড হচ্ছে…";
+  if(bar) bar.style.display = "block";
+  return fetchTimeout(url, {}, 120000).then(function(resp){
+    if(!resp.ok) throw new Error("http " + resp.status);
+    var total = Number(resp.headers.get("content-length")) || 0;
+    if(resp.body && resp.body.getReader && total > 0){
+      var reader = resp.body.getReader(), chunks = [], got = 0;
+      var pump = function(){
+        return reader.read().then(function(step){
+          if(step.done) return new Blob(chunks);
+          chunks.push(step.value); got += step.value.length;
+          var pct = Math.min(100, Math.round(got / total * 100));
+          if(fill) fill.style.width = pct + "%";
+          if(sub) sub.textContent = "ডাউনলোড হচ্ছে… " + pct + "% (" + fmtBytes(got) + ")";
+          return pump();
+        });
+      };
+      return pump();
+    }
+    return resp.blob();
+  }).then(function(blob){
+    if(!blob || blob.size === 0) throw new Error("empty");
+    var obj = URL.createObjectURL(blob);
+    triggerAnchor(obj, filename, false);
+    setTimeout(function(){ URL.revokeObjectURL(obj); }, 60000);
+    toast("ডাউনলোড শুরু হয়েছে ⬇");
+  }).catch(function(){
+    triggerAnchor(url, filename, true);
+    toast("ফাইলটা নতুন ট্যাবে খুলেছে — ⋮ মেনু থেকে Download চাপুন, ফটো হলে লং-প্রেস করুন");
+  }).then(function(){
+    if(btn) btn.disabled = false;
+    if(sub) sub.textContent = oldSub;
+    if(bar){ bar.style.display = "none"; if(fill) fill.style.width = "0"; }
+  });
+}
+function downloadCobalt(sourceUrl, quality, mode, btn, label){
+  var sub = btn ? btn.querySelector(".opt-sub") : null;
+  var oldSub = sub ? sub.textContent : "";
+  if(btn) btn.disabled = true;
+  if(sub) sub.textContent = "সার্ভার থেকে তৈরি হচ্ছে… একটু অপেক্ষা করুন";
+  return cobalt(sourceUrl, quality, mode).then(function(data){
+    if(data.status === "picker"){
+      var first = (data.picker || [])[0];
+      if(mode === "audio" && data.audio){
+        return downloadDirect(data.audio, data.audioFilename || "audio.mp3", btn);
+      }
+      if(first) return downloadDirect(first.url, cleanName(label, "download") + (first.type === "photo" ? ".jpg" : ".mp4"), btn);
+      throw new Error("empty");
+    }
+    return downloadDirect(data.url, data.filename || cleanName(label, "download.mp4"), btn);
+  }).catch(function(err){
+    toast(cobaltErrorText(err));
+  }).then(function(){
+    if(btn) btn.disabled = false;
+    if(sub && sub.textContent.indexOf("তৈরি হচ্ছে") > -1) sub.textContent = oldSub;
+  });
+}
+
+/* ---------------- Result rendering ---------------- */
+var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>';
+function renderResult(data){
+  /* data: {title, author, platform, duration, views, previewHTML, options:[{label,sub,primary,run(btn)}], note} */
+  $("previewBox").innerHTML = data.previewHTML || "";
+  $("metaTitle").textContent = data.title || "ডাউনলোডের জন্য প্রস্তুত";
+  var bits = [];
+  bits.push("<span><b>" + esc(PLATFORMS[data.platform].name) + "</b></span>");
+  if(data.author) bits.push("<span>" + esc(data.author) + "</span>");
+  if(data.duration) bits.push("<span>দৈর্ঘ্য: <b>" + fmtDur(data.duration) + "</b></span>");
+  if(data.views) bits.push("<span><b>" + bnNum(data.views) + "</b> বার দেখা হয়েছে</span>");
+  $("metaLine").innerHTML = bits.join("");
+  var box = $("options"); box.innerHTML = "";
+  data.options.forEach(function(opt){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (opt.primary ? " primary" : "");
+    b.innerHTML = '<span class="opt-label">' + DL_ICON + esc(opt.label) + '</span>' +
+                  '<span class="opt-sub">' + esc(opt.sub || "") + '</span>' +
+                  '<span class="bar"><i></i></span>';
+    b.addEventListener("click", function(){ opt.run(b); });
+    box.appendChild(b);
+  });
+  $("resultNote").textContent = data.note ||
+    "ডাউনলোড বাটনে চাপ দিলে ফাইলটা সরাসরি আপনার ডিভাইসে নামবে। বড় ফাইলে একটু সময় লাগতে পারে — পেজটা বন্ধ করবেন না।";
+  var r = $("result");
+  r.classList.add("show");
+  setTimeout(function(){ r.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+}
+function videoPreview(src, poster, portrait){
+  return '<div class="preview' + (portrait ? " portrait" : "") + '">' +
+    '<video controls playsinline preload="metadata" src="' + esc(src) + '"' +
+    (poster ? ' poster="' + esc(poster) + '"' : "") + '></video></div>';
+}
+function imagePreview(src, portrait){
+  return '<div class="preview' + (portrait ? " portrait" : "") + '">' +
+    '<img class="main" src="' + esc(src) + '" alt="পোস্টের ছবি"></div>';
+}
+
+/* ---------------- Per-platform fetchers ---------------- */
+function ytId(url){
+  var m = url.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : "";
+}
+function fetchYouTube(url){
+  var id = ytId(url);
+  if(!id) return Promise.reject(new Error("এই YouTube লিংকটা বোঝা যায়নি। ভিডিও খুলে Share → Copy link দিয়ে আবার কপি করুন।"));
+  var thumbMax = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+  var thumbHq  = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  var meta = {title:"YouTube ভিডিও", author:"", duration:0, views:0};
+  var oembed = fetchTimeout("https://www.youtube.com/oembed?format=json&url=" +
+      encodeURIComponent("https://www.youtube.com/watch?v=" + id), {}, 10000)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if(d){ meta.title = d.title || meta.title; meta.author = d.author_name || ""; } })
+    .catch(function(){});
+  var piped = Promise.any([
+      "https://api.piped.private.coffee/streams/" + id,
+      "https://pipedapi.ducks.party/streams/" + id
+    ].map(function(u){
+      return fetchTimeout(u, {}, 9000).then(function(r){
+        if(!r.ok) throw new Error("piped"); return r.json();
+      });
+    })).then(function(d){
+      if(d.title) meta.title = d.title;
+      if(d.uploader) meta.author = d.uploader;
+      meta.duration = d.duration || 0;
+      meta.views = d.views || 0;
+    }).catch(function(){});
+  return Promise.all([oembed, piped]).then(function(){
+    var isShort = /\/shorts\//.test(url);
+    var preview = '<div class="preview' + (isShort ? " portrait" : "") + '">' +
+      '<img class="main" src="' + thumbMax + '" alt="ভিডিওর থাম্বনেইল" ' +
+      'onerror="this.onerror=null;this.src=\'' + thumbHq + '\'">' +
+      '<button type="button" class="play-overlay" id="ytPlay" aria-label="ভিডিও চালান">' +
+      '<span class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>';
+    var opts = [
+      {label:"1080p Full HD", sub:"সেরা কোয়ালিটি · MP4", primary:true,
+       run:function(b){ return downloadCobalt(url, "1080", "auto", b, meta.title); }},
+      {label:"720p HD", sub:"MP4 ভিডিও",
+       run:function(b){ return downloadCobalt(url, "720", "auto", b, meta.title); }},
+      {label:"480p", sub:"MP4 ভিডিও · ছোট ফাইল",
+       run:function(b){ return downloadCobalt(url, "480", "auto", b, meta.title); }},
+      {label:"360p", sub:"MP4 ভিডিও · সবচেয়ে ছোট",
+       run:function(b){ return downloadCobalt(url, "360", "auto", b, meta.title); }},
+      {label:"অডিও MP3", sub:"শুধু শব্দ",
+       run:function(b){ return downloadCobalt(url, "1080", "audio", b, meta.title); }},
+      {label:"থাম্বনেইল ছবি", sub:"JPG ছবি",
+       run:function(b){ return downloadDirect(thumbMax, cleanName(meta.title,"thumbnail") + ".jpg", b); }}
+    ];
+    renderResult({
+      title: meta.title, author: meta.author, platform: "youtube",
+      duration: meta.duration, views: meta.views,
+      previewHTML: preview, options: opts,
+      note: "মূল ভিডিওতে যে কোয়ালিটি আছে তার বেশি পাওয়া যাবে না — যেমন 720p ভিডিওতে 1080p বেছে নিলে 720p-ই নামবে। বাটনে চাপ দিলে সার্ভার ফাইলটা তৈরি করে দেবে, কয়েক সেকেন্ড লাগতে পারে।"
+    });
+    var play = $("ytPlay");
+    if(play) play.addEventListener("click", function(){
+      play.parentNode.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id +
+        '?autoplay=1&rel=0" title="ভিডিও প্রিভিউ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    });
+    return meta.title;
+  });
+}
+
+function fetchTikTok(url){
+  var api = "https://www.tikwm.com/api/?hd=1&url=" + encodeURIComponent(url);
+  return fetchTimeout(api, {}, 25000).then(function(r){ return r.json(); })
+  .then(function(res){
+    if(!res || res.code !== 0 || !res.data) throw new Error("tikwm");
+    var d = res.data;
+    var author = d.author ? ("@" + (d.author.unique_id || "") +
+      (d.author.nickname ? " · " + d.author.nickname : "")) : "";
+    var title = d.title || "TikTok পোস্ট";
+    var base = cleanName(title, "tiktok-" + (d.id || "video"));
+    var opts = [], preview = "";
+    if(d.images && d.images.length){
+      preview = '<div class="gallery">' + d.images.map(function(src, i){
+        return '<figure><img src="' + esc(src) + '" alt="ছবি ' + (i+1) + '" loading="lazy">' +
+               '<figcaption>ছবি ' + bnNum(i+1) + '</figcaption></figure>';
+      }).join("") + '</div>';
+      d.images.forEach(function(src, i){
+        opts.push({
+          label: "ছবি " + bnNum(i+1), sub: "JPG ছবি", primary: i === 0,
+          run: (function(s, n){ return function(b){
+            return downloadDirect(s, base + "-" + n + ".jpg", b);
+          }; })(src, i+1)
+        });
+      });
+    } else {
+      preview = videoPreview(d.play || d.hdplay, d.cover, true);
+      if(d.hdplay) opts.push({
+        label:"HD ভিডিও", sub:"ওয়াটারমার্ক ছাড়া" + (d.hd_size ? " · " + fmtBytes(d.hd_size) : ""),
+        primary:true,
+        run:function(b){ return downloadDirect(d.hdplay, base + ".mp4", b); }
+      });
+      if(d.play) opts.push({
+        label:"সাধারণ ভিডিও", sub:"ওয়াটারমার্ক ছাড়া" + (d.size ? " · " + fmtBytes(d.size) : ""),
+        primary: !d.hdplay,
+        run:function(b){ return downloadDirect(d.play, base + ".mp4", b); }
+      });
+      if(d.wmplay) opts.push({
+        label:"ওয়াটারমার্কসহ", sub:"মূল TikTok লোগোসহ" + (d.wm_size ? " · " + fmtBytes(d.wm_size) : ""),
+        run:function(b){ return downloadDirect(d.wmplay, base + "-wm.mp4", b); }
+      });
+    }
+    if(d.music) opts.push({
+      label:"অডিও MP3", sub:"পোস্টের গান / শব্দ",
+      run:function(b){ return downloadDirect(d.music, base + ".mp3", b); }
+    });
+    if(d.cover) opts.push({
+      label:"কভার ছবি", sub:"JPG ছবি",
+      run:function(b){ return downloadDirect(d.cover, base + "-cover.jpg", b); }
+    });
+    renderResult({
+      title: title, author: author, platform: "tiktok",
+      duration: d.duration, views: d.play_count,
+      previewHTML: preview, options: opts
+    });
+    return title;
+  }).catch(function(err){
+    if(err && err.message !== "tikwm" && !(err instanceof TypeError)) throw err;
+    return fetchViaCobalt(url, "tiktok");
+  });
+}
+
+function fetchViaCobalt(url, platform){
+  return cobalt(url, "1080", "auto").then(function(data){
+    var opts = [], preview = "", title = PLATFORMS[platform].name + " পোস্ট";
+    if(data.filename) title = data.filename.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim() || title;
+    var base = cleanName(title, platform + "-download");
+    if(data.status === "picker" && data.picker && data.picker.length){
+      var items = data.picker;
+      if(items.length === 1){
+        preview = items[0].type === "photo"
+          ? imagePreview(items[0].url, false)
+          : videoPreview(items[0].url, items[0].thumb, false);
+      } else {
+        preview = '<div class="gallery">' + items.map(function(it, i){
+          var inner = it.type === "photo"
+            ? '<img src="' + esc(it.url) + '" alt="ছবি ' + (i+1) + '" loading="lazy">'
+            : '<video src="' + esc(it.url) + '" muted playsinline preload="metadata"' +
+              (it.thumb ? ' poster="' + esc(it.thumb) + '"' : "") + '></video>';
+          return '<figure>' + inner + '<figcaption>' +
+            (it.type === "photo" ? "ছবি " : "ভিডিও ") + bnNum(i+1) + '</figcaption></figure>';
+        }).join("") + '</div>';
+      }
+      items.forEach(function(it, i){
+        var ext = it.type === "photo" ? ".jpg" : ".mp4";
+        opts.push({
+          label: (it.type === "photo" ? "ছবি " : "ভিডিও ") + bnNum(i+1) + " ডাউনলোড",
+          sub: it.type === "photo" ? "JPG ছবি" : "MP4 ভিডিও · সেরা কোয়ালিটি",
+          primary: i === 0,
+          run: (function(u, n, e){ return function(b){
+            return downloadDirect(u, base + "-" + n + e, b);
+          }; })(it.url, i+1, ext)
+        });
+      });
+      if(data.audio) opts.push({
+        label:"অডিও MP3", sub:"পোস্টের শব্দ",
+        run:function(b){ return downloadDirect(data.audio, data.audioFilename || base + ".mp3", b); }
+      });
+    } else {
+      var isImage = /\.(jpe?g|png|webp)(\?|$)/i.test(data.url || "");
+      preview = isImage ? imagePreview(data.url, false) : videoPreview(data.url, "", platform === "instagram");
+      opts.push({
+        label: isImage ? "ছবি ডাউনলোড" : "সেরা কোয়ালিটি (HD)",
+        sub: isImage ? "মূল ছবি" : "MP4 ভিডিও · এখনই প্রস্তুত",
+        primary: true,
+        run: function(b){ return downloadDirect(data.url, data.filename || base + (isImage ? ".jpg" : ".mp4"), b); }
+      });
+      if(!isImage){
+        [["720p HD","720"],["480p","480"],["360p · ছোট ফাইল","360"]].forEach(function(q){
+          opts.push({
+            label: q[0], sub: "MP4 ভিডিও",
+            run: (function(quality){ return function(b){
+              return downloadCobalt(url, quality, "auto", b, title);
+            }; })(q[1])
+          });
+        });
+        opts.push({
+          label:"অডিও MP3", sub:"শুধু শব্দ",
+          run:function(b){ return downloadCobalt(url, "1080", "audio", b, title); }
+        });
+      }
+    }
+    renderResult({title:title, author:"", platform:platform, previewHTML:preview, options:opts});
+    return title;
+  });
+}
+
+function fetchX(url){
+  /* Author + text from X oEmbed (best effort), media via cobalt. */
+  var metaP = fetchTimeout("https://publish.twitter.com/oembed?omit_script=1&url=" +
+      encodeURIComponent(url), {}, 9000)
+    .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  return Promise.all([cobalt(url, "1080", "auto"), metaP]).then(function(pair){
+    var data = pair[0], meta = pair[1];
+    /* Reuse the generic renderer by temporarily handing it the cobalt result. */
+    return renderCobaltResult(url, "x", data, meta);
+  });
+}
+function renderCobaltResult(url, platform, data, meta){
+  var title = PLATFORMS[platform].name + " পোস্ট", author = "";
+  if(meta && meta.author_name) author = meta.author_name;
+  if(meta && meta.html){
+    var tmp = document.createElement("div");
+    tmp.innerHTML = meta.html;
+    var text = (tmp.textContent || "").replace(/\s+/g, " ").trim();
+    text = text.replace(/—[^—]*$/, "").trim();
+    if(text) title = text.length > 140 ? text.slice(0,140) + "…" : text;
+  } else if(data.filename){
+    title = data.filename.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim() || title;
+  }
+  var base = cleanName(title, platform + "-download");
+  var opts = [], preview = "";
+  if(data.status === "picker" && data.picker && data.picker.length){
+    var items = data.picker;
+    preview = items.length === 1
+      ? (items[0].type === "photo" ? imagePreview(items[0].url, false)
+                                   : videoPreview(items[0].url, items[0].thumb, false))
+      : '<div class="gallery">' + items.map(function(it, i){
+          var inner = it.type === "photo"
+            ? '<img src="' + esc(it.url) + '" alt="ছবি ' + (i+1) + '" loading="lazy">'
+            : '<video src="' + esc(it.url) + '" muted playsinline preload="metadata"' +
+              (it.thumb ? ' poster="' + esc(it.thumb) + '"' : "") + '></video>';
+          return '<figure>' + inner + '<figcaption>' +
+            (it.type === "photo" ? "ছবি " : "ভিডিও ") + bnNum(i+1) + '</figcaption></figure>';
+        }).join("") + '</div>';
+    items.forEach(function(it, i){
+      var ext = it.type === "photo" ? ".jpg" : ".mp4";
+      opts.push({
+        label:(it.type === "photo" ? "ছবি " : "ভিডিও ") + bnNum(i+1) + " ডাউনলোড",
+        sub: it.type === "photo" ? "JPG ছবি" : "MP4 ভিডিও · সেরা কোয়ালিটি",
+        primary: i === 0,
+        run:(function(u, n, e){ return function(b){ return downloadDirect(u, base + "-" + n + e, b); }; })(it.url, i+1, ext)
+      });
+    });
+    if(data.audio) opts.push({
+      label:"অডিও MP3", sub:"পোস্টের শব্দ",
+      run:function(b){ return downloadDirect(data.audio, data.audioFilename || base + ".mp3", b); }
+    });
+  } else {
+    var isImage = /\.(jpe?g|png|webp)(\?|$)/i.test(data.url || "");
+    preview = isImage ? imagePreview(data.url, false) : videoPreview(data.url, "", platform === "instagram");
+    opts.push({
+      label: isImage ? "ছবি ডাউনলোড" : "সেরা কোয়ালিটি (HD)",
+      sub: isImage ? "মূল ছবি" : "MP4 ভিডিও · এখনই প্রস্তুত",
+      primary:true,
+      run:function(b){ return downloadDirect(data.url, data.filename || base + (isImage ? ".jpg" : ".mp4"), b); }
+    });
+    if(!isImage){
+      [["720p HD","720"],["480p","480"],["360p · ছোট ফাইল","360"]].forEach(function(q){
+        opts.push({
+          label:q[0], sub:"MP4 ভিডিও",
+          run:(function(quality){ return function(b){ return downloadCobalt(url, quality, "auto", b, title); }; })(q[1])
+        });
+      });
+      opts.push({
+        label:"অডিও MP3", sub:"শুধু শব্দ",
+        run:function(b){ return downloadCobalt(url, "1080", "audio", b, title); }
+      });
+    }
+  }
+  renderResult({title:title, author:author, platform:platform, previewHTML:preview, options:opts});
+  return title;
+}
+
+/* ---------------- Main flow ---------------- */
+var input = $("urlInput"), goBtn = $("goBtn"), goLabel = $("goLabel");
+var busy = false, statusTimer = null;
+/* Recent-download history lives only in this variable, in page memory.
+   Nothing is persisted anywhere; closing or reloading the page
+   clears the list. */
+var recentItems = [];
+
+function setStatus(text){
+  $("statusText").textContent = text;
+  $("status").classList.toggle("show", !!text);
+}
+function showError(msg){
+  var e = $("errorBox");
+  e.textContent = msg;
+  e.classList.toggle("show", !!msg);
+}
+function updateDetect(){
+  var raw = input.value.trim();
+  $("clearBtn").hidden = !raw;
+  var box = $("detect");
+  var url = firstUrl(raw);
+  if(!url){
+    box.innerHTML = raw
+      ? "সঠিক লিংক মনে হচ্ছে না — https:// দিয়ে শুরু হওয়া পুরো লিংকটা পেস্ট করুন।"
+      : "YouTube · Facebook · TikTok · X · Instagram — সব পাবলিক পোস্ট চলবে।";
+    return;
+  }
+  var key = platformOf(url);
+  box.innerHTML = '<span class="badge">' + badgeHTML(key) + PLATFORMS[key].name + '</span>' +
+    "<span>লিংক চেনা গেছে — এখন “ভিডিও খুঁজুন” চাপুন।</span>";
+}
+input.addEventListener("input", updateDetect);
+input.addEventListener("keydown", function(e){ if(e.key === "Enter") search(); });
+$("clearBtn").addEventListener("click", function(){
+  input.value = ""; updateDetect(); input.focus();
+});
+$("pasteBtn").addEventListener("click", function(){
+  if(navigator.clipboard && navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(text){
+      var url = firstUrl(text) || text.trim();
+      if(url){ input.value = url; updateDetect(); search(); }
+      else toast("ক্লিপবোর্ডে কোনো লিংক পাওয়া যায়নি — আগে লিংকটা কপি করুন");
+    }).catch(function(){
+      input.focus();
+      toast("বাক্সে লং-প্রেস করে Paste চাপুন");
+    });
+  } else {
+    input.focus();
+    toast("বাক্সে লং-প্রেস করে Paste চাপুন");
+  }
+});
+
+function addRecent(url, title, platform){
+  recentItems = recentItems.filter(function(r){ return r.url !== url; });
+  recentItems.unshift({url:url, title:title || PLATFORMS[platform].name, platform:platform});
+  recentItems = recentItems.slice(0, 6);
+  var list = $("recentList"); list.innerHTML = "";
+  recentItems.forEach(function(r){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = PLATFORMS[r.platform].name + " · " + r.title;
+    b.title = r.url;
+    b.addEventListener("click", function(){
+      input.value = r.url; updateDetect(); search();
+    });
+    list.appendChild(b);
+  });
+  $("recent").classList.add("show");
+}
+
+function search(){
+  if(busy) return;
+  var url = firstUrl(input.value) || input.value.trim();
+  showError("");
+  if(!/^https?:\/\/\S+\.\S+/i.test(url)){
+    showError("আগে একটা সঠিক লিংক পেস্ট করুন। যেমন: https://www.youtube.com/watch?v=… অথবা কোনো রিল/ভিডিওর Share লিংক।");
+    input.focus();
+    return;
+  }
+  input.value = url; updateDetect();
+  var platform = platformOf(url);
+  busy = true;
+  goBtn.disabled = true;
+  goLabel.textContent = "খোঁজা হচ্ছে…";
+  $("result").classList.remove("show");
+  var steps = [
+    "লিংক যাচাই হচ্ছে…",
+    PLATFORMS[platform].name + " থেকে তথ্য আনা হচ্ছে…",
+    "সার্ভারে খোঁজা হচ্ছে, একটু অপেক্ষা করুন…",
+    "প্রায় হয়ে গেছে…"
+  ];
+  var si = 0; setStatus(steps[0]);
+  statusTimer = setInterval(function(){
+    si = Math.min(si + 1, steps.length - 1); setStatus(steps[si]);
+  }, 3500);
+
+  var job;
+  if(platform === "youtube") job = fetchYouTube(url);
+  else if(platform === "tiktok") job = fetchTikTok(url);
+  else if(platform === "x") job = fetchX(url);
+  else job = cobalt(url, "1080", "auto").then(function(data){
+    return renderCobaltResult(url, platform, data, null);
+  });
+
+  job.then(function(title){
+    addRecent(url, title, platform);
+  }).catch(function(err){
+    var msg = (err && err.message && /[\u0980-\u09FF]/.test(err.message))
+      ? err.message : cobaltErrorText(err);
+    showError(msg);
+  }).then(function(){
+    busy = false;
+    goBtn.disabled = false;
+    goLabel.textContent = "ভিডিও খুঁজুন";
+    clearInterval(statusTimer);
+    setStatus("");
+  });
+}
+goBtn.addEventListener("click", search);
+updateDetect();
+
+/* Opened with ?url=… (or shared text): fill in and search right away. */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var shared = q.get("url") || q.get("text") || q.get("link") || "";
+    var url = firstUrl(shared);
+    if(url){ input.value = url; updateDetect(); search(); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
