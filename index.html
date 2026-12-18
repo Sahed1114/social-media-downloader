@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2f8fe0">
-<meta name="app-version" content="23">
+<meta name="app-version" content="24">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2395,6 +2395,100 @@ section.block>h2,.welcome-features>h2{color:#073763;
   text-shadow:0 2px 18px rgba(255,255,255,.8)}
 .welcome-features-sub{color:#0a3d6e;font-weight:600;
   text-shadow:0 1px 14px rgba(255,255,255,.85)}
+
+/* ============================================================
+   v24 — Cloudflare-style speed meter (user reference screenshot)
+   Deep-navy glass meter card on the liquid-glass page: huge live
+   Mbps numbers, orange download / violet upload live waveform
+   graphs with gradient fill + 90th-percentile line, latency /
+   jitter / packet-loss row, network-quality stars, server
+   location card. Server picker + all other screens unchanged.
+   ============================================================ */
+.cf-card,.quality-card{
+  background:linear-gradient(165deg,rgba(13,22,40,.93),rgba(5,9,18,.95) 60%,rgba(10,16,32,.93));
+  border:1px solid rgba(255,255,255,.38);color:#fff;
+  box-shadow:0 24px 52px rgba(4,20,50,.45),inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  padding:22px 22px 20px;
+}
+.cf-sec{padding:2px 0 14px}
+.cf-sec+.cf-sec{border-top:1px solid rgba(255,255,255,.13);padding-top:16px}
+.cf-label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:#fff}
+.cf-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.cf-down .cf-dot{background:#ff7a1a;box-shadow:0 0 10px rgba(255,122,26,.8)}
+.cf-up .cf-dot{background:#a78bfa;box-shadow:0 0 10px rgba(167,139,250,.8)}
+.cf-sec.active .cf-dot{animation:cfPulse 1s ease-in-out infinite}
+@keyframes cfPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+.cf-live{font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:2px 9px;border-radius:999px;
+  background:rgba(255,255,255,.14);color:#cfe2f5;opacity:0;transition:opacity .25s ease}
+.cf-sec.active .cf-live{opacity:1}
+.cf-down.active .cf-live{background:rgba(255,122,26,.28);color:#ffd9bd}
+.cf-up.active .cf-live{background:rgba(139,92,246,.34);color:#e4dcff}
+.cf-big{display:flex;align-items:baseline;gap:10px;line-height:1.02;margin-top:4px;
+  font-size:clamp(58px,15vw,82px);font-weight:800;letter-spacing:-2px;color:#fff;
+  font-variant-numeric:tabular-nums}
+.cf-big .cf-unit{font-size:clamp(20px,5vw,27px);font-weight:700;letter-spacing:0;color:#d7e5f4}
+.cf-big #resDownload.failed,.cf-big #resUpload.failed{font-size:clamp(30px,8vw,40px);
+  letter-spacing:0;color:#fca5a5;padding:14px 0 10px}
+.cf-pct{min-height:20px;font-size:13.5px;font-weight:600;color:#9fb4cc;margin-top:2px}
+.cf-graph{display:block;width:100%;height:92px;margin-top:2px;
+  border-bottom:1px solid rgba(255,255,255,.16)}
+.cf-sub{min-height:0;font-size:13.5px;color:#fca5a5;font-weight:600}
+.cf-sub:not(:empty){margin-top:6px}
+.cf-row{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:12px;
+  border-top:1px solid rgba(255,255,255,.13);padding-top:16px}
+.cf-mlabel{font-weight:700;font-size:15.5px;color:#fff;white-space:nowrap}
+.cf-mval{display:flex;align-items:baseline;gap:5px;margin-top:3px;
+  font-size:clamp(30px,8.5vw,42px);font-weight:800;letter-spacing:-1px;color:#fff;
+  font-variant-numeric:tabular-nums;line-height:1.1}
+.cf-mval small{font-size:16px;font-weight:700;letter-spacing:0;color:#d7e5f4}
+.cf-loaded{min-height:21px;font-size:14px;font-weight:700;color:#ff9a3d;
+  font-variant-numeric:tabular-nums}
+.cf-metric.active .cf-mlabel{color:#93c5fd}
+.cf-card .speed-phase{color:#93c5fd;text-align:left;margin-top:16px;min-height:24px}
+.cf-card .cf-progress{width:100%;margin-top:6px;background:rgba(255,255,255,.14)}
+.cf-card .cf-progress i{background:linear-gradient(90deg,#ff7a1a,#a78bfa)}
+.cf-card .speed-status{color:#c7d6e8;text-align:left;margin-top:10px}
+.cf-card .speed-start{width:100%;margin-top:12px}
+.cf-card .speed-explain{background:rgba(255,255,255,.09);color:#dbe9f7;
+  border:1px solid rgba(255,255,255,.2);margin-top:14px}
+.cf-card .error{margin-top:12px}
+
+/* Network quality stars */
+.quality-card{padding:20px 22px}
+.q-title{font-weight:800;font-size:18px;color:#fff}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;
+  border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 14px;
+  background:rgba(255,255,255,.05)}
+.q-label{display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:#fff}
+.q-label svg{width:21px;height:21px;stroke:#cfe2f5;flex:0 0 21px}
+.q-stars{margin-top:7px;font-size:19px;letter-spacing:2.5px;line-height:1}
+.q-stars .star-on{color:#fbbf24;text-shadow:0 0 8px rgba(251,191,36,.45)}
+.q-stars .star-off{color:rgba(255,255,255,.28)}
+.q-hint{margin:12px 0 0;color:#9fb4cc;font-size:14px;font-weight:600}
+.q-hint:empty{display:none}
+
+/* Server location */
+.server-loc-card{padding:18px 22px}
+.server-loc-title{font-weight:800;font-size:17px;color:var(--ink)}
+.server-loc-card .speed-server{text-align:left;margin-top:5px;color:var(--muted);
+  font-size:15px;overflow-wrap:anywhere}
+
+@media (max-width:430px){
+  .cf-card,.quality-card{padding:18px 16px 16px}
+  .cf-graph{height:80px}
+  .cf-row{gap:8px}
+  .cf-mlabel{font-size:13.5px}
+  .q-grid{gap:8px;padding:14px 10px}
+  .q-label{font-size:13.5px;gap:5px}
+  .q-label svg{width:18px;height:18px;flex-basis:18px}
+  .q-stars{font-size:15.5px;letter-spacing:1.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cf-sec.active .cf-dot{animation:none}
+  .cf-live{transition:none}
+}
 </style>
 </head>
 <body>
@@ -2529,7 +2623,7 @@ section.block>h2,.welcome-features>h2{color:#073763;
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">পাবলিক পোস্টের লিংক পেস্ট করুন — কোয়ালিটি বেছে ডাউনলোড করুন। ফ্রি, লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v23 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v24 · NexLink</span></div>
   </div>
 </header>
 
@@ -2622,52 +2716,73 @@ section.block>h2,.welcome-features>h2{color:#073763;
       <p class="server-picker-sub" data-i18n="serverPickerSub">কাছের সার্ভারে স্পিড বেশি, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়।</p>
       <div class="server-grid" id="serverGrid" role="radiogroup" aria-label="Speed test server"></div>
     </div>
-    <div class="card subcard gauge-card">
-    <div class="gauge-wrap">
-      <svg class="gauge" viewBox="0 0 260 150" aria-hidden="true">
-        <path class="arc-bg" d="M20 140 A110 110 0 0 1 240 140"></path>
-        <path class="arc-val" id="gaugeArc" d="M20 140 A110 110 0 0 1 240 140"
-              stroke-dasharray="345.6" stroke-dashoffset="345.6"></path>
-      </svg>
-      <div class="speed-value" id="speedValue">0</div>
-      <div class="speed-unit">Mbps</div>
-      <div class="speed-phase" id="speedPhase"></div>
-      <div class="phase-progress" aria-hidden="true"><i id="phaseProgressFill"></i></div>
+    <div class="card subcard cf-card">
+    <div class="cf-sec cf-down" id="cardDownload">
+      <div class="cf-label"><span class="cf-dot" aria-hidden="true"></span><span data-i18n="labelDownload">ডাউনলোড</span><span class="cf-live" data-i18n="liveTag">লাইভ</span></div>
+      <div class="cf-big"><span id="resDownload">—</span><span class="cf-unit" id="resDownloadUnit">Mbps</span></div>
+      <div class="cf-pct" id="downPct"></div>
+      <canvas class="cf-graph" id="downGraph" role="img" aria-label="Download speed graph"></canvas>
+      <div class="cf-sub" id="resDownloadSub"></div>
     </div>
+    <div class="cf-sec cf-up" id="cardUpload">
+      <div class="cf-label"><span class="cf-dot" aria-hidden="true"></span><span data-i18n="labelUpload">আপলোড</span><span class="cf-live" data-i18n="liveTag">লাইভ</span></div>
+      <div class="cf-big"><span id="resUpload">—</span><span class="cf-unit" id="resUploadUnit">Mbps</span></div>
+      <div class="cf-pct" id="upPct"></div>
+      <canvas class="cf-graph" id="upGraph" role="img" aria-label="Upload speed graph"></canvas>
+      <div class="cf-sub" id="resUploadSub"></div>
+    </div>
+    <div class="cf-row">
+      <div class="cf-metric" id="cardPing">
+        <div class="cf-mlabel" data-i18n="labelLatency">ল্যাটেন্সি</div>
+        <div class="cf-mval"><span id="resPing">—</span><small>ms</small></div>
+        <div class="cf-loaded" id="loadedPingLine"></div>
+      </div>
+      <div class="cf-metric">
+        <div class="cf-mlabel" data-i18n="labelJitter">জিটার</div>
+        <div class="cf-mval"><span id="resJitterVal">—</span><small>ms</small></div>
+        <div class="cf-loaded"></div>
+      </div>
+      <div class="cf-metric">
+        <div class="cf-mlabel" data-i18n="labelPacketLoss">প্যাকেট লস</div>
+        <div class="cf-mval"><span id="resLoss">—</span><small id="resLossUnit">%</small></div>
+        <div class="cf-loaded"></div>
+      </div>
+    </div>
+    <div class="speed-phase" id="speedPhase"></div>
+    <div class="phase-progress cf-progress" aria-hidden="true"><i id="phaseProgressFill"></i></div>
     <p class="speed-status" id="speedStatus" aria-live="polite"></p>
     <div class="error" id="speedError" role="alert"></div>
     <button type="button" class="speed-start" id="speedStartBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
       <span id="speedStartLabel">স্পিড টেস্ট শুরু করুন</span>
     </button>
-    </div>
-    <div class="card subcard results-card">
-    <div class="speed-results">
-      <div class="speed-result" id="cardDownload">
-        <div class="sr-label" data-i18n="labelDownload">ডাউনলোড</div>
-        <div class="sr-value" id="resDownload">—</div>
-        <div class="sr-unit" id="resDownloadUnit">Mbps</div>
-        <div class="sr-sub" id="resDownloadSub"></div>
-      </div>
-      <div class="speed-result" id="cardUpload">
-        <div class="sr-label" data-i18n="labelUpload">আপলোড</div>
-        <div class="sr-value" id="resUpload">—</div>
-        <div class="sr-unit" id="resUploadUnit">Mbps</div>
-        <div class="sr-sub" id="resUploadSub"></div>
-      </div>
-      <div class="speed-result" id="cardPing">
-        <div class="sr-label" data-i18n="labelPing">পিং</div>
-        <div class="sr-value" id="resPing">—</div>
-        <div class="sr-unit">ms</div>
-        <div class="sr-sub" id="resJitter"></div>
-      </div>
-    </div>
     <p class="speed-explain" id="speedExplain" data-i18n="speedExplain">কাছের সার্ভারে স্পিড বেশি দেখায়, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়।</p>
+    </div>
+    <div class="card subcard quality-card">
+      <div class="q-title" data-i18n="qualityTitle">নেটওয়ার্ক কোয়ালিটি স্কোর</div>
+      <div class="q-grid">
+        <div class="q-item">
+          <div class="q-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-i18n="qualityStreaming">স্ট্রিমিং</span></div>
+          <div class="q-stars" id="qStreaming" aria-label="Streaming score"></div>
+        </div>
+        <div class="q-item">
+          <div class="q-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4A3 3 0 0 0 7.6 17l1.7-2h5.4l1.7 2a3 3 0 0 0 4.6-2.4l.9-4A4.7 4.7 0 0 0 17.3 5z"/></svg><span data-i18n="qualityGaming">গেমিং</span></div>
+          <div class="q-stars" id="qGaming" aria-label="Gaming score"></div>
+        </div>
+        <div class="q-item">
+          <div class="q-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 10 7-3.5v11L15 14"/></svg><span data-i18n="qualityCalls">ভিডিও কল</span></div>
+          <div class="q-stars" id="qCalls" aria-label="Video calls score"></div>
+        </div>
+      </div>
+      <p class="q-hint" id="qualityHint"></p>
+    </div>
+    <div class="card subcard server-loc-card">
+      <div class="server-loc-title" data-i18n="serverLocationTitle">সার্ভারের অবস্থান</div>
+      <p class="speed-server" id="speedServerLine"></p>
     </div>
     <details class="card collapse-card">
       <summary><span data-i18n="speedInfoTitle">টেস্ট সম্পর্কে তথ্য</span></summary>
     <p class="speed-note" data-i18n="speedNote">অটোতে Cloudflare-এর কাছের সার্ভার, আর দূরের অপশনগুলোতে ওই দেশের পাবলিক স্পিড-টেস্ট সার্ভারের সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্টে কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।</p>
-    <p class="speed-server" id="speedServerLine"></p>
     </details>
   </div>
 
@@ -2678,6 +2793,7 @@ section.block>h2,.welcome-features>h2{color:#073763;
       <p data-i18n-html="speedHowDownload"><b>ডাউনলোড গতি</b> — ভিডিও দেখা, ফাইল নামানো কত ফাস্ট হবে। বেশি Mbps মানে তাড়াতাড়ি ডাউনলোড।</p>
       <p data-i18n-html="speedHowUpload"><b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।</p>
       <p data-i18n-html="speedHowPing"><b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।</p>
+      <p data-i18n-html="speedHowLoss"><b>জিটার ও প্যাকেট লস</b> — জিটার কম মানে সংযোগ স্থির; প্যাকেট লস ০% হলে সবচেয়ে ভালো। নিচের স্টারগুলো ডাউনলোড, আপলোড, পিং ও জিটার থেকে হিসাব করা হয়।</p>
       <p data-i18n-html="speedHowServer"><b>কাছের বনাম দূরের সার্ভার</b> — কাছের সার্ভারে স্পিড বেশি দেখায়, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়। দূরের সার্ভারে পিং বেশি হওয়াটাই স্বাভাবিক — দূরত্ব যত বেশি, সাড়া পেতে তত বেশি সময় লাগে।</p>
     </div>
     </details>
@@ -3035,7 +3151,7 @@ section.block>h2,.welcome-features>h2{color:#073763;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 23;
+var APP_VERSION = 24;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -3168,7 +3284,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v23 · NexLink",
+  versionBadge:"সংস্করণ v24 · NexLink",
   moreOptions:"আরও অপশন ও তথ্য",
   menuGroupMain:"মূল ফিচার",
   menuGroupMore:"আরও",
@@ -3224,6 +3340,19 @@ bn:{
   labelDownload:"ডাউনলোড",
   labelUpload:"আপলোড",
   labelPing:"পিং",
+  labelLatency:"ল্যাটেন্সি",
+  labelJitter:"জিটার",
+  labelPacketLoss:"প্যাকেট লস",
+  liveTag:"লাইভ",
+  pct90:"90th percentile · {n} Mbps",
+  pct90Empty:"90th percentile",
+  qualityTitle:"নেটওয়ার্ক কোয়ালিটি স্কোর",
+  qualityStreaming:"স্ট্রিমিং",
+  qualityGaming:"গেমিং",
+  qualityCalls:"ভিডিও কল",
+  qualityHint:"টেস্ট শেষ হলে স্টারগুলো দেখা যাবে — ডাউনলোড, আপলোড, পিং ও জিটার থেকে হিসাব করা।",
+  serverLocationTitle:"সার্ভারের অবস্থান",
+  speedHowLoss:"<b>জিটার ও প্যাকেট লস</b> — জিটার কম মানে সংযোগ স্থির; প্যাকেট লস ০% হলে সবচেয়ে ভালো। কোয়ালিটি স্টারগুলো ডাউনলোড, আপলোড, পিং ও জিটার থেকে হিসাব করা হয়।",
   jitterLabel:"জিটার {n} ms",
   speedNote:"অটোতে Cloudflare-এর কাছের সার্ভার, আর দূরের অপশনগুলোতে ওই দেশের পাবলিক স্পিড-টেস্ট সার্ভারের সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্টে কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।",
   speedServer:"সার্ভার: {name}",
@@ -3543,7 +3672,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v23 · NexLink",
+  versionBadge:"Version v24 · NexLink",
   moreOptions:"More options & info",
   menuGroupMain:"Main features",
   menuGroupMore:"More",
@@ -3599,6 +3728,19 @@ en:{
   labelDownload:"Download",
   labelUpload:"Upload",
   labelPing:"Ping",
+  labelLatency:"Latency",
+  labelJitter:"Jitter",
+  labelPacketLoss:"Packet Loss",
+  liveTag:"LIVE",
+  pct90:"90th percentile · {n} Mbps",
+  pct90Empty:"90th percentile",
+  qualityTitle:"Network Quality Score",
+  qualityStreaming:"Streaming",
+  qualityGaming:"Gaming",
+  qualityCalls:"Video Calls",
+  qualityHint:"Stars appear after the test — computed from download, upload, ping and jitter.",
+  serverLocationTitle:"Server Location",
+  speedHowLoss:"<b>Jitter and packet loss</b> — lower jitter means a steadier connection; 0% packet loss is best. The quality stars are computed from download, upload, ping and jitter.",
   jitterLabel:"Jitter {n} ms",
   speedNote:"Auto uses Cloudflare's nearest server; the distant options connect to a public speed-test server in that country. The test can use some MB of data — keep that in mind on mobile data.",
   speedServer:"Server: {name}",
@@ -5911,6 +6053,9 @@ function switchView(view){
      callState.role === "guest" && callState.phase === "join")
     callStartPreview();
   if(typeof updateBottomNav === "function") updateBottomNav();
+  if(currentView === "speed" &&
+     typeof drawSpeedGraphs === "function")
+    requestAnimationFrame(function(){ drawSpeedGraphs(true); });
   closeMenu();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -6076,8 +6221,9 @@ function loadSpeedServerId(){
 var speedState = {
   running:false, phase:"ready", /* ready|ping|download|upload|done|cancelled */
   download:null, upload:null, ping:null, jitter:null, loadedPing:null,
+  packetLoss:null, /* % of ping probes that failed; null = unmeasured */
   downloadFailed:false, uploadFailed:false, retrying:false,
-  server:"", errorKey:"", token:null, gaugeMbps:0,
+  server:"", errorKey:"", token:null,
   serverId:loadSpeedServerId(), phaseMs:8000
 };
 function currentSpeedServer(){
@@ -6120,7 +6266,7 @@ function buildServerPicker(){
       speedState.errorKey = "";
       if(speedState.phase === "done" || speedState.phase === "cancelled")
         speedState.phase = "ready";
-      speedState.server = "";
+      clearSpeedResults();
       renderSpeedTexts();
     });
     grid.appendChild(btn);
@@ -6153,12 +6299,260 @@ function fmtMbps(v){
   if(v >= 10) return v.toFixed(1);
   return v.toFixed(2);
 }
-function setGauge(mbps){
-  speedState.gaugeMbps = mbps;
-  var frac = Math.min(1, Math.log10(1 + Math.max(0, mbps)) / Math.log10(1001));
-  $("gaugeArc").style.strokeDashoffset = String(345.6 * (1 - frac));
-  $("gaugeArc").classList.toggle("upload", speedState.phase === "upload");
-  $("speedValue").textContent = mbps > 0 ? fmtMbps(mbps) : "0";
+/* ---- v24 live waveform graphs (Cloudflare-style meter) ----
+   The sampler feeds a real measured Mbps sample ~5x/second;
+   each sample is plotted over time (orange download, violet
+   upload) with a gradient fill and a dashed 90th-percentile
+   line. A requestAnimationFrame loop eases the huge number
+   and the Y scale between samples so the meter visibly rises
+   and falls (আসা-যাওয়া) instead of jumping. The final graph
+   stays on screen after the test; cancel/server-change clears
+   it. Nothing is drawn from invented data — no samples, no line. */
+var speedGraphs = {
+  down:{canvasId:"downGraph", pctId:"downPct", valueId:"resDownload",
+    color:"#ff7a1a", fillTop:"rgba(255,122,26,.48)",
+    fillBot:"rgba(255,122,26,0)",
+    samples:[], phaseMs:8000, shownMaxY:0, latest:0, display:0},
+  up:{canvasId:"upGraph", pctId:"upPct", valueId:"resUpload",
+    color:"#a78bfa", fillTop:"rgba(139,92,246,.50)",
+    fillBot:"rgba(139,92,246,0)",
+    samples:[], phaseMs:8000, shownMaxY:0, latest:0, display:0}
+};
+function graphPct90(g){
+  if(!g.samples.length) return null;
+  var vals = g.samples.map(function(x){ return x.v; })
+    .sort(function(a, b){ return a - b; });
+  return vals[Math.max(0, Math.ceil(vals.length * 0.9) - 1)];
+}
+function updatePctLabel(key){
+  var g = speedGraphs[key], pct = graphPct90(g);
+  $(g.pctId).textContent = pct == null
+    ? t("pct90Empty") : t("pct90", {n:fmtMbps(pct)});
+}
+function resetGraph(key, phaseMs){
+  var g = speedGraphs[key];
+  g.samples = []; g.phaseMs = phaseMs || 8000;
+  g.shownMaxY = 0; g.latest = 0; g.display = 0;
+  updatePctLabel(key);
+  drawGraph(key, true);
+}
+function resetSpeedGraphs(){
+  resetGraph("down", 8000);
+  resetGraph("up", 8000);
+}
+function pushGraphSample(key, mbps, elapsedMs){
+  if(!(mbps > 0) || !isFinite(mbps)) return;
+  var g = speedGraphs[key];
+  g.samples.push({t:elapsedMs, v:mbps});
+  if(g.samples.length > 240) g.samples.shift();
+  g.latest = mbps;
+  updatePctLabel(key);
+}
+function traceGraphPath(ctx, pts){
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for(var i = 1; i < pts.length - 1; i++){
+    var mx = (pts[i].x + pts[i + 1].x) / 2;
+    var my = (pts[i].y + pts[i + 1].y) / 2;
+    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+  }
+  ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+}
+function drawGraph(key, snap){
+  var g = speedGraphs[key], canvas = $(g.canvasId);
+  if(!canvas || !canvas.getContext) return;
+  var w = canvas.clientWidth, h = canvas.clientHeight;
+  if(!w || !h) return; /* speed view hidden: drawn when shown */
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(canvas.width !== Math.round(w * dpr) ||
+     canvas.height !== Math.round(h * dpr)){
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  var ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  var padL = 2, padR = 7, padT = 9, padB = 4;
+  var plotW = w - padL - padR, plotH = h - padT - padB;
+  var baseY = padT + plotH;
+  if(!g.samples.length){
+    ctx.beginPath();
+    ctx.moveTo(padL, baseY - 0.5);
+    ctx.lineTo(padL + plotW, baseY - 0.5);
+    ctx.strokeStyle = "rgba(255,255,255,.18)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    return;
+  }
+  var maxV = 0, i;
+  for(i = 0; i < g.samples.length; i++)
+    if(g.samples[i].v > maxV) maxV = g.samples[i].v;
+  var pct = graphPct90(g);
+  var target = Math.max(maxV * 1.15, (pct || 0) * 1.3, 0.5);
+  if(snap || !g.shownMaxY) g.shownMaxY = target;
+  else g.shownMaxY += (target - g.shownMaxY) * 0.08;
+  var duration = Math.max(g.phaseMs,
+    g.samples[g.samples.length - 1].t, 1000);
+  var pts = g.samples.map(function(sm){
+    return {
+      x:padL + Math.min(1, sm.t / duration) * plotW,
+      y:baseY - Math.min(1, sm.v / g.shownMaxY) * plotH
+    };
+  });
+  /* Dashed 90th-percentile line across the graph. */
+  if(pct != null){
+    var yPct = baseY - Math.min(1, pct / g.shownMaxY) * plotH;
+    ctx.beginPath();
+    ctx.setLineDash([5, 5]);
+    ctx.moveTo(padL, yPct);
+    ctx.lineTo(padL + plotW, yPct);
+    ctx.strokeStyle = "rgba(255,255,255,.38)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if(pts.length === 1) pts.push({x:pts[0].x + 2, y:pts[0].y});
+  /* Gradient area fill under the line. */
+  var grad = ctx.createLinearGradient(0, padT, 0, baseY);
+  grad.addColorStop(0, g.fillTop);
+  grad.addColorStop(1, g.fillBot);
+  ctx.beginPath();
+  traceGraphPath(ctx, pts);
+  ctx.lineTo(pts[pts.length - 1].x, baseY);
+  ctx.lineTo(pts[0].x, baseY);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  /* The live line itself. */
+  ctx.beginPath();
+  traceGraphPath(ctx, pts);
+  ctx.strokeStyle = g.color;
+  ctx.lineWidth = 2.6;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.shadowColor = g.color;
+  ctx.shadowBlur = 7;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  /* End dot, like the reference. */
+  var last = pts[pts.length - 1];
+  ctx.beginPath();
+  ctx.arc(last.x, last.y, 3.6, 0, Math.PI * 2);
+  ctx.fillStyle = "#fff";
+  ctx.fill();
+  ctx.strokeStyle = g.color;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+function drawSpeedGraphs(snap){
+  drawGraph("down", snap);
+  drawGraph("up", snap);
+}
+var speedGraphRaf = null;
+function speedGraphLoop(){
+  if(!speedState.running){
+    speedGraphRaf = null;
+    drawSpeedGraphs(true); /* retain the final graph, snapped */
+    return;
+  }
+  /* Ease the huge live number toward the newest sample so it
+     moves smoothly up and down between sampler ticks. */
+  var key = speedState.phase === "download" ? "down"
+          : speedState.phase === "upload" ? "up" : null;
+  if(key){
+    var g = speedGraphs[key];
+    if(g.latest > 0){
+      g.display = g.display
+        ? g.display + (g.latest - g.display) * 0.16 : g.latest;
+      var el = $(g.valueId), txt = fmtMbps(g.display);
+      if(el.textContent !== txt) el.textContent = txt;
+    }
+  }
+  drawGraph("down", false);
+  drawGraph("up", false);
+  speedGraphRaf = requestAnimationFrame(speedGraphLoop);
+}
+function startSpeedGraphLoop(){
+  if(speedGraphRaf == null)
+    speedGraphRaf = requestAnimationFrame(speedGraphLoop);
+}
+function fmtLatency(v){
+  if(v == null || !isFinite(v)) return "—";
+  return v < 100 ? v.toFixed(1) : String(Math.round(v));
+}
+function fmtJitter(v){
+  if(v == null || !isFinite(v)) return "—";
+  if(v < 10) return v.toFixed(2);
+  return v < 100 ? v.toFixed(1) : String(Math.round(v));
+}
+/* Network quality stars, computed only from measured figures.
+   A metric that was not measured earns no stars for its row. */
+function qualityStars(n){
+  if(n == null) n = 0;
+  n = Math.max(0, Math.min(5, n));
+  var on = "", off = "", i;
+  for(i = 0; i < n; i++) on += "★";
+  for(i = n; i < 5; i++) off += "★";
+  return '<span class="star-on">' + on + '</span>' +
+         '<span class="star-off">' + off + '</span>';
+}
+function renderQuality(){
+  var st = speedState;
+  var streaming = null, gaming = null, calls = null;
+  if(st.download != null && !st.downloadFailed){
+    var d = st.download;
+    streaming = d >= 50 ? 5 : d >= 25 ? 4 : d >= 10 ? 3
+              : d >= 5 ? 2 : d >= 2 ? 1 : 0;
+    if(st.ping != null && st.ping > 180 && streaming > 3) streaming = 3;
+    if(st.packetLoss != null && st.packetLoss > 5 && streaming > 2)
+      streaming = 2;
+  }
+  if(st.ping != null){
+    var p = st.ping, j = st.jitter == null ? 999 : st.jitter;
+    gaming = (p <= 20 && j <= 5) ? 5 : (p <= 40 && j <= 10) ? 4
+           : (p <= 70 && j <= 20) ? 3 : p <= 120 ? 2 : p <= 200 ? 1 : 0;
+    if(st.download != null && st.download < 3 && gaming > 2) gaming = 2;
+    if(st.packetLoss != null && st.packetLoss > 2 && gaming > 2) gaming = 2;
+    if(st.packetLoss != null && st.packetLoss > 10 && gaming > 1) gaming = 1;
+  }
+  if(st.download != null && st.upload != null &&
+     !st.downloadFailed && !st.uploadFailed){
+    var m = Math.min(st.download, st.upload);
+    var pp = st.ping == null ? 999 : st.ping;
+    calls = (m >= 10 && pp <= 80) ? 5 : (m >= 5 && pp <= 120) ? 4
+          : (m >= 2.5 && pp <= 180) ? 3 : m >= 1 ? 2 : m >= 0.4 ? 1 : 0;
+  }
+  $("qStreaming").innerHTML = qualityStars(streaming);
+  $("qGaming").innerHTML = qualityStars(gaming);
+  $("qCalls").innerHTML = qualityStars(calls);
+  $("qualityHint").textContent =
+    (streaming == null && gaming == null && calls == null)
+      ? t("qualityHint") : "";
+}
+function snapshotGraph(key){
+  var g = speedGraphs[key];
+  return {samples:g.samples.slice(), phaseMs:g.phaseMs,
+    shownMaxY:g.shownMaxY, latest:g.latest, display:g.display};
+}
+function restoreGraph(key, snap){
+  var g = speedGraphs[key];
+  g.samples = snap.samples; g.phaseMs = snap.phaseMs;
+  g.shownMaxY = snap.shownMaxY; g.latest = snap.latest;
+  g.display = snap.display;
+  updatePctLabel(key);
+  drawGraph(key, true);
+}
+/* Clean slate: numbers, graphs, stars (start / cancel / new server). */
+function clearSpeedResults(){
+  speedState.download = null;
+  speedState.upload = null;
+  speedState.ping = null;
+  speedState.jitter = null;
+  speedState.loadedPing = null;
+  speedState.packetLoss = null;
+  speedState.downloadFailed = false;
+  speedState.uploadFailed = false;
+  speedState.server = "";
+  resetSpeedGraphs();
 }
 function renderSpeedTexts(){
   var st = speedState;
@@ -6199,43 +6593,47 @@ function renderSpeedTexts(){
     ? (st.token && st.token.cancelled ? t("cancellingBtn") : t("cancelBtn"))
     : t(st.phase === "done" || st.phase === "cancelled" || st.errorKey
         ? "speedAgain" : "speedStart");
-  /* A failed phase says "মাপা যায়নি", never 0.00. */
-  $("resDownload").textContent = st.downloadFailed
-    ? t("speedNotMeasured") : fmtMbps(st.download);
+  /* A failed phase says "মাপা যায়নি", never 0.00. While a phase
+     runs, the rAF loop owns its huge number (smooth easing). */
+  if(!(st.running && st.phase === "download" &&
+       st.download != null && !st.downloadFailed))
+    $("resDownload").textContent = st.downloadFailed
+      ? t("speedNotMeasured") : fmtMbps(st.download);
   $("resDownload").classList.toggle("failed", !!st.downloadFailed);
   $("resDownloadUnit").textContent = st.downloadFailed ? "" : "Mbps";
   $("resDownloadSub").textContent = st.downloadFailed
     ? t("speedFailedNote") : "";
-  $("resUpload").textContent = st.uploadFailed
-    ? t("speedNotMeasured") : fmtMbps(st.upload);
+  if(!(st.running && st.phase === "upload" &&
+       st.upload != null && !st.uploadFailed))
+    $("resUpload").textContent = st.uploadFailed
+      ? t("speedNotMeasured") : fmtMbps(st.upload);
   $("resUpload").classList.toggle("failed", !!st.uploadFailed);
   $("resUploadUnit").textContent = st.uploadFailed ? "" : "Mbps";
   $("resUploadSub").textContent = st.uploadFailed
     ? t("speedFailedNote") : "";
-  $("resPing").textContent = st.ping == null ? "—" : String(Math.round(st.ping));
-  if(st.jitter != null && st.loadedPing != null){
-    $("resJitter").textContent = t("jitterLoadedLabel", {
-      j:Math.round(st.jitter), n:Math.round(st.loadedPing)});
-  } else if(st.jitter != null){
-    $("resJitter").textContent = t("jitterLabel", {n:Math.round(st.jitter)});
-  } else if(st.loadedPing != null){
-    $("resJitter").textContent = t("loadedPingLabel",
-      {n:Math.round(st.loadedPing)});
-  } else {
-    $("resJitter").textContent = "";
-  }
+  $("resPing").textContent = fmtLatency(st.ping);
+  /* Loaded latency (bufferbloat) with the reference's ↓ arrow. */
+  $("loadedPingLine").textContent = st.loadedPing == null
+    ? "" : "↓ " + fmtLatency(st.loadedPing) + " ms";
+  $("resJitterVal").textContent = fmtJitter(st.jitter);
+  /* Packet loss = failed ping probes / probes attempted.
+     Unmeasured stays "—", never a faked 0. */
+  $("resLoss").textContent = st.packetLoss == null ? "—"
+    : (st.packetLoss % 1 ? st.packetLoss.toFixed(1)
+                          : String(st.packetLoss));
+  $("resLossUnit").textContent = st.packetLoss == null ? "" : "%";
   $("cardDownload").classList.toggle("active", st.phase === "download");
   $("cardUpload").classList.toggle("active", st.phase === "upload");
   $("cardPing").classList.toggle("active", st.phase === "ping");
   $("speedExplain").classList.toggle("show", st.phase === "done");
-  var srv = currentSpeedServer();
-  var serverText = st.server || (st.phase === "done" || st.running
-    ? speedServerLabel(srv) : "");
-  $("speedServerLine").textContent = serverText
-    ? t("speedServer", {name:serverText}) : "";
-  if(!st.running && st.phase !== "done") setGauge(0);
-  if(!st.running && st.phase === "done")
-    setGauge(st.download != null ? st.download : (st.upload || 0));
+  /* Server location: selected city/country + distance; after a
+     Cloudflare ping it also names the actual colo that answered. */
+  $("speedServerLine").textContent =
+    st.server || speedServerLabel(currentSpeedServer());
+  updatePctLabel("down");
+  updatePctLabel("up");
+  renderQuality();
+  if(!st.running) drawSpeedGraphs(true);
 }
 function speedCancelled(){
   return !!(speedState.token && speedState.token.cancelled);
@@ -6345,7 +6743,7 @@ async function speedPingPhase(token){
   speedState.phase = "ping";
   renderSpeedTexts();
   var srv = currentSpeedServer();
-  var samples = [], failures = 0, total = 10;
+  var samples = [], failures = 0, total = 10, attempts = 0;
   for(var i = 0; i < total; i++){
     if(speedCancelled()) throw cancelledError();
     try{
@@ -6353,8 +6751,15 @@ async function speedPingPhase(token){
     }catch(err){
       if(speedCancelled()) throw cancelledError();
       failures++;
-      if(failures >= 3 && !samples.length) throw speedServerError();
+      if(failures >= 3 && !samples.length){
+        /* Every probe so far failed: that is a measured 100%. */
+        speedState.packetLoss = 100;
+        throw speedServerError();
+      }
     }
+    attempts++;
+    /* Packet loss estimate: failed probes / probes attempted. */
+    speedState.packetLoss = failures / attempts * 100;
     var usable = samples.length > 1 ? samples.slice(1) : samples;
     if(usable.length){
       var sorted = usable.slice().sort(function(a, b){ return a - b; });
@@ -6366,6 +6771,8 @@ async function speedPingPhase(token){
         speedState.jitter = diffs / (usable.length - 1);
       }
       renderSpeedTexts();
+    } else {
+      renderSpeedTexts(); /* show the loss figure as probes fail */
     }
     $("phaseProgressFill").style.width = ((i + 1) / total * 100) + "%";
     if(i < total - 1) await sleepMs(110);
@@ -6421,12 +6828,13 @@ async function speedDownloadAttempt(token, opts){
   var counter = {bytes:0};
   var startedAt = Date.now();
   var stats = {completed:0, errors:0};
+  resetGraph("down", opts.phaseMs);
   var sampler = makeSampler(counter, startedAt, opts.phaseMs, opts.warmupMs,
-    function(mbps){
-      setGauge(mbps);
+    function(mbps, elapsed){
       if(mbps > 0){
         speedState.download = mbps;
-        $("resDownload").textContent = fmtMbps(mbps);
+        pushGraphSample("down", mbps, elapsed);
+        renderQuality();
       }
     });
   async function stream(delayMs){
@@ -6493,8 +6901,9 @@ async function speedDownloadPhase(token){
   var first = await speedDownloadAttempt(token,
     {streams:6, phaseMs:phaseMs, warmupMs:warmupMs, downBytes:25000000});
   if(speedCancelled()) throw cancelledError();
-  var chosen = first;
+  var chosen = first, firstGraph = null;
   if(speedAttemptNeedsRetry(first, 20000)){
+    firstGraph = snapshotGraph("down");
     speedState.retrying = true;
     speedState.download = null;
     renderSpeedTexts();
@@ -6505,18 +6914,18 @@ async function speedDownloadPhase(token){
     if(speedCancelled()) throw cancelledError();
     chosen = speedAttemptValid(second, 20000) ? second
       : (speedAttemptValid(first, 20000) ? first : second);
+    /* The retained graph must be the attempt behind the number. */
+    if(chosen === first && firstGraph) restoreGraph("down", firstGraph);
   }
   if(speedAttemptValid(chosen, 20000)){
     speedState.download = chosen.mbps;
     speedState.downloadFailed = false;
-    setGauge(chosen.mbps);
   } else {
     /* Honest failure: "মাপা যায়নি", never 0.00 — and the
        upload phase still runs so the user gets what we can
        measure. */
     speedState.download = null;
     speedState.downloadFailed = true;
-    setGauge(0);
   }
   renderSpeedTexts();
 }
@@ -6543,12 +6952,13 @@ async function speedUploadAttempt(token, opts){
   var counter = {bytes:0};
   var startedAt = Date.now();
   var stats = {completed:0, errors:0};
+  resetGraph("up", opts.phaseMs);
   var sampler = makeSampler(counter, startedAt, opts.phaseMs, opts.warmupMs,
-    function(mbps){
-      setGauge(mbps);
+    function(mbps, elapsed){
       if(mbps > 0){
         speedState.upload = mbps;
-        $("resUpload").textContent = fmtMbps(mbps);
+        pushGraphSample("up", mbps, elapsed);
+        renderQuality();
       }
     });
   var phaseOver = false;
@@ -6631,8 +7041,9 @@ async function speedUploadPhase(token){
     {streams:4, phaseMs:phaseMs, warmupMs:warmupMs,
      payloadBytes:10 * 1024 * 1024, timeoutMs:phaseMs + 5000});
   if(speedCancelled()) throw cancelledError();
-  var chosen = first;
+  var chosen = first, firstGraph = null;
   if(speedAttemptNeedsRetry(first, 10000)){
+    firstGraph = snapshotGraph("up");
     /* Smaller payloads, fewer streams, longer window — the
        combination that gets a slow or flaky uplink measured
        instead of reported as 0.00. */
@@ -6646,15 +7057,14 @@ async function speedUploadPhase(token){
     if(speedCancelled()) throw cancelledError();
     chosen = speedAttemptValid(second, 10000) ? second
       : (speedAttemptValid(first, 10000) ? first : second);
+    if(chosen === first && firstGraph) restoreGraph("up", firstGraph);
   }
   if(speedAttemptValid(chosen, 10000)){
     speedState.upload = chosen.mbps;
     speedState.uploadFailed = false;
-    setGauge(chosen.mbps);
   } else {
     speedState.upload = null;
     speedState.uploadFailed = true;
-    setGauge(0);
   }
   renderSpeedTexts();
 }
@@ -6662,20 +7072,13 @@ async function runSpeedTest(){
   if(speedState.running){ cancelSpeedTest(); return; }
   speedState.running = true;
   speedState.errorKey = "";
-  speedState.download = null;
-  speedState.upload = null;
-  speedState.downloadFailed = false;
-  speedState.uploadFailed = false;
+  clearSpeedResults();
   speedState.retrying = false;
-  speedState.ping = null;
-  speedState.jitter = null;
-  speedState.loadedPing = null;
-  speedState.server = "";
   speedState.phaseMs = 8000;
   speedState.token = {cancelled:false, controllers:[], xhrs:[]};
   $("phaseProgressFill").style.width = "0";
-  setGauge(0);
   renderSpeedTexts();
+  startSpeedGraphLoop();
   try{
     await speedPingPhase(speedState.token);
     await speedDownloadPhase(speedState.token);
@@ -6683,6 +7086,8 @@ async function runSpeedTest(){
     speedState.phase = "done";
   }catch(err){
     if(speedCancelled() || (err && err.code === "cancelled")){
+      /* Cancel resets cleanly: no half-drawn graph or numbers. */
+      clearSpeedResults();
       speedState.phase = "cancelled";
     } else {
       speedState.phase = "ready";
@@ -6697,6 +7102,7 @@ async function runSpeedTest(){
   renderSpeedTexts();
 }
 $("speedStartBtn").addEventListener("click", runSpeedTest);
+window.addEventListener("resize", function(){ drawSpeedGraphs(true); });
 
 /* ---------------- Free call (unique link, WebRTC) ----------------
    One-to-one audio/video call with no account. The host creates a
