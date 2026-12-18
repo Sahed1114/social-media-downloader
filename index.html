@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="10">
+<meta name="app-version" content="11">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, আর লাইভ ইন্টারনেট স্পিড টেস্ট করুন — ফ্রি, লগইন ছাড়াই।">
+<meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12v26m0 0 11-11M32 38 21 27M16 46h32v6H16z' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,6 +373,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   background:linear-gradient(150deg,var(--brand),var(--brand-d));
 }
 .menu-item.speed .mi-icon{background:linear-gradient(150deg,var(--accent),var(--accent-d))}
+.menu-item.call .mi-icon{background:linear-gradient(150deg,#7c3aed,#2563eb)}
 .menu-item .mi-icon svg{width:25px;height:25px;stroke:#fff}
 .menu-item .mi-text{flex:1;min-width:0}
 .menu-item .mi-title{display:block;font-weight:800;font-size:18.5px;line-height:1.3}
@@ -481,6 +482,297 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   .opt .opt-label{font-size:16.5px}
 }
 
+/* ---------- Free call ---------- */
+.call-tool{margin-top:-68px;position:relative;z-index:2;padding:22px}
+.call-head{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px}
+.call-head .step-no{background:linear-gradient(150deg,#7c3aed,#2563eb)}
+.call-sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+.call-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+.call-mode{
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:15px;padding:15px 12px;min-height:86px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  transition:border-color .15s,background .15s;
+}
+.call-mode svg{width:28px;height:28px;stroke:#7c3aed}
+.call-mode .cm-title{font-weight:800;font-size:17.5px}
+.call-mode .cm-sub{color:var(--muted);font-size:13.5px;line-height:1.4}
+.call-mode.active{border-color:#7c3aed;background:rgba(124,58,237,.1)}
+.call-mode:active{transform:scale(.98)}
+.call-big-btn{
+  width:100%;min-height:62px;margin-top:15px;border:0;border-radius:15px;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);color:#fff;
+  font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 12px 28px rgba(124,58,237,.35);transition:transform .12s,opacity .15s;
+}
+.call-big-btn svg{width:23px;height:23px;stroke:#fff;flex:0 0 23px}
+.call-big-btn:active{transform:scale(.985)}
+.call-big-btn:disabled{opacity:.6;cursor:wait}
+.call-big-btn.audio{background:linear-gradient(150deg,var(--brand),var(--brand-d));
+  box-shadow:0 12px 28px rgba(5,150,105,.35)}
+.call-join-btns{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px}
+.call-join-btns .call-big-btn{margin-top:9px;font-size:17.5px;padding:0 8px}
+.call-note{margin:16px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+.call-note b{color:var(--ink)}
+.call-warn{
+  margin-top:14px;background:#fff7ed;color:#7c2d12;border:1.5px solid var(--accent);
+  border-radius:13px;padding:12px 15px;font-size:14.5px;font-weight:600;line-height:1.6;
+}
+@media (prefers-color-scheme:dark){
+  .call-warn{background:#2a1c0d;color:#fed7aa}
+  .call-mode.active{background:rgba(124,58,237,.22)}
+}
+.call-join-box{margin-top:22px;padding-top:19px;border-top:1.5px dashed var(--line)}
+.call-join-box label{font-weight:700;font-size:16px}
+.call-join-row{display:flex;gap:10px;margin-top:11px}
+.call-join-row .url-box{flex:1}
+#callJoinInput{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  min-height:52px;font-size:15.5px;padding:10px 0;
+}
+#callJoinInput::placeholder{color:var(--muted)}
+.call-join-go{
+  flex:0 0 auto;min-height:56px;padding:0 20px;border:0;border-radius:14px;white-space:nowrap;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);color:#fff;font-size:16.5px;font-weight:700;
+}
+.call-join-go:active{transform:scale(.97)}
+.call-stage-wrap{margin-top:16px}
+.call-stage{
+  position:relative;border-radius:18px;overflow:hidden;background:#0b1220;
+  aspect-ratio:4/5;max-height:600px;width:min(100%,480px);margin:0 auto;
+}
+@media (min-width:641px){.call-stage{aspect-ratio:16/10;width:100%;max-height:520px}}
+.call-stage video.remote{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0b1220;
+}
+.call-placeholder{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:13px;color:#dbeafe;text-align:center;padding:22px;
+  background:radial-gradient(circle at 50% 32%,rgba(124,58,237,.5),transparent 62%),
+             linear-gradient(160deg,#111c33,#0b1220);
+}
+.call-placeholder[hidden]{display:none}
+.call-avatar{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);
+  box-shadow:0 14px 36px rgba(37,99,235,.5);
+}
+.call-avatar svg{width:46px;height:46px;stroke:#fff}
+.call-placeholder .cp-text{font-weight:700;font-size:17.5px;line-height:1.5;max-width:20em}
+.call-placeholder .cp-sub{color:#a5b8d8;font-size:14.5px;line-height:1.55;max-width:24em}
+.call-pip{
+  position:absolute;right:12px;bottom:12px;width:104px;aspect-ratio:3/4;
+  border-radius:14px;overflow:hidden;background:#16233d;
+  border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 26px rgba(0,0,0,.5);
+  display:grid;place-items:center;color:#a5b8d8;
+}
+.call-pip video{width:100%;height:100%;object-fit:cover;display:block}
+.call-pip video.mirror{transform:scaleX(-1)}
+.call-pip .pip-off{font-size:12.5px;font-weight:700;text-align:center;padding:6px;line-height:1.4}
+.call-topbar{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:linear-gradient(180deg,rgba(4,10,24,.72),transparent);color:#fff;
+}
+.call-dot{width:11px;height:11px;border-radius:50%;background:#f59e0b;flex:0 0 11px}
+.call-dot.live{background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.3)}
+.call-status-text{flex:1;min-width:0;font-weight:700;font-size:15.5px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.call-timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;
+  background:rgba(255,255,255,.16);border-radius:999px;padding:3px 13px;
+}
+.call-timer[hidden]{display:none}
+.call-link-box{
+  margin-top:15px;border:2px dashed #a78bfa;border-radius:15px;padding:14px;
+  background:rgba(124,58,237,.07);
+}
+.call-link-box[hidden]{display:none}
+.call-link-label{font-weight:800;font-size:15.5px;margin-bottom:9px}
+.call-link-row{display:flex;gap:9px}
+.call-link-row input{
+  flex:1;min-width:0;border:1.5px solid var(--line);border-radius:11px;
+  background:var(--card);color:var(--ink);padding:0 12px;min-height:50px;
+  font-size:14px;
+}
+.call-link-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.call-link-actions button{
+  min-height:54px;border-radius:13px;font-weight:800;font-size:16.5px;border:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.call-link-actions button svg{width:20px;height:20px;stroke:currentColor;flex:0 0 20px}
+.call-copy-btn{background:linear-gradient(150deg,#7c3aed,#2563eb);color:#fff}
+.call-share-btn{background:var(--brand-soft);color:var(--brand-d);border:2px solid var(--brand)!important}
+.call-link-actions button:active{transform:scale(.97)}
+.call-controls{
+  display:flex;justify-content:center;gap:clamp(8px,3.4vw,20px);
+  margin-top:19px;flex-wrap:wrap;
+}
+.call-ctl{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:transparent;border:0;color:var(--ink);padding:0;
+  font-size:13px;font-weight:700;min-width:62px;
+}
+.call-ctl .ctl-circle{
+  width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card2);border:2px solid var(--line);color:var(--ink);
+  transition:background .15s,transform .12s;
+}
+.call-ctl svg{width:26px;height:26px;stroke:currentColor}
+.call-ctl:active .ctl-circle{transform:scale(.93)}
+.call-ctl.off .ctl-circle{background:#1f2937;border-color:#1f2937;color:#fff}
+.call-ctl:disabled{opacity:.4;cursor:not-allowed}
+.call-ctl.hangup .ctl-circle{
+  background:linear-gradient(150deg,#ef4444,#dc2626);border-color:transparent;color:#fff;
+  box-shadow:0 10px 24px rgba(220,38,38,.45);
+}
+.call-ctl.hangup svg{transform:rotate(135deg)}
+.call-error{margin-top:14px}
+@media (max-width:640px){
+  .call-tool{padding:18px 16px}
+  .call-join-btns{grid-template-columns:1fr}
+  .call-pip{width:88px}
+  .call-avatar{width:82px;height:82px}
+}
+@media (max-width:400px){
+  .call-tool{padding:16px 13px}
+  .call-mode{padding:13px 8px;min-height:80px}
+  .call-mode .cm-title{font-size:16px}
+  .call-big-btn{font-size:17.5px;min-height:58px}
+  .call-ctl{min-width:56px;font-size:12px}
+  .call-ctl .ctl-circle{width:54px;height:54px}
+  .call-link-actions{grid-template-columns:1fr}
+  .call-join-row{flex-direction:column}
+  .call-join-go{width:100%}
+}
+
+/* ---------- Welcome page ---------- */
+#welcome{display:none}
+body.welcome-mode #welcome{display:block}
+body.welcome-mode .hero,body.welcome-mode main{display:none}
+.welcome-hero{
+  min-height:100svh;display:flex;flex-direction:column;color:#fff;position:relative;
+  background:
+    radial-gradient(circle at 88% -6%,rgba(249,115,22,.4),transparent 44%),
+    radial-gradient(circle at 4% 108%,rgba(124,58,237,.45),transparent 48%),
+    radial-gradient(circle at 50% 55%,rgba(16,185,129,.35),transparent 55%),
+    linear-gradient(150deg,var(--hero1),var(--hero2));
+  overflow:hidden;
+}
+.welcome-hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;
+  background-image:radial-gradient(rgba(255,255,255,.9) 1.2px,transparent 1.3px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);
+          mask-image:linear-gradient(180deg,#000,transparent 85%);
+}
+.welcome-top{
+  position:relative;z-index:1;display:flex;align-items:center;gap:12px;
+  justify-content:space-between;padding:20px 0 0;flex-wrap:wrap;
+}
+.welcome-brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px}
+.welcome-brand .logo{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+.welcome-brand .logo svg{width:24px;height:24px}
+.welcome-center{
+  position:relative;z-index:1;flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:34px 0 26px;
+}
+.welcome-logo{
+  width:92px;height:92px;border-radius:27px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#f97316,#ea580c);
+  box-shadow:0 20px 46px rgba(249,115,22,.5);margin-bottom:24px;
+}
+.welcome-logo svg{width:50px;height:50px}
+.welcome-center h1{font-size:clamp(32px,8.5vw,54px);max-width:14em}
+.welcome-tagline{
+  margin:16px auto 0;color:#cdeadd;font-size:clamp(16px,4.2vw,19.5px);
+  max-width:32em;line-height:1.65;
+}
+.start-explore{
+  margin-top:36px;min-height:72px;padding:14px 46px;border:0;border-radius:999px;
+  background:#fff;color:#065f46;cursor:pointer;
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  box-shadow:0 22px 48px rgba(0,0,0,.38);
+  transition:transform .15s,box-shadow .15s;
+}
+.start-explore:hover{transform:translateY(-2px);box-shadow:0 26px 54px rgba(0,0,0,.42)}
+.start-explore:active{transform:scale(.97)}
+.start-explore .se-main{font-size:clamp(24px,6vw,30px);font-weight:800;line-height:1.15;
+  display:inline-flex;align-items:center;gap:12px}
+.start-explore .se-main svg{width:27px;height:27px;stroke:#ea580c}
+.start-explore .se-sub{font-family:"Hind Siliguri",sans-serif;font-size:14.5px;
+  font-weight:700;color:#557065}
+.welcome-chips{justify-content:center;margin-top:30px}
+.welcome-scroll{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:0 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  color:#cdeadd;font-weight:600;font-size:15px;text-decoration:none;text-align:center;
+}
+.welcome-scroll svg{width:26px;height:26px;stroke:#fff;animation:scrollHint 1.8s ease-in-out infinite}
+@keyframes scrollHint{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.welcome-scroll svg{animation:none}}
+.welcome-features{padding:52px 0 8px}
+.welcome-features>h2{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:clamp(26px,6vw,34px);margin:0;text-align:center;
+}
+.welcome-features-sub{
+  margin:12px auto 30px;color:var(--muted);text-align:center;
+  max-width:38em;font-size:16px;line-height:1.65;
+}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.feature-card{padding:24px 22px;display:flex;flex-direction:column}
+.feature-icon{
+  width:56px;height:56px;border-radius:17px;display:grid;place-items:center;
+  margin-bottom:15px;
+}
+.feature-icon svg{width:29px;height:29px;stroke:#fff}
+.feature-icon.green{background:linear-gradient(150deg,var(--brand),var(--brand-d))}
+.feature-icon.orange{background:linear-gradient(150deg,var(--accent),var(--accent-d))}
+.feature-icon.violet{background:linear-gradient(150deg,#7c3aed,#2563eb)}
+.feature-icon.teal{background:linear-gradient(150deg,#0d9488,#065f46)}
+.feature-icon.blue{background:linear-gradient(150deg,#2563eb,#1d4ed8)}
+.feature-icon.pink{background:linear-gradient(150deg,#db2777,#9333ea)}
+.feature-card h3{margin:0 0 8px;font-size:20px;
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
+.feature-card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7;flex:1}
+.feature-btn{
+  margin-top:19px;min-height:56px;border:0;border-radius:14px;color:#fff;
+  font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;
+  transition:transform .12s;
+}
+.feature-btn svg{width:20px;height:20px;stroke:#fff;flex:0 0 20px}
+.feature-btn:active{transform:scale(.97)}
+.feature-btn.green{background:linear-gradient(150deg,var(--brand),var(--brand-d))}
+.feature-btn.orange{background:linear-gradient(150deg,var(--accent),var(--accent-d))}
+.feature-btn.violet{background:linear-gradient(150deg,#7c3aed,#2563eb)}
+.feature-btn.teal{background:linear-gradient(150deg,#0d9488,#065f46)}
+.feature-btn.blue{background:linear-gradient(150deg,#2563eb,#1d4ed8)}
+.feature-btn.pink{background:linear-gradient(150deg,#db2777,#9333ea)}
+.welcome-bottom{text-align:center;padding:38px 0 46px}
+.welcome-bottom .start-explore{
+  background:linear-gradient(150deg,var(--accent),var(--accent-d));color:#fff;
+  box-shadow:0 18px 42px rgba(249,115,22,.4);margin-top:0;
+}
+.welcome-bottom .start-explore .se-main svg{stroke:#fff}
+.welcome-bottom .start-explore .se-sub{color:#ffe9d6}
+.welcome-footer{margin-top:30px;color:var(--muted);font-size:14px;line-height:1.7}
+.menu-item.home .mi-icon{background:linear-gradient(150deg,#0d9488,#065f46)}
+@media (max-width:640px){
+  .feature-grid{grid-template-columns:1fr}
+  .welcome-logo{width:80px;height:80px;border-radius:24px;margin-bottom:20px}
+  .welcome-logo svg{width:44px;height:44px}
+  .start-explore{padding:13px 36px;min-height:68px}
+  .welcome-features{padding-top:42px}
+}
+@media (max-width:400px){
+  .welcome-brand{font-size:15.5px}
+  .feature-card{padding:20px 17px}
+  .start-explore{padding:12px 28px;width:min(100%,340px)}
+}
+
 /* ---------- Responsive: every device ----------
    Small phones (320px) to large desktops (1440px+), portrait and
    landscape: nothing scrolls sideways, nothing overlaps, tap
@@ -494,7 +786,7 @@ body:has(.download-bar.show) .toast{
 @media (min-width:1280px){
   .wrap{max-width:1020px}
   .hero{padding:44px 0 100px}
-  .tool,.speed-tool{padding:26px}
+  .tool,.speed-tool,.call-tool{padding:26px}
 }
 @media (min-width:641px) and (max-width:1024px){
   .wrap{padding:0 22px}
@@ -553,12 +845,118 @@ body:has(.download-bar.show) .toast{
   .lang-row{margin-bottom:12px}
   .tagline{margin-top:9px}
   .chips{margin-top:12px}
-  .tool,.speed-tool{margin-top:-58px}
+  .tool,.speed-tool,.call-tool{margin-top:-58px}
   .gauge{width:min(290px,84vw)}
 }
 </style>
 </head>
 <body>
+
+<div id="welcome">
+  <div class="welcome-hero">
+    <div class="wrap welcome-top">
+      <div class="welcome-brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+        </div>
+        <span data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="ভাষা / Language">
+        <button type="button" id="welcomeLangBn" class="lang-btn active" aria-pressed="true">বাংলা</button>
+        <button type="button" id="welcomeLangEn" class="lang-btn" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <div class="wrap welcome-center">
+      <div class="welcome-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+      </div>
+      <h1 data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</h1>
+      <p class="welcome-tagline" data-i18n="welcomeTagline">ভিডিও ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক জায়গায়, ফ্রি-তে, লগইন ছাড়াই।</p>
+      <button type="button" class="start-explore" id="startExploreBtn">
+        <span class="se-main">Start Explore
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="se-sub" data-i18n="welcomeStartSub">শুরু করতে চাপুন</span>
+      </button>
+      <div class="chips welcome-chips" id="welcomeChips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
+      <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v11 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
+    </div>
+    <a class="welcome-scroll" href="#welcomeFeatures">
+      <span data-i18n="welcomeScroll">নিচে স্ক্রল করে সব ফিচার দেখুন</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
+  </div>
+
+  <div class="wrap welcome-features" id="welcomeFeatures">
+    <h2 data-i18n="welcomeFeaturesTitle">এই সাইটে যা যা আছে</h2>
+    <p class="welcome-features-sub" data-i18n="welcomeFeaturesSub">প্রতিটা ফিচারের বিবরণ নিচে দেওয়া আছে — যেটা ব্যবহার করতে চান, সেটার বাটনে চাপলেই সরাসরি সেখানে চলে যাবেন।</p>
+    <div class="feature-grid">
+      <div class="card feature-card">
+        <div class="feature-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></div>
+        <h3 data-i18n="featDownloadTitle">ডাউনলোড সিস্টেম</h3>
+        <p data-i18n="featDownloadDesc">YouTube, Facebook, TikTok, X আর Instagram-এর পাবলিক ভিডিও, রিল, ফটো আর অডিও লিংক পেস্ট করলেই ডাউনলোড। 1080p, 720p, 480p, 360p — সব কোয়ালিটি শব্দসহ, সঙ্গে অডিও আর ফটো অপশন। ডাউনলোড চলার সময় লাল “বাতিল করুন” বাটনে থামানো যায়, আর একটা শেষ হলে রিফ্রেশ ছাড়াই আবার আরেকটা ডাউনলোড করা যায়।</p>
+        <button type="button" class="feature-btn green" data-enter="download">
+          <span data-i18n="featDownloadBtn">ডাউনলোড শুরু করুন</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+        <h3 data-i18n="featSpeedTitle">স্পিড টেস্ট</h3>
+        <p data-i18n="featSpeedDesc">আপনার ইন্টারনেটের আসল গতি মাপুন — ডাউনলোড গতি, আপলোড গতি আর পিং। টেস্ট চলার সময়ই লাইভ Mbps বদলাতে দেখা যাবে, শেষে পুরো ফলাফল একসঙ্গে পাবেন।</p>
+        <button type="button" class="feature-btn orange" data-enter="speed">
+          <span data-i18n="featSpeedBtn">স্পিড টেস্ট করুন</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
+        <h3 data-i18n="featCallTitle">ফ্রি কল</h3>
+        <p data-i18n="featCallDesc">একটা ইউনিক লিংক বানিয়ে যাকে দেবেন, সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে — কোনো অ্যাকাউন্ট লাগবে না। শুধু দুজনেরই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে।</p>
+        <button type="button" class="feature-btn violet" data-enter="call">
+          <span data-i18n="featCallBtn">ফ্রি কল করুন</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 8v6m0 0 2.5-2.5M12 14l-2.5-2.5"/></svg></div>
+        <h3 data-i18n="featInstallTitle">অ্যাপের মতো ইনস্টল করুন</h3>
+        <p data-i18n="featInstallDesc">সাইটটা ফোনের হোম স্ক্রিনে অ্যাপের মতো ইনস্টল করে রাখুন — এক চাপেই খুলবে, বারবার লিংক খুঁজতে হবে না।</p>
+        <button type="button" class="feature-btn teal" id="welcomeInstallBtn">
+          <span data-i18n="featInstallBtn">অ্যাপ ইনস্টল করুন</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3 data-i18n="featLangTitle">বাংলা / English</h3>
+        <p data-i18n="featLangDesc">পুরো সাইট বাংলা আর English — দুই ভাষাতেই ব্যবহার করা যায়। উপরের বাটনে চাপলেই ভাষা বদলে যাবে।</p>
+        <button type="button" class="feature-btn blue" id="welcomeLangBtn">
+          <span data-i18n="featLangBtn">English-এ দেখুন</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h6M9 14v6"/><rect x="16" y="9" width="6" height="11" rx="1.8"/></svg></div>
+        <h3 data-i18n="featDeviceTitle">সব ডিভাইসে মানানসই</h3>
+        <p data-i18n="featDeviceDesc">ছোট ফোন, বড় ফোন, ট্যাব বা কম্পিউটার — যেই ডিভাইসেই খুলুন, সব বাটন আর লেখা ঠিকমতো দেখাবে, কিছু কাটা বা এলোমেলো হবে না।</p>
+        <button type="button" class="feature-btn pink" data-enter="download">
+          <span data-i18n="featDeviceBtn">Start Explore</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="welcome-bottom">
+      <button type="button" class="start-explore" id="startExploreBtn2">
+        <span class="se-main">Start Explore
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="se-sub" data-i18n="welcomeStartSub">শুরু করতে চাপুন</span>
+      </button>
+      <p class="welcome-footer" data-i18n="welcomeFooter">শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।</p>
+    </div>
+  </div>
+</div>
 
 <header class="hero">
   <div class="wrap">
@@ -587,7 +985,7 @@ body:has(.download-bar.show) .toast{
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v10 · ডাউনলোড + স্পিড টেস্ট</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v11 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
   </div>
 </header>
 
@@ -724,6 +1122,135 @@ body:has(.download-bar.show) .toast{
   </section>
  </div><!-- /viewSpeed -->
 
+ <div id="viewCall" class="view-hidden">
+  <div class="card call-tool">
+    <div class="call-head"><span class="step-no" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span> <span data-i18n="callTitle">ফ্রি কল — ইউনিক লিংক দিয়ে</span></div>
+    <p class="call-sub" data-i18n="callSub">একটা ইউনিক লিংক বানান, যাকে দেবেন সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে। কোনো অ্যাকাউন্ট লাগবে না।</p>
+
+    <!-- Home: create a link / join with a received link -->
+    <div id="callHome">
+      <div class="call-mode-row" role="group" aria-label="কলের ধরন">
+        <button type="button" class="call-mode active" id="callModeVideo" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+          <span class="cm-title" data-i18n="callVideo">ভিডিও কল</span>
+          <span class="cm-sub" data-i18n="callVideoSub">ক্যামেরা + মাইক লাগবে</span>
+        </button>
+        <button type="button" class="call-mode" id="callModeAudio" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          <span class="cm-title" data-i18n="callAudio">অডিও কল</span>
+          <span class="cm-sub" data-i18n="callAudioSub">শুধু মাইক, ক্যামেরা লাগবে না</span>
+        </button>
+      </div>
+      <button type="button" class="call-big-btn" id="callCreateBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span data-i18n="callCreate">নতুন কল লিংক বানান</span>
+      </button>
+      <div class="call-join-box">
+        <label for="callJoinInput" data-i18n="callJoinLabel">কেউ কল লিংক পাঠিয়েছে? এখানে পেস্ট করুন</label>
+        <div class="call-join-row">
+          <div class="url-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            <input id="callJoinInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/?room=…">
+          </div>
+          <button type="button" class="call-join-go" id="callJoinGoBtn" data-i18n="callJoinGo">কলে যান</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guest: opened a ?room= link, choose how to join -->
+    <div id="callJoin" class="view-hidden">
+      <p class="call-sub" style="margin-top:14px;font-weight:700;color:var(--ink);font-size:16.5px" data-i18n="callInvited">আপনাকে ফ্রি কলে ডাকা হয়েছে — কীভাবে যোগ দেবেন বেছে নিন:</p>
+      <div class="call-join-btns">
+        <button type="button" class="call-big-btn" id="callJoinVideoBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+          <span data-i18n="callJoinVideo">ভিডিও কলে যোগ দিন</span>
+        </button>
+        <button type="button" class="call-big-btn audio" id="callJoinAudioBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          <span data-i18n="callJoinAudio">অডিও কলে যোগ দিন</span>
+        </button>
+      </div>
+      <p class="call-note" data-i18n="callJoinNote">অডিও কলে ক্যামেরা লাগবে না, শুধু মাইকের অনুমতি চাইবে। ভিডিও কলে ক্যামেরা আর মাইক — দুটোরই অনুমতি চাইবে।</p>
+    </div>
+
+    <!-- In-call stage -->
+    <div id="callStageWrap" class="call-stage-wrap view-hidden">
+      <div class="call-stage">
+        <video class="remote" id="callRemoteVideo" autoplay playsinline></video>
+        <div class="call-placeholder" id="callPlaceholder">
+          <div class="call-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          </div>
+          <div class="cp-text" id="callPlaceholderText"></div>
+          <div class="cp-sub" id="callPlaceholderSub"></div>
+        </div>
+        <div class="call-topbar">
+          <span class="call-dot" id="callDot" aria-hidden="true"></span>
+          <span class="call-status-text" id="callStatusText" aria-live="polite"></span>
+          <span class="call-timer" id="callTimer" hidden>00:00</span>
+        </div>
+        <div class="call-pip" id="callPip">
+          <video id="callLocalVideo" autoplay playsinline muted></video>
+          <span class="pip-off" id="callPipOff" hidden data-i18n="callCameraOff">ক্যামেরা বন্ধ</span>
+        </div>
+      </div>
+
+      <div class="call-link-box" id="callLinkBox" hidden>
+        <div class="call-link-label" data-i18n="callYourLink">আপনার কল লিংক — এটা যাকে দেবেন, সে খুললেই কলে যোগ দিতে পারবে:</div>
+        <div class="call-link-row">
+          <input id="callLinkInput" type="text" readonly>
+        </div>
+        <div class="call-link-actions">
+          <button type="button" class="call-copy-btn" id="callCopyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="callCopyLink">লিংক কপি করুন</span>
+          </button>
+          <button type="button" class="call-share-btn" id="callShareBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span data-i18n="callShareLink">লিংক পাঠান</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="call-controls">
+        <button type="button" class="call-ctl" id="callMuteBtn" aria-pressed="false">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
+          <span id="callMuteLabel">মিউট</span>
+        </button>
+        <button type="button" class="call-ctl" id="callCameraBtn" aria-pressed="true">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+          <span id="callCameraLabel">ক্যামেরা বন্ধ</span>
+        </button>
+        <button type="button" class="call-ctl" id="callSwitchBtn">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
+          <span data-i18n="callSwitchCam">ক্যামেরা বদলান</span>
+        </button>
+        <button type="button" class="call-ctl" id="callCopyCtlBtn">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+          <span data-i18n="callCopyShort">লিংক কপি</span>
+        </button>
+        <button type="button" class="call-ctl hangup" id="callHangupBtn">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+          <span data-i18n="callHangup">কল কাটুন</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="error call-error" id="callError" role="alert"></div>
+    <div class="call-warn" data-i18n-html="callWarn"><b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একবারে একজনই যোগ দিতে পারবে।</div>
+    <p class="call-note" data-i18n-html="callNote"><b>ইন্টারনেট লাগবেই:</b> দুজনের ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি দুই ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।</p>
+  </div>
+
+  <section class="block">
+    <h2 data-i18n="callHowTitle">কীভাবে কল করবেন</h2>
+    <div class="steps">
+      <div class="card step"><div class="num" data-num="1">১</div><h3 data-i18n="callS1h">লিংক বানান</h3><p data-i18n="callS1p">ভিডিও না অডিও কল — বেছে নিয়ে “নতুন কল লিংক বানান” চাপুন। ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন।</p></div>
+      <div class="card step"><div class="num" data-num="2">২</div><h3 data-i18n="callS2h">লিংকটা পাঠান</h3><p data-i18n="callS2p">“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। এই পেজটা খোলা রাখুন।</p></div>
+      <div class="card step"><div class="num" data-num="3">৩</div><h3 data-i18n="callS3h">সে খুললেই কল শুরু</h3><p data-i18n="callS3p">অপরজন লিংকটা খুলে অডিও বা ভিডিও কলে যোগ দিলেই কথা শুরু হয়ে যাবে — তার কোনো অ্যাকাউন্ট লাগবে না।</p></div>
+    </div>
+  </section>
+ </div><!-- /viewCall -->
+
   <footer data-i18n-html="footer">
     শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>
     এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।
@@ -738,6 +1265,13 @@ body:has(.download-bar.show) .toast{
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
+  <button type="button" class="menu-item home" id="menuHome">
+    <span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
+    <span class="mi-text">
+      <span class="mi-title" data-i18n="menuHome">হোম — ওয়েলকাম পেজ</span>
+      <span class="mi-sub" data-i18n="menuHomeSub">ফিচারের বিবরণ আবার দেখুন</span>
+    </span>
+  </button>
   <button type="button" class="menu-item active" id="menuDownload" aria-current="page">
     <span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></span>
     <span class="mi-text">
@@ -751,6 +1285,14 @@ body:has(.download-bar.show) .toast{
     <span class="mi-text">
       <span class="mi-title" data-i18n="catSpeed">স্পিড টেস্ট</span>
       <span class="mi-sub" data-i18n="catSpeedSub">ডাউনলোড · আপলোড · পিং, লাইভ</span>
+    </span>
+    <span class="mi-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="menu-item call" id="menuCall">
+    <span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+    <span class="mi-text">
+      <span class="mi-title" data-i18n="catCall">ফ্রি কল</span>
+      <span class="mi-sub" data-i18n="catCallSub">ইউনিক লিংক দিয়ে অডিও · ভিডিও কল</span>
     </span>
     <span class="mi-check" aria-hidden="true">✓</span>
   </button>
@@ -771,9 +1313,10 @@ body:has(.download-bar.show) .toast{
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 10;
+var APP_VERSION = 11;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -783,7 +1326,7 @@ var currentHintKey = null;
 var STR = {
 bn:{
   docTitle:"সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও",
-  metaDesc:"YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, আর লাইভ ইন্টারনেট স্পিড টেস্ট করুন — ফ্রি, লগইন ছাড়াই।",
+  metaDesc:"YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।",
   h1:"সোশ্যাল মিডিয়া ডাউনলোডার",
   tagline:"যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।",
   chipsLabel:"সমর্থিত প্ল্যাটফর্ম",
@@ -906,7 +1449,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v10 · ডাউনলোড + স্পিড টেস্ট",
+  versionBadge:"সংস্করণ v11 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -924,6 +1467,8 @@ bn:{
   catDownloadSub:"ভিডিও, রিল, ফটো, অডিও ডাউনলোড",
   catSpeed:"স্পিড টেস্ট",
   catSpeedSub:"ডাউনলোড · আপলোড · পিং, লাইভ",
+  catCall:"ফ্রি কল",
+  catCallSub:"ইউনিক লিংক দিয়ে অডিও · ভিডিও কল",
   cancelBtn:"✕ বাতিল করুন",
   cancellingBtn:"বাতিল হচ্ছে…",
   downloadRunning:"ডাউনলোড চলছে · {label}",
@@ -957,11 +1502,98 @@ bn:{
   speedHowTitle:"কোনটার মানে কী",
   speedHowDownload:"<b>ডাউনলোড গতি</b> — ভিডিও দেখা, ফাইল নামানো কত ফাস্ট হবে। বেশি Mbps মানে তাড়াতাড়ি ডাউনলোড।",
   speedHowUpload:"<b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।",
-  speedHowPing:"<b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।"
+  speedHowPing:"<b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।",
+  callH1:"ফ্রি কল",
+  callTagline:"ইউনিক লিংক বানিয়ে যাকে দেবেন, সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে। কোনো অ্যাকাউন্ট লাগবে না — শুধু দুজনেরই ইন্টারনেট (ডেটা বা Wi-Fi) চালু থাকতে হবে।",
+  callTitle:"ফ্রি কল — ইউনিক লিংক দিয়ে",
+  callSub:"একটা ইউনিক লিংক বানান, যাকে দেবেন সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে। কোনো অ্যাকাউন্ট লাগবে না।",
+  callVideo:"ভিডিও কল",
+  callVideoSub:"ক্যামেরা + মাইক লাগবে",
+  callAudio:"অডিও কল",
+  callAudioSub:"শুধু মাইক, ক্যামেরা লাগবে না",
+  callCreate:"নতুন কল লিংক বানান",
+  callCreating:"লিংক বানানো হচ্ছে…",
+  callJoinLabel:"কেউ কল লিংক পাঠিয়েছে? এখানে পেস্ট করুন",
+  callJoinGo:"কলে যান",
+  callInvited:"আপনাকে ফ্রি কলে ডাকা হয়েছে — কীভাবে যোগ দেবেন বেছে নিন:",
+  callJoinVideo:"ভিডিও কলে যোগ দিন",
+  callJoinAudio:"অডিও কলে যোগ দিন",
+  callJoinNote:"অডিও কলে ক্যামেরা লাগবে না, শুধু মাইকের অনুমতি চাইবে। ভিডিও কলে ক্যামেরা আর মাইক — দুটোরই অনুমতি চাইবে।",
+  callYourLink:"আপনার কল লিংক — এটা যাকে দেবেন, সে খুললেই কলে যোগ দিতে পারবে:",
+  callCopyLink:"লিংক কপি করুন",
+  callShareLink:"লিংক পাঠান",
+  callCopyShort:"লিংক কপি",
+  callCopied:"কল লিংক কপি হয়েছে ✓ যাকে দিতে চান তাকে পাঠিয়ে দিন",
+  callCopyFail:"কপি করা যায়নি — লিংকটা চেপে ধরে নিজে কপি করুন",
+  callShareText:"আমার সঙ্গে ফ্রি কলে কথা বলো — এই লিংকটা খুললেই হবে:",
+  callMute:"মিউট",
+  callUnmute:"মিউট খুলুন",
+  callCameraOn:"ক্যামেরা চালু",
+  callCameraOffBtn:"ক্যামেরা বন্ধ",
+  callCameraOff:"ক্যামেরা বন্ধ",
+  callSwitchCam:"ক্যামেরা বদলান",
+  callHangup:"কল কাটুন",
+  callWaiting:"অপেক্ষা করা হচ্ছে…",
+  callWaitingSub:"লিংকটা যাকে দিয়েছেন, সে খুলে যোগ দিলেই কল শুরু হয়ে যাবে। এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না।",
+  callConnecting:"সংযোগ হচ্ছে…",
+  callConnectingSub:"একটু অপেক্ষা করুন, অপরজনের সঙ্গে সংযোগ তৈরি হচ্ছে।",
+  callConnected:"কল চলছে",
+  callConnectedAudio:"অডিও কল চলছে",
+  callRemoteAudioOnly:"অপরজন অডিও কলে আছেন",
+  callRemoteAudioSub:"তার ক্যামেরা বন্ধ, শুধু কথা শোনা যাবে।",
+  callRemoteCamOff:"অপরজনের ক্যামেরা বন্ধ",
+  callEnded:"কল শেষ হয়েছে",
+  callYouHungUp:"আপনি কল কেটে দিয়েছেন। আবার কল করতে নতুন লিংক বানান।",
+  callRemoteLeft:"অপরজন কল ছেড়ে গেছেন। আবার কল করতে নতুন লিংক বানান।",
+  callBusy:"এই কলে এখন অন্য একজন কথা বলছেন — একবারে একজনই যোগ দিতে পারে। একটু পরে আবার চেষ্টা করুন।",
+  callHostNotReady:"অপরজন এখনো কল চালু করেননি, অথবা লিংকটা ভুল/পুরোনো। যিনি লিংক পাঠিয়েছেন তাকে পেজটা খোলা রাখতে বলুন, তারপর আবার চেষ্টা করুন।",
+  callPermissionVideo:"ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি। ব্রাউজার অনুমতি চাইলে Allow দিন; আগে Block করে থাকলে অ্যাড্রেস বারের পাশের আইকন থেকে ক্যামেরা আর মাইক Allow করে আবার চেষ্টা করুন।",
+  callPermissionAudio:"মাইকের অনুমতি পাওয়া যায়নি। ব্রাউজার অনুমতি চাইলে Allow দিন; আগে Block করে থাকলে অ্যাড্রেস বারের পাশের আইকন থেকে মাইক Allow করে আবার চেষ্টা করুন।",
+  callNoDevice:"এই ডিভাইসে ক্যামেরা/মাইক পাওয়া যায়নি, অথবা অন্য অ্যাপ সেটা ব্যবহার করছে। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।",
+  callNetError:"কলের সার্ভারে সংযোগ করা যায়নি। ইন্টারনেট (ডেটা বা Wi-Fi) চালু আছে কিনা দেখে আবার চেষ্টা করুন।",
+  callBadLink:"এই লিংকটা বোঝা যায়নি। পুরো কল লিংকটা পেস্ট করুন — লিংকের শেষে ?room= থাকবে।",
+  callLibFail:"কলের সিস্টেমটা লোড হয়নি। ইন্টারনেট চালু করে পেজটা রিফ্রেশ দিয়ে আবার চেষ্টা করুন।",
+  callCamSwitchFail:"ক্যামেরা বদলানো যায়নি — এই ডিভাইসে হয়তো একটাই ক্যামেরা আছে।",
+  callCamOnFail:"ক্যামেরা চালু করা যায়নি। অনুমতি Allow করে আবার চেষ্টা করুন।",
+  callWarn:"<b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একবারে একজনই যোগ দিতে পারবে।",
+  callNote:"<b>ইন্টারনেট লাগবেই:</b> দুজনের ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি দুই ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।",
+  callHowTitle:"কীভাবে কল করবেন",
+  callS1h:"লিংক বানান",
+  callS1p:"ভিডিও না অডিও কল — বেছে নিয়ে “নতুন কল লিংক বানান” চাপুন। ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন।",
+  callS2h:"লিংকটা পাঠান",
+  callS2p:"“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। এই পেজটা খোলা রাখুন।",
+  callS3h:"সে খুললেই কল শুরু",
+  callS3p:"অপরজন লিংকটা খুলে অডিও বা ভিডিও কলে যোগ দিলেই কথা শুরু হয়ে যাবে — তার কোনো অ্যাকাউন্ট লাগবে না।",
+  welcomeTagline:"ভিডিও ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক জায়গায়, ফ্রি-তে, লগইন ছাড়াই।",
+  welcomeStartSub:"শুরু করতে চাপুন",
+  welcomeScroll:"নিচে স্ক্রল করে সব ফিচার দেখুন",
+  welcomeFeaturesTitle:"এই সাইটে যা যা আছে",
+  welcomeFeaturesSub:"প্রতিটা ফিচারের বিবরণ নিচে দেওয়া আছে — যেটা ব্যবহার করতে চান, সেটার বাটনে চাপলেই সরাসরি সেখানে চলে যাবেন।",
+  featDownloadTitle:"ডাউনলোড সিস্টেম",
+  featDownloadDesc:"YouTube, Facebook, TikTok, X আর Instagram-এর পাবলিক ভিডিও, রিল, ফটো আর অডিও লিংক পেস্ট করলেই ডাউনলোড। 1080p, 720p, 480p, 360p — সব কোয়ালিটি শব্দসহ, সঙ্গে অডিও আর ফটো অপশন। ডাউনলোড চলার সময় লাল “বাতিল করুন” বাটনে থামানো যায়, আর একটা শেষ হলে রিফ্রেশ ছাড়াই আবার আরেকটা ডাউনলোড করা যায়।",
+  featDownloadBtn:"ডাউনলোড শুরু করুন",
+  featSpeedTitle:"স্পিড টেস্ট",
+  featSpeedDesc:"আপনার ইন্টারনেটের আসল গতি মাপুন — ডাউনলোড গতি, আপলোড গতি আর পিং। টেস্ট চলার সময়ই লাইভ Mbps বদলাতে দেখা যাবে, শেষে পুরো ফলাফল একসঙ্গে পাবেন।",
+  featSpeedBtn:"স্পিড টেস্ট করুন",
+  featCallTitle:"ফ্রি কল",
+  featCallDesc:"একটা ইউনিক লিংক বানিয়ে যাকে দেবেন, সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে — কোনো অ্যাকাউন্ট লাগবে না। শুধু দুজনেরই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে।",
+  featCallBtn:"ফ্রি কল করুন",
+  featInstallTitle:"অ্যাপের মতো ইনস্টল করুন",
+  featInstallDesc:"সাইটটা ফোনের হোম স্ক্রিনে অ্যাপের মতো ইনস্টল করে রাখুন — এক চাপেই খুলবে, বারবার লিংক খুঁজতে হবে না।",
+  featInstallBtn:"অ্যাপ ইনস্টল করুন",
+  featLangTitle:"বাংলা / English",
+  featLangDesc:"পুরো সাইট বাংলা আর English — দুই ভাষাতেই ব্যবহার করা যায়। উপরের বাটনে চাপলেই ভাষা বদলে যাবে।",
+  featLangBtn:"English-এ দেখুন",
+  featDeviceTitle:"সব ডিভাইসে মানানসই",
+  featDeviceDesc:"ছোট ফোন, বড় ফোন, ট্যাব বা কম্পিউটার — যেই ডিভাইসেই খুলুন, সব বাটন আর লেখা ঠিকমতো দেখাবে, কিছু কাটা বা এলোমেলো হবে না।",
+  featDeviceBtn:"Start Explore",
+  menuHome:"হোম — ওয়েলকাম পেজ",
+  menuHomeSub:"ফিচারের বিবরণ আবার দেখুন",
+  welcomeFooter:"শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।"
 },
 en:{
   docTitle:"Social Media Downloader — Video, Reels, Photos, Audio",
-  metaDesc:"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose, and run a live internet speed test — free, no login needed.",
+  metaDesc:"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose, run a live internet speed test, and make free audio/video calls with a unique link — no login needed.",
   h1:"Social Media Downloader",
   tagline:"Paste the link of any public post — download the video, reel, photo or audio directly, in the quality you choose. Free, no login needed.",
   chipsLabel:"Supported platforms",
@@ -1084,7 +1716,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v10 · Download + speed test",
+  versionBadge:"Version v11 · Download + speed test + free call",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -1102,6 +1734,8 @@ en:{
   catDownloadSub:"Download video, reels, photos, audio",
   catSpeed:"Speed test",
   catSpeedSub:"Download · upload · ping, live",
+  catCall:"Free call",
+  catCallSub:"Audio · video call with a unique link",
   cancelBtn:"✕ Cancel",
   cancellingBtn:"Cancelling…",
   downloadRunning:"Downloading · {label}",
@@ -1135,7 +1769,94 @@ en:{
   speedHowTitle:"What each one means",
   speedHowDownload:"<b>Download speed</b> — how fast videos play and files download. More Mbps means faster downloads.",
   speedHowUpload:"<b>Upload speed</b> — how fast you can post photos/videos and send files.",
-  speedHowPing:"<b>Ping</b> — how quickly the server responds. Lower ms is better; low ping matters for games and video calls."
+  speedHowPing:"<b>Ping</b> — how quickly the server responds. Lower ms is better; low ping matters for games and video calls.",
+  callH1:"Free Call",
+  callTagline:"Make a unique link and give it to someone — they open it and can talk to you free on an audio or video call. No account needed — both of you just need internet (mobile data or Wi-Fi) switched on.",
+  callTitle:"Free call — with a unique link",
+  callSub:"Make a unique link, give it to someone, and when they open it they can talk to you free on an audio or video call. No account needed.",
+  callVideo:"Video call",
+  callVideoSub:"Needs camera + microphone",
+  callAudio:"Audio call",
+  callAudioSub:"Microphone only, no camera",
+  callCreate:"Create a new call link",
+  callCreating:"Creating your link…",
+  callJoinLabel:"Did someone send you a call link? Paste it here",
+  callJoinGo:"Go to call",
+  callInvited:"You have been invited to a free call — choose how to join:",
+  callJoinVideo:"Join with video",
+  callJoinAudio:"Join with audio only",
+  callJoinNote:"Audio joining needs no camera, only microphone permission. Video joining asks for camera and microphone permission.",
+  callYourLink:"Your call link — whoever you give it to can join the call by opening it:",
+  callCopyLink:"Copy link",
+  callShareLink:"Send link",
+  callCopyShort:"Copy link",
+  callCopied:"Call link copied ✓ Send it to the person you want to talk to",
+  callCopyFail:"Copy failed — press and hold the link to copy it yourself",
+  callShareText:"Talk to me on a free call — just open this link:",
+  callMute:"Mute",
+  callUnmute:"Unmute",
+  callCameraOn:"Camera on",
+  callCameraOffBtn:"Camera off",
+  callCameraOff:"Camera off",
+  callSwitchCam:"Switch camera",
+  callHangup:"Hang up",
+  callWaiting:"Waiting…",
+  callWaitingSub:"When the person you gave the link to opens it and joins, the call will start. Keep this page open and do not switch to another app.",
+  callConnecting:"Connecting…",
+  callConnectingSub:"Please wait a moment while the connection is set up.",
+  callConnected:"Call in progress",
+  callConnectedAudio:"Audio call in progress",
+  callRemoteAudioOnly:"The other person is on an audio call",
+  callRemoteAudioSub:"Their camera is off — you will only hear their voice.",
+  callRemoteCamOff:"The other person's camera is off",
+  callEnded:"Call ended",
+  callYouHungUp:"You hung up. Create a new link to call again.",
+  callRemoteLeft:"The other person left the call. Create a new link to call again.",
+  callBusy:"Someone else is already talking on this call — only one person can join at a time. Try again in a little while.",
+  callHostNotReady:"The other person has not started the call yet, or the link is wrong/old. Ask whoever sent the link to keep the page open, then try again.",
+  callPermissionVideo:"Camera/microphone permission was not given. Tap Allow when the browser asks; if you blocked it before, allow camera and microphone from the icon beside the address bar and try again.",
+  callPermissionAudio:"Microphone permission was not given. Tap Allow when the browser asks; if you blocked it before, allow the microphone from the icon beside the address bar and try again.",
+  callNoDevice:"No camera/microphone was found on this device, or another app is using it. Close other apps and try again.",
+  callNetError:"Could not connect to the call server. Check that your internet (mobile data or Wi-Fi) is on and try again.",
+  callBadLink:"This link could not be understood. Paste the full call link — it ends with ?room=…",
+  callLibFail:"The call system did not load. Turn on your internet, refresh the page and try again.",
+  callCamSwitchFail:"The camera could not be switched — this device may have only one camera.",
+  callCamOnFail:"The camera could not be turned on. Allow permission and try again.",
+  callWarn:"<b>Please note:</b> anyone who has this link can join this call. So give the link only to the person you want to talk to — do not post it publicly. Only one person can join at a time.",
+  callNote:"<b>Internet is required:</b> both phones need mobile data or Wi-Fi switched on — without a data pack or internet the call will not work. The call is free and needs no account, but talking on mobile data will use your data. PeerJS's free service (0.peerjs.com) is used to set up the connection; voice and video go directly between the two phones (peer-to-peer), and nothing is recorded here.",
+  callHowTitle:"How to make a call",
+  callS1h:"Create the link",
+  callS1p:"Choose video or audio, then tap “Create a new call link”. Tap Allow when camera/microphone permission is asked.",
+  callS2h:"Send the link",
+  callS2p:"Tap “Copy link” or “Send link” and send it to the person you want to talk to. Keep this page open.",
+  callS3h:"They open it, the call starts",
+  callS3p:"When the other person opens the link and joins with audio or video, the call starts — they need no account.",
+  welcomeTagline:"Video downloads, a speed test and free calls — everything in one place, free, with no login.",
+  welcomeStartSub:"Tap to begin",
+  welcomeScroll:"Scroll down to see all the features",
+  welcomeFeaturesTitle:"What this site can do",
+  welcomeFeaturesSub:"Every feature is described below — tap a feature's button and you will go straight to it.",
+  featDownloadTitle:"Download system",
+  featDownloadDesc:"Paste a link to a public video, reel, photo or audio post from YouTube, Facebook, TikTok, X or Instagram and download it. Every quality — 1080p, 720p, 480p, 360p — with sound, plus audio-only and photo options. Stop a running download anytime with the red Cancel button, and when one finishes you can download again without refreshing.",
+  featDownloadBtn:"Start downloading",
+  featSpeedTitle:"Speed test",
+  featSpeedDesc:"Measure your real internet speed — download speed, upload speed and ping. Watch the live Mbps change while the test runs, then see the full result together.",
+  featSpeedBtn:"Run the speed test",
+  featCallTitle:"Free call",
+  featCallDesc:"Create a unique link and give it to someone — when they open it, they can talk to you free on an audio or video call, with no account needed. Both of you just need internet (mobile data or Wi-Fi) switched on.",
+  featCallBtn:"Make a free call",
+  featInstallTitle:"Install it like an app",
+  featInstallDesc:"Install this site on your phone's home screen like an app — it opens with one tap, no need to hunt for the link every time.",
+  featInstallBtn:"Install app",
+  featLangTitle:"বাংলা / English",
+  featLangDesc:"The whole site works in both Bengali and English. Tap the button at the top and the language changes instantly.",
+  featLangBtn:"বাংলায় দেখুন",
+  featDeviceTitle:"Fits every device",
+  featDeviceDesc:"Small phone, big phone, tablet or computer — whichever device you open it on, every button and line of text fits properly, nothing cut off or jumbled.",
+  featDeviceBtn:"Start Explore",
+  menuHome:"Home — welcome page",
+  menuHomeSub:"See the feature details again",
+  welcomeFooter:"Download only for your own personal use, and respect the content creator's rights."
 }};
 function t(key, vars){
   var str = (STR[LANG] && STR[LANG][key]) || STR.bn[key] || key;
@@ -1212,20 +1933,25 @@ function buildPlatformGrid(){
   });
 }
 (function(){
-  var chips = $("chips");
-  ["youtube","facebook","tiktok","x","instagram"].forEach(function(key){
-    var p = PLATFORMS[key];
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip";
-    b.innerHTML = badgeHTML(key) + p.name;
-    b.addEventListener("click", function(){
-      currentHintKey = key;
-      $("urlInput").placeholder = p.hint[LANG];
-      $("urlInput").focus();
-      window.scrollTo({top:0, behavior:"smooth"});
-      toast(t("pasteToast", {name:p.name}));
+  ["chips", "welcomeChips"].forEach(function(containerId){
+    var chips = $(containerId);
+    if(!chips) return;
+    ["youtube","facebook","tiktok","x","instagram"].forEach(function(key){
+      var p = PLATFORMS[key];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.innerHTML = badgeHTML(key) + p.name;
+      b.addEventListener("click", function(){
+        if(document.body.classList.contains("welcome-mode"))
+          enterApp("download");
+        currentHintKey = key;
+        $("urlInput").placeholder = p.hint[LANG];
+        $("urlInput").focus();
+        window.scrollTo({top:0, behavior:"smooth"});
+        toast(t("pasteToast", {name:p.name}));
+      });
+      chips.appendChild(b);
     });
-    chips.appendChild(b);
   });
   buildPlatformGrid();
 })();
@@ -3165,12 +3891,12 @@ function renderCobaltResult(url, platform, data, meta, renderOpts){
   return title;
 }
 
-/* ---------------- Menu (☰) + two categories ----------------
-   The drawer holds exactly two categories: the download system
-   (the original screen) and the speed test. Switching only
-   shows/hides screens — a running download or speed test keeps
-   going in the background, and the download cancel bar stays
-   visible on either screen. */
+/* ---------------- Menu (☰) + three categories ----------------
+   The drawer holds three categories: the download system (the
+   original screen), the speed test and the free call. Switching
+   only shows/hides screens — a running download, speed test or
+   call keeps going in the background, and the download cancel
+   bar stays visible on every screen. */
 var currentView = "download";
 function openMenu(){
   $("menuDrawer").classList.add("show");
@@ -3188,23 +3914,26 @@ function closeMenu(){
   $("menuBtn").focus();
 }
 function updateHeroForView(){
-  var speed = currentView === "speed";
-  $("heroTitle").textContent = t(speed ? "speedH1" : "h1");
-  $("heroTagline").textContent = t(speed ? "speedTagline" : "tagline");
-  $("chips").style.display = speed ? "none" : "";
+  var key = currentView === "speed" ? "speed"
+          : currentView === "call" ? "call" : "download";
+  $("heroTitle").textContent =
+    t(key === "speed" ? "speedH1" : key === "call" ? "callH1" : "h1");
+  $("heroTagline").textContent =
+    t(key === "speed" ? "speedTagline" : key === "call" ? "callTagline" : "tagline");
+  $("chips").style.display = key === "download" ? "" : "none";
 }
 function switchView(view){
-  currentView = view === "speed" ? "speed" : "download";
+  currentView = (view === "speed" || view === "call") ? view : "download";
+  if(typeof exitWelcome === "function") exitWelcome();
   $("viewDownload").classList.toggle("view-hidden", currentView !== "download");
   $("viewSpeed").classList.toggle("view-hidden", currentView !== "speed");
-  var dl = $("menuDownload"), sp = $("menuSpeed");
-  dl.classList.toggle("active", currentView === "download");
-  sp.classList.toggle("active", currentView === "speed");
-  if(currentView === "download"){
-    dl.setAttribute("aria-current", "page"); sp.removeAttribute("aria-current");
-  } else {
-    sp.setAttribute("aria-current", "page"); dl.removeAttribute("aria-current");
-  }
+  $("viewCall").classList.toggle("view-hidden", currentView !== "call");
+  var items = {download:$("menuDownload"), speed:$("menuSpeed"), call:$("menuCall")};
+  Object.keys(items).forEach(function(k){
+    items[k].classList.toggle("active", currentView === k);
+    if(currentView === k) items[k].setAttribute("aria-current", "page");
+    else items[k].removeAttribute("aria-current");
+  });
   updateHeroForView();
   /* Switching categories only shows/hides screens: the pasted link,
      preview and quality options are untouched and still usable on
@@ -3219,6 +3948,60 @@ $("drawerClose").addEventListener("click", closeMenu);
 $("drawerOverlay").addEventListener("click", closeMenu);
 $("menuDownload").addEventListener("click", function(){ switchView("download"); });
 $("menuSpeed").addEventListener("click", function(){ switchView("speed"); });
+$("menuCall").addEventListener("click", function(){ switchView("call"); });
+
+/* ---------------- Welcome page ----------------
+   First screen on a plain visit: site name, tagline and a big
+   centered "Start Explore" button; scrolling down shows every
+   feature in detail, and each feature card jumps straight into
+   its category. A ?room= call link (or ?view=/?url=) skips the
+   welcome page entirely. Going back home from the menu only
+   shows/hides screens — download link/options, a running
+   download and a live call are all untouched. */
+var welcomeMode = false;
+var suppressRestoreToast = false;
+function exitWelcome(){
+  if(!welcomeMode) return;
+  welcomeMode = false;
+  document.body.classList.remove("welcome-mode");
+}
+function showWelcome(){
+  welcomeMode = true;
+  document.body.classList.add("welcome-mode");
+  closeMenu();
+  window.scrollTo({top:0, behavior:"smooth"});
+  try{
+    var q = new URLSearchParams(location.search);
+    q.delete("view");
+    var s = q.toString();
+    history.replaceState(null, "", s ? "?" + s : location.pathname);
+  }catch(e){}
+}
+function enterApp(view){
+  switchView(view || "download");
+  try{
+    var q = new URLSearchParams(location.search);
+    q.set("view", currentView);
+    history.replaceState(null, "", "?" + q.toString());
+  }catch(e){}
+}
+$("startExploreBtn").addEventListener("click", function(){ enterApp("download"); });
+$("startExploreBtn2").addEventListener("click", function(){ enterApp("download"); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-enter]"),
+  function(btn){
+    btn.addEventListener("click", function(){
+      enterApp(btn.getAttribute("data-enter"));
+    });
+  });
+$("menuHome").addEventListener("click", showWelcome);
+$("welcomeLangBn").addEventListener("click", function(){ applyLang("bn", true); });
+$("welcomeLangEn").addEventListener("click", function(){ applyLang("en", true); });
+$("welcomeLangBtn").addEventListener("click", function(){
+  applyLang(LANG === "bn" ? "en" : "bn", true);
+});
+$("welcomeInstallBtn").addEventListener("click", function(){
+  $("installBtn").click();
+});
 document.addEventListener("keydown", function(e){
   if(e.key === "Escape") closeMenu();
 });
@@ -3565,6 +4348,565 @@ async function runSpeedTest(){
 }
 $("speedStartBtn").addEventListener("click", runSpeedTest);
 
+/* ---------------- Free call (unique link, WebRTC) ----------------
+   One-to-one audio/video call with no account. The host creates a
+   random room ID and shares this page's URL + ?room=ID; whoever
+   opens it lands on the call screen and joins as guest. Signaling
+   uses PeerJS's free cloud (0.peerjs.com, named in the UI note);
+   the media itself is peer-to-peer WebRTC. Host/guest peer IDs are
+   derived from the room, so a second guest gets "busy" from the
+   taken guest ID, and the host refuses any extra incoming call.
+   Audio-only joining never asks for the camera: a silent canvas
+   placeholder track stands in as the video sender so the camera
+   can still be switched on mid-call with replaceTrack. */
+var callState = {
+  phase:"home", /* home|join|connecting|waiting|connected */
+  role:null, room:"", mode:"video", createMode:"video",
+  muted:false, cameraOn:false, facing:"user",
+  remoteMode:null, remoteCameraOn:false,
+  startedAt:0, errorKey:"", starting:false
+};
+var callPeer = null, callMedia = null, callData = null;
+var callLocalStream = null, callRemoteStream = null;
+var callPlaceholderTrack = null, callTimerInt = null;
+var callEnding = false, callHostRetried = false, callIceTimer = null;
+
+function callRoomValid(room){
+  return /^[A-Za-z0-9_-]{6,40}$/.test(String(room || ""));
+}
+function callMakeRoomId(){
+  var alphabet = "abcdefghjkmnpqrstuvwxyz23456789", out = "";
+  var buf = new Uint32Array(14);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else for(var i = 0; i < buf.length; i++) buf[i] = Math.floor(Math.random() * 4294967296);
+  for(var j = 0; j < buf.length; j++) out += alphabet[buf[j] % alphabet.length];
+  return out;
+}
+function callLinkFor(room){
+  var host = location.hostname;
+  var base = (host === "sahed1114.github.io" || host === "localhost" ||
+              host === "127.0.0.1")
+    ? location.origin + location.pathname
+    : "https://sahed1114.github.io/social-media-downloader/";
+  return base + "?room=" + room + (LANG === "en" ? "&lang=en" : "");
+}
+function callParseRoom(text){
+  var s = String(text || "").trim();
+  var m = s.match(/[?&]room=([A-Za-z0-9_-]{6,40})/);
+  if(m) return m[1];
+  if(/^[A-Za-z0-9_-]{8,40}$/.test(s)) return s;
+  return "";
+}
+function callPeerId(role){ return "smdcall-" + callState.room + "-" + role; }
+
+function callPlaceholder(){
+  if(callPlaceholderTrack && callPlaceholderTrack.readyState === "live")
+    return callPlaceholderTrack;
+  try{
+    var canvas = document.createElement("canvas");
+    canvas.width = 320; canvas.height = 240;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#111c33"; ctx.fillRect(0, 0, 320, 240);
+    var stream = canvas.captureStream(2);
+    callPlaceholderTrack = stream.getVideoTracks()[0] || null;
+  }catch(e){ callPlaceholderTrack = null; }
+  return callPlaceholderTrack;
+}
+function callRealVideoTrack(){
+  if(!callLocalStream) return null;
+  var tracks = callLocalStream.getVideoTracks().filter(function(tr){
+    return tr !== callPlaceholderTrack && tr.readyState === "live";
+  });
+  return tracks[0] || null;
+}
+function callGetMedia(mode){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+    return Promise.reject(new Error("no-media-devices"));
+  return navigator.mediaDevices.getUserMedia({
+    audio:{echoCancellation:true, noiseSuppression:true},
+    video: mode === "video"
+      ? {facingMode:callState.facing, width:{ideal:1280}, height:{ideal:720}}
+      : false
+  }).then(function(stream){
+    if(mode !== "video"){
+      var ph = callPlaceholder();
+      if(ph) stream.addTrack(ph);
+    }
+    return stream;
+  });
+}
+function callMediaErrorKey(err, mode){
+  var name = err && err.name;
+  if(name === "NotAllowedError" || name === "SecurityError")
+    return mode === "video" ? "callPermissionVideo" : "callPermissionAudio";
+  return "callNoDevice";
+}
+function callSendData(msg){
+  try{ if(callData && callData.open) callData.send(msg); }catch(e){}
+}
+function callFmtTimer(ms){
+  var s = Math.floor(ms / 1000);
+  var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  var mm = (h && m < 10 ? "0" : "") + m;
+  var ss = (sec < 10 ? "0" : "") + sec;
+  return (h ? h + ":" : "") + mm + ":" + ss;
+}
+function renderCall(){
+  var st = callState;
+  var inStage = st.phase === "connecting" || st.phase === "waiting" ||
+                st.phase === "connected";
+  $("callHome").classList.toggle("view-hidden", st.phase !== "home");
+  $("callJoin").classList.toggle("view-hidden", st.phase !== "join");
+  $("callStageWrap").classList.toggle("view-hidden", !inStage);
+  var err = $("callError");
+  err.textContent = st.errorKey ? t(st.errorKey) : "";
+  err.classList.toggle("show", !!st.errorKey);
+  $("callCreateBtn").disabled = st.starting;
+  $("callJoinVideoBtn").disabled = st.starting;
+  $("callJoinAudioBtn").disabled = st.starting;
+  var mv = $("callModeVideo"), ma = $("callModeAudio");
+  mv.classList.toggle("active", st.createMode === "video");
+  ma.classList.toggle("active", st.createMode === "audio");
+  mv.setAttribute("aria-pressed", st.createMode === "video" ? "true" : "false");
+  ma.setAttribute("aria-pressed", st.createMode === "audio" ? "true" : "false");
+  if(!inStage) return;
+  var statusKey = st.phase === "waiting" ? "callWaiting"
+    : st.phase === "connecting" ? "callConnecting"
+    : (st.mode === "audio" && !st.cameraOn && !st.remoteCameraOn)
+      ? "callConnectedAudio" : "callConnected";
+  $("callStatusText").textContent = t(statusKey);
+  $("callDot").classList.toggle("live", st.phase === "connected");
+  var timer = $("callTimer");
+  timer.hidden = st.phase !== "connected";
+  if(st.phase === "connected" && st.startedAt)
+    timer.textContent = callFmtTimer(Date.now() - st.startedAt);
+  var showPlaceholder = st.phase !== "connected" || !st.remoteCameraOn;
+  var ph = $("callPlaceholder");
+  ph.hidden = !showPlaceholder;
+  if(showPlaceholder){
+    var titleKey, subKey = "";
+    if(st.phase === "waiting"){ titleKey = "callWaiting"; subKey = "callWaitingSub"; }
+    else if(st.phase === "connecting"){ titleKey = "callConnecting"; subKey = "callConnectingSub"; }
+    else if(st.remoteMode === "audio" && !st.remoteCameraOn){
+      titleKey = "callRemoteAudioOnly"; subKey = "callRemoteAudioSub";
+    } else titleKey = "callRemoteCamOff";
+    $("callPlaceholderText").textContent = t(titleKey);
+    $("callPlaceholderSub").textContent = subKey ? t(subKey) : "";
+  }
+  var linkBox = $("callLinkBox");
+  linkBox.hidden = !(st.role === "host" && st.room);
+  if(st.room) $("callLinkInput").value = callLinkFor(st.room);
+  /* Local preview (picture-in-picture). */
+  var local = $("callLocalVideo");
+  var realTrack = callRealVideoTrack();
+  var showLocal = !!(st.cameraOn && realTrack && callLocalStream);
+  local.style.display = showLocal ? "" : "none";
+  $("callPipOff").hidden = showLocal;
+  if(showLocal && local.srcObject !== callLocalStream){
+    local.srcObject = callLocalStream;
+    var p = local.play(); if(p && p.catch) p.catch(function(){});
+  }
+  local.classList.toggle("mirror", st.facing === "user");
+  /* Controls. */
+  var muteBtn = $("callMuteBtn");
+  muteBtn.classList.toggle("off", st.muted);
+  muteBtn.setAttribute("aria-pressed", st.muted ? "true" : "false");
+  $("callMuteLabel").textContent = t(st.muted ? "callUnmute" : "callMute");
+  var camBtn = $("callCameraBtn");
+  camBtn.classList.toggle("off", !st.cameraOn);
+  camBtn.setAttribute("aria-pressed", st.cameraOn ? "true" : "false");
+  $("callCameraLabel").textContent =
+    t(st.cameraOn ? "callCameraOffBtn" : "callCameraOn");
+  $("callSwitchBtn").disabled = !st.cameraOn;
+}
+function callStartTimer(){
+  clearInterval(callTimerInt);
+  callTimerInt = setInterval(function(){
+    if(callState.phase === "connected" && callState.startedAt)
+      $("callTimer").textContent =
+        callFmtTimer(Date.now() - callState.startedAt);
+  }, 500);
+}
+/* Tear everything down and return to the home or join screen with
+   a Bangla/English message. Safe to call from several events. */
+function callCleanup(messageKey, backTo){
+  if(callEnding && backTo) { /* already heading back */ }
+  callEnding = true;
+  clearInterval(callTimerInt); callTimerInt = null;
+  clearTimeout(callIceTimer); callIceTimer = null;
+  try{ if(callMedia) callMedia.close(); }catch(e){}
+  try{ if(callData) callData.close(); }catch(e){}
+  try{ if(callPeer) callPeer.destroy(); }catch(e){}
+  callMedia = null; callData = null; callPeer = null;
+  if(callLocalStream){
+    callLocalStream.getTracks().forEach(function(tr){
+      try{ tr.stop(); }catch(e){}
+    });
+  }
+  if(callPlaceholderTrack){ try{ callPlaceholderTrack.stop(); }catch(e){} }
+  callPlaceholderTrack = null;
+  callLocalStream = null; callRemoteStream = null;
+  $("callRemoteVideo").srcObject = null;
+  $("callLocalVideo").srcObject = null;
+  var st = callState;
+  st.starting = false; st.muted = false; st.cameraOn = false;
+  st.remoteMode = null; st.remoteCameraOn = false; st.startedAt = 0;
+  st.errorKey = messageKey || "";
+  if(backTo === "join" && st.room){
+    st.phase = "join"; st.role = "guest";
+  } else {
+    st.phase = "home"; st.role = null; st.room = "";
+  }
+  callEnding = false;
+  renderCall();
+  if(messageKey) toast(t(messageKey), 6000);
+}
+function callAttachMedia(call){
+  callMedia = call;
+  call.on("stream", function(stream){
+    callRemoteStream = stream;
+    var remote = $("callRemoteVideo");
+    if(remote.srcObject !== stream) remote.srcObject = stream;
+    var p = remote.play(); if(p && p.catch) p.catch(function(){});
+    if(callState.phase !== "connected"){
+      callState.phase = "connected";
+      callState.startedAt = Date.now();
+      callStartTimer();
+    }
+    renderCall();
+  });
+  call.on("close", function(){
+    if(callEnding) return;
+    if(callState.phase === "connected" || callState.phase === "connecting")
+      callCleanup("callRemoteLeft",
+                  callState.role === "guest" ? "join" : "home");
+  });
+  call.on("error", function(){
+    if(callEnding) return;
+    if(callState.phase === "connecting")
+      callCleanup("callNetError",
+                  callState.role === "guest" ? "join" : "home");
+  });
+  if(call.on) call.on("iceStateChanged", function(state){
+    clearTimeout(callIceTimer);
+    if(state === "failed"){
+      if(!callEnding && callState.phase === "connected")
+        callCleanup("callRemoteLeft",
+                    callState.role === "guest" ? "join" : "home");
+    } else if(state === "disconnected" && callState.phase === "connected"){
+      callIceTimer = setTimeout(function(){
+        if(!callEnding && callState.phase === "connected" && callMedia &&
+           callMedia.peerConnection &&
+           callMedia.peerConnection.iceConnectionState === "disconnected")
+          callCleanup("callRemoteLeft",
+                      callState.role === "guest" ? "join" : "home");
+      }, 9000);
+    }
+  });
+}
+function callAttachData(conn){
+  if(callData && callData.open && callData.peer !== conn.peer){
+    /* One-to-one: a second joiner is told the call is busy. */
+    conn.on("open", function(){
+      try{ conn.send({type:"busy"}); }catch(e){}
+      setTimeout(function(){ try{ conn.close(); }catch(e){} }, 400);
+    });
+    return;
+  }
+  callData = conn;
+  conn.on("open", function(){
+    /* Tell the other side our camera state right away — the guest
+       otherwise never learns whether the host's camera is on. */
+    callSendData({type:"camera", on:callState.cameraOn, mode:callState.mode});
+  });
+  conn.on("data", function(msg){
+    if(!msg || typeof msg !== "object") return;
+    if(msg.type === "busy"){
+      if(!callEnding) callCleanup("callBusy", "join");
+    } else if(msg.type === "hangup"){
+      if(!callEnding && callState.phase !== "home" && callState.phase !== "join")
+        callCleanup("callRemoteLeft",
+                    callState.role === "guest" ? "join" : "home");
+    } else if(msg.type === "camera"){
+      callState.remoteCameraOn = !!msg.on;
+      if(msg.mode) callState.remoteMode = msg.mode;
+      renderCall();
+    }
+  });
+}
+function callHandlePeerError(err){
+  var type = err && err.type;
+  if(callEnding) return;
+  if(type === "unavailable-id"){
+    if(callState.role === "host" && !callHostRetried){
+      /* Room ID collision: pick a fresh room and re-register. */
+      callHostRetried = true;
+      try{ if(callPeer) callPeer.destroy(); }catch(e){}
+      callPeer = null;
+      callState.room = callMakeRoomId();
+      callCreatePeer();
+      return;
+    }
+    callCleanup("callBusy", "join");
+    return;
+  }
+  if(type === "peer-unavailable"){
+    if(callState.role === "guest" && callState.phase === "connecting")
+      callCleanup("callHostNotReady", "join");
+    return;
+  }
+  if(type === "network" || type === "server-error" ||
+     type === "socket-error" || type === "socket-closed" ||
+     type === "invalid-id" || type === "invalid-key" ||
+     type === "ssl-unavailable" || type === "browser-incompatible"){
+    if(callState.phase === "connecting" || callState.phase === "waiting")
+      callCleanup(type === "browser-incompatible" ? "callLibFail" : "callNetError",
+                  callState.role === "guest" ? "join" : "home");
+  }
+}
+function callCreatePeer(){
+  var st = callState;
+  callPeer = new Peer(callPeerId(st.role), {
+    debug:0,
+    config:{iceServers:[
+      {urls:"stun:stun.l.google.com:19302"},
+      {urls:"turn:0.peerjs.com:3478", username:"peerjs",
+       credential:"peerjsp"}
+    ]}
+  });
+  callPeer.on("open", function(){
+    if(st.role === "host"){
+      if(st.phase === "connecting") st.phase = "waiting";
+      renderCall();
+    } else {
+      /* Guest: open the control channel, then place the media call. */
+      var conn = callPeer.connect(callPeerId("host"),
+                                  {reliable:true,
+                                   metadata:{mode:st.mode}});
+      callAttachData(conn);
+      var call = callPeer.call(callPeerId("host"), callLocalStream,
+                               {metadata:{mode:st.mode,
+                                          cameraOn:st.cameraOn}});
+      if(call) callAttachMedia(call);
+      renderCall();
+    }
+  });
+  callPeer.on("call", function(incoming){
+    if(callMedia || st.role !== "host"){
+      /* Already talking to someone: refuse the extra caller. */
+      try{ incoming.close(); }catch(e){}
+      return;
+    }
+    var meta = incoming.metadata || {};
+    st.remoteMode = meta.mode || "video";
+    st.remoteCameraOn = !!meta.cameraOn;
+    st.phase = "connecting";
+    renderCall();
+    incoming.answer(callLocalStream);
+    callAttachMedia(incoming);
+  });
+  callPeer.on("connection", function(conn){ callAttachData(conn); });
+  callPeer.on("error", callHandlePeerError);
+  callPeer.on("disconnected", function(){
+    if(callPeer && !callPeer.destroyed &&
+       (st.phase === "waiting" || st.phase === "connected")){
+      try{ callPeer.reconnect(); }catch(e){}
+    }
+  });
+}
+function callBegin(role, mode){
+  var st = callState;
+  if(st.starting || st.phase === "waiting" || st.phase === "connected")
+    return;
+  if(typeof Peer === "undefined"){
+    st.errorKey = "callLibFail"; renderCall(); return;
+  }
+  st.role = role; st.mode = mode; st.errorKey = "";
+  st.muted = false; st.facing = "user";
+  st.remoteMode = null; st.remoteCameraOn = false;
+  st.starting = true; st.phase = "connecting";
+  callHostRetried = false;
+  renderCall();
+  callGetMedia(mode).then(function(stream){
+    callLocalStream = stream;
+    st.cameraOn = mode === "video";
+    st.starting = false;
+    renderCall();
+    callCreatePeer();
+  }).catch(function(err){
+    st.starting = false;
+    st.phase = role === "guest" ? "join" : "home";
+    if(role !== "guest"){ st.role = null; st.room = ""; }
+    st.errorKey = callMediaErrorKey(err, mode);
+    renderCall();
+  });
+}
+function callEnterGuest(room){
+  if(!callRoomValid(room)) return false;
+  callState.room = room;
+  callState.role = "guest";
+  callState.phase = "join";
+  callState.errorKey = "";
+  switchView("call");
+  renderCall();
+  return true;
+}
+function callCopyLink(){
+  var link = callLinkFor(callState.room);
+  function done(){ toast(t("callCopied"), 5000); }
+  function fail(){
+    var input = $("callLinkInput");
+    if(input && !$("callLinkBox").hidden){
+      input.focus(); input.select();
+      try{
+        if(document.execCommand("copy")){ done(); return; }
+      }catch(e){}
+    }
+    toast(t("callCopyFail"), 5000);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(link).then(done).catch(fail);
+  else fail();
+}
+function callVideoSender(){
+  if(!callMedia || !callMedia.peerConnection) return null;
+  var senders = callMedia.peerConnection.getSenders();
+  for(var i = 0; i < senders.length; i++)
+    if(senders[i].track && senders[i].track.kind === "video")
+      return senders[i];
+  return null;
+}
+function callSetCamera(on){
+  var st = callState;
+  if(!callLocalStream || st.cameraOn === on) return;
+  if(!on){
+    var real = callRealVideoTrack();
+    var ph = callPlaceholder();
+    var sender = callVideoSender();
+    if(sender && ph) sender.replaceTrack(ph).catch(function(){});
+    if(real){
+      callLocalStream.removeTrack(real);
+      try{ real.stop(); }catch(e){}
+    }
+    if(ph && callLocalStream.getVideoTracks().indexOf(ph) < 0)
+      callLocalStream.addTrack(ph);
+    st.cameraOn = false;
+    callSendData({type:"camera", on:false, mode:st.mode});
+    renderCall();
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast(t("callCamOnFail"), 5000); return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video:{facingMode:st.facing, width:{ideal:1280}, height:{ideal:720}},
+    audio:false
+  }).then(function(stream){
+    var track = stream.getVideoTracks()[0];
+    if(!track) throw new Error("no-video");
+    var sender = callVideoSender();
+    if(callMedia && !sender){
+      try{ track.stop(); }catch(e){}
+      toast(t("callCamOnFail"), 5000);
+      return;
+    }
+    if(sender) sender.replaceTrack(track).catch(function(){});
+    if(callPlaceholderTrack)
+      callLocalStream.removeTrack(callPlaceholderTrack);
+    callLocalStream.addTrack(track);
+    st.cameraOn = true;
+    if(st.mode === "audio") st.mode = "video";
+    callSendData({type:"camera", on:true, mode:st.mode});
+    renderCall();
+  }).catch(function(){ toast(t("callCamOnFail"), 5000); });
+}
+$("callModeVideo").addEventListener("click", function(){
+  callState.createMode = "video"; renderCall();
+});
+$("callModeAudio").addEventListener("click", function(){
+  callState.createMode = "audio"; renderCall();
+});
+$("callCreateBtn").addEventListener("click", function(){
+  callState.room = callMakeRoomId();
+  callBegin("host", callState.createMode);
+});
+$("callJoinVideoBtn").addEventListener("click", function(){
+  callBegin("guest", "video");
+});
+$("callJoinAudioBtn").addEventListener("click", function(){
+  callBegin("guest", "audio");
+});
+$("callJoinGoBtn").addEventListener("click", function(){
+  var room = callParseRoom($("callJoinInput").value);
+  if(!room){
+    callState.errorKey = "callBadLink"; renderCall(); return;
+  }
+  try{
+    var q = new URLSearchParams(location.search);
+    q.set("room", room); q.set("view", "call");
+    history.replaceState(null, "", "?" + q.toString());
+  }catch(e){}
+  callEnterGuest(room);
+});
+$("callJoinInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") $("callJoinGoBtn").click();
+});
+$("callCopyBtn").addEventListener("click", callCopyLink);
+$("callCopyCtlBtn").addEventListener("click", callCopyLink);
+$("callShareBtn").addEventListener("click", function(){
+  var link = callLinkFor(callState.room);
+  if(navigator.share){
+    navigator.share({title:t("callTitle"),
+                     text:t("callShareText"), url:link})
+      .catch(function(){});
+  } else callCopyLink();
+});
+$("callMuteBtn").addEventListener("click", function(){
+  if(!callLocalStream) return;
+  callState.muted = !callState.muted;
+  callLocalStream.getAudioTracks().forEach(function(tr){
+    tr.enabled = !callState.muted;
+  });
+  renderCall();
+});
+$("callCameraBtn").addEventListener("click", function(){
+  callSetCamera(!callState.cameraOn);
+});
+$("callSwitchBtn").addEventListener("click", function(){
+  var st = callState;
+  if(!st.cameraOn || !callLocalStream ||
+     !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+    return;
+  var next = st.facing === "user" ? "environment" : "user";
+  navigator.mediaDevices.getUserMedia({
+    video:{facingMode:{ideal:next}, width:{ideal:1280}, height:{ideal:720}},
+    audio:false
+  }).then(function(stream){
+    var track = stream.getVideoTracks()[0];
+    if(!track) throw new Error("no-video");
+    var old = callRealVideoTrack();
+    var sender = callVideoSender();
+    if(sender) sender.replaceTrack(track).catch(function(){});
+    if(old){ callLocalStream.removeTrack(old); try{ old.stop(); }catch(e){} }
+    callLocalStream.addTrack(track);
+    st.facing = next;
+    renderCall();
+  }).catch(function(){ toast(t("callCamSwitchFail"), 5000); });
+});
+$("callHangupBtn").addEventListener("click", function(){
+  var backTo = callState.role === "guest" ? "join" : "home";
+  callSendData({type:"hangup"});
+  /* Give the hangup message a moment to leave before closing. */
+  setTimeout(function(){ callCleanup("callYouHungUp", backTo); }, 250);
+});
+window.addEventListener("pagehide", function(){
+  try{ if(callMedia) callMedia.close(); }catch(e){}
+  try{ if(callPeer) callPeer.destroy(); }catch(e){}
+  if(callLocalStream) callLocalStream.getTracks().forEach(function(tr){
+    try{ tr.stop(); }catch(e){}
+  });
+});
+
 /* ---------------- Main flow ---------------- */
 var input = $("urlInput"), goBtn = $("goBtn"), goLabel = $("goLabel");
 var busy = false, statusTimer = null;
@@ -3750,7 +5092,7 @@ function restorePersisted(){
         ok = true;
       }
       if(ok){
-        toast(t("restoredToast"), 5000);
+        if(!suppressRestoreToast) toast(t("restoredToast"), 5000);
         return;
       }
     }catch(e){
@@ -3781,6 +5123,14 @@ function applyLang(lang, updateUrl){
   enBtn.classList.toggle("active", LANG === "en");
   bnBtn.setAttribute("aria-pressed", LANG === "bn" ? "true" : "false");
   enBtn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+  var wBn = $("welcomeLangBn"), wEn = $("welcomeLangEn");
+  if(wBn && wEn){
+    wBn.classList.toggle("active", LANG === "bn");
+    wEn.classList.toggle("active", LANG === "en");
+    wBn.setAttribute("aria-pressed", LANG === "bn" ? "true" : "false");
+    wEn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+  }
+  $("welcomeChips").setAttribute("aria-label", t("chipsLabel"));
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
     el.textContent = t(el.getAttribute("data-i18n"));
   });
@@ -3821,6 +5171,7 @@ function applyLang(lang, updateUrl){
   $("menuDrawer").setAttribute("aria-label", t("menuTitle"));
   updateHeroForView();
   renderSpeedTexts();
+  renderCall();
   if(currentDownload){
     $("downloadBarText").textContent = downloadBarText(currentDownload);
     $("downloadCancelBtn").textContent = currentDownload.cancelled
@@ -3830,8 +5181,12 @@ function applyLang(lang, updateUrl){
     try{
       var q = new URLSearchParams(location.search);
       q.set("lang", LANG);
-      if(currentView === "speed") q.set("view", "speed");
-      else q.delete("view");
+      /* Keep ?room= so a call link survives a language switch;
+         in the app keep ?view= so a reload stays in the app,
+         on the welcome page leave it off so a reload shows
+         the welcome page again. */
+      if(welcomeMode) q.delete("view");
+      else q.set("view", currentView);
       history.replaceState(null, "", "?" + q.toString());
     }catch(e){}
   }
@@ -3886,19 +5241,41 @@ $("installModal").addEventListener("click", function(e){
   if(e.target === this) this.classList.remove("show");
 });
 
-/* Opened with ?lang=en and/or ?url=… (or shared text): apply the
-   language first, then fill in and search right away. */
+/* Opening the page:
+   - ?room=ID (a call link) goes straight to the call screen as
+     guest — never the welcome page — and the saved download
+     link/options are still restored untouched behind it.
+   - ?view=download|speed|call or a shared ?url=… opens the app
+     directly on that screen.
+   - A plain visit shows the welcome page first; the saved
+     download state is restored in the background so Start
+     Explore lands on a ready downloader. */
 (function(){
-  var shared = "", startView = "";
+  var shared = "", startView = "", room = "";
   try{
     var q = new URLSearchParams(location.search);
     if(q.get("lang") === "en") LANG = "en";
-    if(q.get("view") === "speed") startView = "speed";
+    var v = q.get("view");
+    if(v === "speed" || v === "call" || v === "download") startView = v;
+    room = q.get("room") || "";
     shared = q.get("url") || q.get("text") || q.get("link") || "";
   }catch(e){}
-  applyLang(LANG, false);
-  if(startView === "speed") switchView("speed");
   var url = firstUrl(shared);
+  var toWelcome = !room && !startView && !url;
+  suppressRestoreToast = toWelcome || !!room;
+  applyLang(LANG, false);
+  if(room && callRoomValid(room)){
+    restorePersisted();
+    callEnterGuest(room);
+    return;
+  }
+  if(toWelcome){
+    welcomeMode = true;
+    document.body.classList.add("welcome-mode");
+    restorePersisted();
+    return;
+  }
+  if(startView) switchView(startView);
   if(url){ input.value = url; updateDetect(); search(); }
   else restorePersisted();
 })();
@@ -3926,8 +5303,11 @@ $("installModal").addEventListener("click", function(e){
       toast(t("updateWaitToast"), 6000);
       return;
     }
-    var q = "?v=" + Date.now() + (LANG === "en" ? "&lang=en" : "");
-    location.replace(location.pathname + q);
+    var params = new URLSearchParams(location.search);
+    params.set("v", String(Date.now()));
+    params.set("lang", LANG);
+    if(!welcomeMode) params.set("view", currentView);
+    location.replace(location.pathname + "?" + params.toString());
   });
 })();
 </script>
