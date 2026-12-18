@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="17">
+<meta name="app-version" content="18">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -324,12 +324,24 @@ details[open] summary::after{content:"−"}
 details p{margin:0 0 18px;color:var(--muted)}
 footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;line-height:1.7}
 .toast{
-  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,90px);z-index:50;max-width:min(92vw,480px);
+  /* Front-most overlay (above drawer/modal/download bar/call
+     controls), top-center so it never sits under an option or
+     covers the call buttons. pointer-events:none — it can
+     never block a tap. Hidden state is fully invisible
+     (opacity+visibility), not just shifted down where a long
+     message would still peek out and look stuck. */
+  position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-18px);z-index:9999;max-width:min(92vw,520px);
   background:#10231c;color:#eafff4;border-radius:14px;padding:14px 19px;font-weight:600;
-  box-shadow:0 16px 40px rgba(0,0,0,.35);transition:transform .3s ease;text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.4);text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;
 }
-.toast.show{transform:translate(-50%,0)}
+.toast.show{
+  transform:translate(-50%,0);opacity:1;visibility:visible;
+  transition:opacity .25s ease,transform .25s ease,visibility 0s;
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:opacity .1s ease,visibility 0s linear .1s}.toast.show{transition:opacity .1s ease,visibility 0s}}
 /* ---------- Menu (☰) + categories ---------- */
 .menu-btn{
   width:52px;height:52px;flex:0 0 52px;border-radius:16px;cursor:pointer;
@@ -551,6 +563,23 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 .call-join-audio svg{width:21px;height:21px;stroke:currentColor}
 .call-join-audio:active{transform:scale(.985)}
 .call-join-audio:disabled{opacity:.6;cursor:wait}
+.call-presence{text-align:center;font-weight:700;font-size:15px;
+  margin:12px auto 0;min-height:24px;color:var(--muted)}
+.call-presence.live{color:var(--brand-d)}
+/* Ended screen: host hung up / link inactive. No Join button —
+   only retry (re-check the host) and make-your-own-link. */
+.call-ended{text-align:center;padding:8px 2px 2px}
+.call-ended-icon{width:84px;height:84px;margin:14px auto 0;border-radius:50%;
+  background:linear-gradient(150deg,#ef4444,#dc2626);display:flex;
+  align-items:center;justify-content:center;
+  box-shadow:0 14px 34px rgba(220,38,38,.38)}
+.call-ended-icon svg{width:40px;height:40px;stroke:#fff;transform:rotate(135deg)}
+.call-ended-title{font-size:24px;font-weight:800;line-height:1.4;
+  margin:16px auto 0;max-width:22em}
+.call-ended-sub{color:var(--muted);font-size:15.5px;line-height:1.65;
+  margin:9px auto 0;max-width:30em}
+.call-ended .call-big-btn{margin-top:20px}
+.call-ended .call-secondary-btn{margin-top:11px}
 /* Direct call-link landing stays focused on the call itself:
    no create-link heading, history or how-to under the Join button. */
 body.call-join-mode .hero .tagline,body.call-join-mode .hero .chips,
@@ -1161,9 +1190,8 @@ body.welcome-mode .hero,body.welcome-mode main{display:none}
    targets stay big. */
 img,video,iframe,svg{max-width:100%}
 .drawer{overflow-y:auto}
-body:has(.download-bar.show) .toast{
-  bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-}
+/* Toast sits top-center in front of everything, so the download
+   bar at the bottom never needs to move it. */
 .speed-value{margin-top:max(-72px,-18.4vw)}
 @media (min-width:1280px){
   .wrap{max-width:1020px}
@@ -1474,7 +1502,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v17 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v18 · NexLink</span></div>
   </div>
 </header>
 
@@ -1668,6 +1696,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
       <div class="call-invited-avatar" id="callInvitedAvatar" aria-hidden="true">?</div>
       <p class="call-invited" id="callInvitedText" data-i18n="callInvited">আপনাকে ফ্রি কলে ডাকা হয়েছে</p>
       <p class="call-invited-sub" data-i18n="callInvitedSub">একই লিংকে সবাই একই রুমে যোগ দেবে (সর্বোচ্চ ৬ জন)। নিচে আপনার নিজের ক্যামেরা দেখা যাচ্ছে — তৈরি হলে বড় বাটনটায় চাপুন।</p>
+      <p class="call-presence" id="callHostPresence" aria-live="polite"></p>
       <div class="call-name-row" id="callJoinNameRow" hidden>
         <label for="callJoinNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
         <input class="call-name-input" id="callJoinNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
@@ -1697,6 +1726,25 @@ section.block>h2{font-size:27px;margin-bottom:18px}
         <span data-i18n="callRetry">আবার চেষ্টা করুন</span>
       </button>
       <button type="button" class="call-secondary-btn" id="callMakeOwnBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span data-i18n="callMakeOwn">নিজের নতুন কল লিংক বানান</span>
+      </button>
+    </div>
+
+    <!-- Ended: host hung up / deleted the link / is not active.
+         Deliberately NO Join button here — retry re-checks the
+         host, and the other button makes your own link. -->
+    <div id="callEnded" class="call-ended view-hidden">
+      <div class="call-ended-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      </div>
+      <p class="call-ended-title" id="callEndedTitle">কল শেষ হয়েছে</p>
+      <p class="call-ended-sub" id="callEndedSub"></p>
+      <button type="button" class="call-big-btn" id="callEndedRetryBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+        <span id="callEndedRetryLabel" data-i18n="callRetry">আবার চেষ্টা করুন</span>
+      </button>
+      <button type="button" class="call-secondary-btn" id="callEndedHomeBtn">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
         <span data-i18n="callMakeOwn">নিজের নতুন কল লিংক বানান</span>
       </button>
@@ -1913,7 +1961,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 17;
+var APP_VERSION = 18;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -2046,7 +2094,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v17 · NexLink",
+  versionBadge:"সংস্করণ v18 · NexLink",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -2199,7 +2247,19 @@ bn:{
   callParticipantsTitle:"কলে যারা আছেন",
   callPinHint:"কাউকে বড় করে দেখতে তার ভিডিওতে চাপুন — আবার চাপলে আগের মতো হয়ে যাবে।",
   callRoomFull:"এই রুমটা ভর্তি হয়ে গেছে — এক রুমে সর্বোচ্চ ৬ জন থাকতে পারে। কেউ বের হলে আবার চেষ্টা করুন।",
-  callRoomEnded:"রুমটা বন্ধ হয়ে গেছে — যিনি লিংক বানিয়েছিলেন তিনি কল শেষ করেছেন বা লিংক ডিলিট করেছেন। তিনি আবার চালু করলে এই লিংকেই আবার চেষ্টা করুন।",
+  callRoomEnded:"কল শেষ হয়েছে — হোস্ট কল কেটে দিয়েছেন",
+  callEndedByHost:"হোস্ট কল কেটে দিয়েছেন, তাই এই লিংকে এখন আর যোগ দেওয়া যাবে না। হোস্ট আবার চালু করলে “আবার চেষ্টা করুন” চাপুন, অথবা নিজের নতুন কল লিংক বানান।",
+  callLinkInactiveTitle:"এই কল শেষ হয়ে গেছে",
+  callLinkInactive:"লিংকটা আর চালু নেই — হোস্ট কল কেটে দিয়েছেন, লিংক ডিলিট করেছেন, অথবা এখন অপেক্ষায় নেই। হোস্ট আবার চালু করলে “আবার চেষ্টা করুন” চাপুন, অথবা নিজের নতুন কল লিংক বানান।",
+  callHostChecking:"হোস্ট চালু আছেন কিনা যাচাই করা হচ্ছে…",
+  callHostWaiting:"● হোস্ট অপেক্ষা করছেন — এখন যোগ দিতে পারবেন",
+  callHostUnknown:"যাচাই করা যায়নি — ইন্টারনেট দেখুন, আবার যাচাই হচ্ছে…",
+  callHostBack:"হোস্ট আবার চালু হয়েছেন ✓ এখন কলে যোগ দিতে পারবেন",
+  callEndedChecking:"যাচাই করা হচ্ছে…",
+  callEndedByGuest:"অপরজন কল কেটে দিয়েছেন, তাই কলটা দুই পাশেই শেষ হয়ে গেছে। একই লিংকে আবার অপেক্ষা করতে চাইলে নিচের বাটনে চাপুন — অপরজন আবার যোগ দিতে পারবে। অথবা নিজের নতুন কল লিংক বানান।",
+  callEndedByYouGuest:"আপনি কল কেটে দিয়েছেন, তাই কলটা শেষ হয়ে গেছে। হোস্ট আবার চালু করলে “আবার চেষ্টা করুন” চাপুন, অথবা নিজের নতুন কল লিংক বানান।",
+  callEndedByYouHost:"আপনি কল কেটে দিয়েছেন, তাই কলটা সবার জন্যই শেষ হয়ে গেছে। একই লিংকে আবার অপেক্ষা করতে চাইলে নিচের বাটনে চাপুন, অথবা নিজের নতুন কল লিংক বানান।",
+  callWaitAgainSameLink:"একই লিংকে আবার অপেক্ষা করুন",
   callSomeoneJoined:"{name} কলে যোগ দিয়েছেন ✓",
   callSomeoneLeft:"{name} কল থেকে চলে গেছেন",
   callGroupWaitingSub:"এই একই লিংক যাদের দেবেন, সবাই একই রুমে যোগ দেবে — সর্বোচ্চ ৬ জন। লিংকটা পাঠাতে অন্য অ্যাপে গেলেও সমস্যা নেই — ফিরে এলে এই একই লিংক আর অপেক্ষার স্ক্রিনই থাকবে। “লিংক ডিলিট করুন” না চাপা পর্যন্ত লিংকটা মুছবে না।",
@@ -2389,7 +2449,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v17 · NexLink",
+  versionBadge:"Version v18 · NexLink",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -2542,7 +2602,19 @@ en:{
   callParticipantsTitle:"In this call",
   callPinHint:"Tap someone's video to see them big — tap again to go back.",
   callRoomFull:"This room is full — a room can hold at most 6 people. Try again when someone leaves.",
-  callRoomEnded:"The room has closed — whoever created the link ended the call or deleted the link. If they activate it again, try this same link again.",
+  callRoomEnded:"Call ended — the host hung up",
+  callEndedByHost:"The host hung up, so this link cannot be joined now. If the host activates it again, tap “Try again”, or create your own new call link.",
+  callLinkInactiveTitle:"This call has ended",
+  callLinkInactive:"This link is no longer active — the host hung up, deleted the link, or is not waiting right now. If the host activates it again, tap “Try again”, or create your own new call link.",
+  callHostChecking:"Checking whether the host is active…",
+  callHostWaiting:"● The host is waiting — you can join now",
+  callHostUnknown:"Could not check — check your internet, checking again…",
+  callHostBack:"The host is active again ✓ You can join the call now",
+  callEndedChecking:"Checking…",
+  callEndedByGuest:"The other person hung up, so the call has ended on both sides. Tap the button below to wait again on the same link — they can join again. Or create your own new call link.",
+  callEndedByYouGuest:"You hung up, so the call has ended. If the host activates the link again, tap “Try again”, or create your own new call link.",
+  callEndedByYouHost:"You hung up, so the call has ended for everyone. Tap the button below to wait again on the same link, or create your own new call link.",
+  callWaitAgainSameLink:"Wait again on the same link",
   callSomeoneJoined:"{name} joined the call ✓",
   callSomeoneLeft:"{name} left the call",
   callGroupWaitingSub:"Everyone you give this same link to joins the same room — up to 6 people. You can switch to another app to send it; when you return, this same link and waiting screen will still be here. It stays until you tap “Delete link”.",
@@ -2726,11 +2798,28 @@ function fmtDur(sec){
 function numFmt(n){
   return Number(n).toLocaleString(LANG === "bn" ? "bn-BD" : "en-US");
 }
-var toastTimer = null;
+var toastTimer = null, toastGen = 0;
 function toast(msg, ms){
-  var t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 4200);
+  var el = $("toast");
+  if(!el || !msg) return;
+  /* A new toast replaces the old one and resets the timer, so
+     rapid messages can never leave a stale timer behind or a
+     message stuck on screen. Normal toasts ~2.8s; even the
+     longest (errors) is capped at 5s. */
+  var gen = ++toastGen;
+  clearTimeout(toastTimer); toastTimer = null;
+  el.classList.remove("show");
+  el.textContent = msg;
+  void el.offsetWidth; /* restart the fade for the new message */
+  el.classList.add("show");
+  var dur = ms ? Math.min(Math.max(ms, 1200), 5000) : 2800;
+  toastTimer = setTimeout(function(){
+    if(gen !== toastGen) return; /* a newer toast owns the timer */
+    el.classList.remove("show");
+    toastTimer = setTimeout(function(){
+      if(gen === toastGen) el.textContent = "";
+    }, 300);
+  }, dur);
 }
 function fetchTimeout(url, opts, ms){
   opts = opts || {};
@@ -5139,14 +5228,15 @@ $("speedStartBtn").addEventListener("click", runSpeedTest);
    A dropped signaling connection while waiting auto-reconnects
    with the same room ID; the link never changes under the user. */
 var callState = {
-  phase:"home", /* home|join|connecting|waiting|connected */
+  phase:"home", /* home|join|connecting|waiting|connected|ended */
   role:null, room:"", mode:"video", createMode:"video",
   muted:false, cameraOn:false, facing:"user",
   remoteMode:null, remoteCameraOn:false,
   startedAt:0, errorKey:"", starting:false,
   createdAt:0, needsResume:false, signaling:"", /* ""|online|reconnecting */
   lastGuestMode:"video", restored:false, name:"", hostConnected:false,
-  invitedBy:"", hostNameAnnounced:false
+  invitedBy:"", hostNameAnnounced:false,
+  endedKey:"", hostPresence:"", probingEnded:false
 };
 var callPeer = null, callMedia = null, callData = null;
 var callLocalStream = null, callRemoteStream = null;
@@ -5179,6 +5269,14 @@ var callPreviewStream = null, callPreviewStarting = false;
 var callPreviewFailed = false, callPreviewGen = 0;
 var callPreviewPromise = null;
 var callSpeakerCandidate = "", callSpeakerHits = 0;
+/* Guest join-screen host-presence probe (v18): a temporary
+   PeerJS data connection that only asks "is the host live?"
+   It never joins the room, never counts as a participant and
+   never triggers a join toast/name on the host. */
+var callProbePeer = null, callProbeTimer = null;
+var callProbeTimeout = null, callProbeGen = 0;
+var callProbeInFlight = false, callProbeSawHost = false;
+var callProbeAbsentStrikes = 0, callEndBroadcasting = false;
 
 function callRoomValid(room){
   return /^[A-Za-z0-9_-]{6,40}$/.test(String(room || ""));
@@ -5485,7 +5583,30 @@ function renderCall(){
                 st.phase === "connected";
   $("callHome").classList.toggle("view-hidden", st.phase !== "home");
   $("callJoin").classList.toggle("view-hidden", st.phase !== "join");
+  $("callEnded").classList.toggle("view-hidden", st.phase !== "ended");
   $("callStageWrap").classList.toggle("view-hidden", !inStage);
+  /* Ended screen: clear title + reason, retry/wait-again and
+     make-own buttons — and no Join button anywhere. */
+  if(st.phase === "ended"){
+    $("callEndedTitle").textContent = t(
+      st.endedKey === "callLinkInactive"
+        ? "callLinkInactiveTitle" : "callEnded");
+    $("callEndedSub").textContent =
+      t(st.endedKey || "callEndedByHost");
+    $("callEndedRetryBtn").disabled = st.probingEnded;
+    $("callEndedRetryLabel").textContent = t(st.probingEnded
+      ? "callEndedChecking"
+      : st.role === "host" ? "callWaitAgainSameLink" : "callRetry");
+  }
+  /* Host-presence line on the join screen. */
+  var presenceEl = $("callHostPresence");
+  if(presenceEl){
+    presenceEl.textContent = st.phase !== "join" ? ""
+      : st.hostPresence === "live" ? t("callHostWaiting")
+      : st.hostPresence === "unknown" ? t("callHostUnknown")
+      : t("callHostChecking");
+    presenceEl.classList.toggle("live", st.hostPresence === "live");
+  }
   var err = $("callError");
   err.textContent = st.errorKey ? t(st.errorKey) : "";
   err.classList.toggle("show", !!st.errorKey);
@@ -5525,7 +5646,8 @@ function renderCall(){
   callRenderNameUI();
   $("callInvitedText").textContent = st.invitedBy
     ? t("callInvitedBy", {name:st.invitedBy}) : t("callInvited");
-  document.body.classList.toggle("call-join-mode", st.phase === "join");
+  document.body.classList.toggle("call-join-mode",
+    st.phase === "join" || st.phase === "ended");
   var invAvatar = $("callInvitedAvatar");
   invAvatar.style.display = st.invitedBy ? "" : "none";
   invAvatar.textContent = st.invitedBy
@@ -5655,6 +5777,8 @@ function callStartTimer(){
    screen keeps the room so "আবার চেষ্টা করুন" can retry it. */
 function callTeardown(){
   callGen++; /* invalidate any pending media/peer callbacks */
+  callStopProbe();
+  callEndBroadcasting = false;
   callStopPreview();
   clearInterval(callTimerInt); callTimerInt = null;
   clearTimeout(callIceTimer); callIceTimer = null;
@@ -5697,13 +5821,26 @@ function callCleanup(messageKey, backTo, opts){
   st.starting = false; st.muted = false; st.cameraOn = false;
   st.remoteMode = null; st.remoteCameraOn = false; st.startedAt = 0;
   st.needsResume = false; st.signaling = ""; st.restored = false;
-  st.hostConnected = false;
+  st.hostConnected = false; st.probingEnded = false;
   callReconnectAttempts = 0;
-  st.errorKey = messageKey || "";
-  if(backTo === "join" && st.room){
-    st.phase = "join"; st.role = "guest";
+  if(backTo === "ended" && st.room){
+    /* Whole line cut: ended screen on this side too — no Join
+       button, no Waiting limbo. The room is kept only so the
+       guest can re-check the host / the host can explicitly
+       wait again on the same link. A host who ended is NOT
+       auto-restored to Waiting on reload (saved host cleared,
+       room cleared from the URL; history entry stays). */
+    st.phase = "ended";
+    st.endedKey = messageKey || "callEndedByHost";
+    st.errorKey = "";
+    if(wasHost){ callClearHost(); callSetRoomInUrl(""); }
+    else callSetRoomInUrl(st.room);
+  } else if(backTo === "join" && st.room){
+    st.phase = "join"; st.role = "guest"; st.endedKey = "";
+    st.errorKey = messageKey || "";
     callSetRoomInUrl(st.room);
   } else {
+    st.errorKey = messageKey || ""; st.endedKey = "";
     var endedRoom = st.room;
     st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
     if(wasHost) callClearHost();
@@ -5715,8 +5852,31 @@ function callCleanup(messageKey, backTo, opts){
   }
   callEnding = false;
   renderCall();
-  if(backTo === "join" && st.room) callStartPreview();
-  if(messageKey) toast(t(messageKey), 6000);
+  if(backTo === "join" && st.room){
+    callStartPreview();
+    callStartProbeLoop();
+  }
+  if(messageKey){
+    /* Ended screen already explains in full; the toast is the
+       short headline. Other messages toast as before (capped). */
+    var toastKey = backTo === "ended"
+      ? (st.endedKey === "callLinkInactive"
+          ? "callLinkInactiveTitle" : "callEnded")
+      : messageKey;
+    toast(t(toastKey), backTo === "ended" ? 3000 : 5000);
+  }
+}
+/* Broadcast "the whole line is cut" to everyone connected
+   BEFORE closing anything, and give the data channels a
+   moment to actually deliver it. Only then tear down. */
+function callBroadcastEnded(reason, done){
+  if(callEndBroadcasting){ if(done) done(); return; }
+  callEndBroadcasting = true;
+  var hasPeers = Object.keys(callPeers).length > 0;
+  callBroadcastData({type:"ended", reason:reason || "ended"});
+  /* Old-version guests only understand room-ended. */
+  callBroadcastData({type:"room-ended", reason:reason || "ended"});
+  if(done) setTimeout(done, hasPeers ? 650 : 0);
 }
 /* ---- Group mesh participants ---- */
 function callEnsurePeer(id, info){
@@ -5763,7 +5923,7 @@ function callAnnounceJoined(entry){
   if(!entry || entry.announced || callEnding) return;
   entry.announced = true;
   entry.announcedName = callDisplayName(entry.name, entry.isHost);
-  toast(t("callSomeoneJoined", {name:entry.announcedName}), 5000);
+  toast(t("callSomeoneJoined", {name:entry.announcedName}), 3000);
 }
 function callMarkPresent(entry){
   if(!entry) return;
@@ -5788,7 +5948,7 @@ function callPeerNameUpdated(entry){
     var fallback = t(entry.isHost ? "callHostLabel" : "callGuestLabel");
     if(entry.announcedName === fallback && entry.name !== fallback){
       entry.announcedName = entry.name;
-      toast(t("callSomeoneJoined", {name:entry.name}), 5000);
+      toast(t("callSomeoneJoined", {name:entry.name}), 3000);
     }
   }
 }
@@ -6044,17 +6204,27 @@ function callRemovePeer(id, silent){
   delete callPeers[id];
   if(callEnding) return;
   if(callState.role === "host"){
-    /* Tell the rest of the room, keep waiting for more friends. */
+    /* Tell the rest of the room. In a group the call continues;
+       but if that was the only other person (1-to-1) and they
+       cut/disappeared, the whole line is ended on this side
+       too — ended screen, not Waiting limbo. */
     callBroadcastData({type:"peer-left", id:id});
+    if(!silent && callState.phase === "connected" &&
+       Object.keys(callPeers).length === 0){
+      callCleanup("callEndedByGuest", "ended");
+      return;
+    }
     if(!silent && entry.announced)
-      toast(t("callSomeoneLeft", {name:display}), 4500);
+      toast(t("callSomeoneLeft", {name:display}), 3000);
     callRefreshPhase();
-  } else if(wasHost && callState.phase === "connected"){
-    /* Host ended/left: room closed, clear message + retry. */
-    callCleanup("callRoomEnded", "join");
+  } else if(wasHost && (callState.phase === "connected" ||
+                        callState.phase === "connecting")){
+    /* Host ended/left/disconnected (with or without a
+       broadcast): ended screen, never a dead Join button. */
+    callCleanup("callEndedByHost", "ended");
   } else {
     if(!silent && entry.announced)
-      toast(t("callSomeoneLeft", {name:display}), 4500);
+      toast(t("callSomeoneLeft", {name:display}), 3000);
     callRefreshPhase();
   }
 }
@@ -6072,7 +6242,15 @@ function callAttachMedia(call, isOutgoing){
     if(callPeers[peerId] !== entry) return;
     entry.stream = stream;
     clearTimeout(callGuestTimer); callGuestTimer = null;
-    if(callState.role === "guest") callState.hostConnected = true;
+    if(callState.role === "guest"){
+      callState.hostConnected = true;
+      if(entry.isHost && callState.phase === "connecting"){
+        callState.phase = "connected";
+        if(!callState.startedAt){
+          callState.startedAt = Date.now(); callStartTimer();
+        }
+      }
+    }
     callMarkPresent(entry);
     callSetupSpeaker(entry, stream);
     callRefreshPhase();
@@ -6084,19 +6262,22 @@ function callAttachMedia(call, isOutgoing){
        short grace period. Explicit leave messages are instant. */
     entry.media = null; entry.stream = null;
     clearTimeout(entry.iceTimer);
+    /* Both channels gone = they really cut/disconnected: end
+       promptly. Media alone gone may be a camera restart. */
+    var bothGone = !(entry.data && entry.data.open);
     entry.iceTimer = setTimeout(function(){
       if(callPeers[peerId] === entry &&
          !(entry.data && entry.data.open))
         callRemovePeer(peerId);
       else renderCall();
-    }, 4000);
+    }, bothGone ? 700 : 4000);
     renderCall();
   });
   call.on("error", function(){
     if(callEnding || callPeers[peerId] !== entry) return;
     if(callState.role === "guest" && !callState.hostConnected &&
        callState.phase === "connecting" && entry.isHost)
-      callCleanup("callHostNotReady", "join");
+      callCleanup("callLinkInactive", "ended");
   });
   if(call.on) call.on("iceStateChanged", function(state){
     if(callPeers[peerId] !== entry) return;
@@ -6104,7 +6285,7 @@ function callAttachMedia(call, isOutgoing){
     if(state === "failed"){
       entry.iceTimer = setTimeout(function(){
         if(callPeers[peerId] === entry) callRemovePeer(peerId);
-      }, 3000);
+      }, 1500);
     } else if(state === "disconnected"){
       entry.iceTimer = setTimeout(function(){
         if(callPeers[peerId] === entry && entry.media &&
@@ -6159,6 +6340,10 @@ function callJoinMesh(roster){
   callRefreshPhase();
 }
 function callAttachData(conn, isOutgoing){
+  if(conn.metadata && conn.metadata.probe){
+    try{ conn.close(); }catch(e){}
+    return;
+  }
   var peerId = conn.peer;
   var entry = callEnsurePeer(peerId, isOutgoing ? null : (conn.metadata || {}));
   if(!entry){ try{ conn.close(); }catch(e){} return; }
@@ -6215,10 +6400,23 @@ function callAttachData(conn, isOutgoing){
     } else if(msg.type === "peer-left" && msg.id){
       if(msg.id !== callMyPeerId()) callRemovePeer(msg.id);
     } else if(msg.type === "leave"){
-      callRemovePeer(peerId);
-    } else if(msg.type === "room-ended" || msg.type === "hangup"){
+      /* A guest leaving a group only removes themselves. But
+         in a 1-to-1 call, either side cutting ends the whole
+         line on BOTH sides (old versions send plain "leave"). */
+      if(st.role === "host" && st.phase === "connected" &&
+         Object.keys(callPeers).length <= 1)
+        callCleanup("callEndedByGuest", "ended");
+      else callRemovePeer(peerId);
+    } else if(msg.type === "ended" || msg.type === "room-ended" ||
+              msg.type === "hangup"){
+      if(st.phase === "ended") return;
       if(st.role === "guest" && st.phase !== "join")
-        callCleanup("callRoomEnded", "join");
+        callCleanup("callEndedByHost", "ended");
+      else if(st.role === "host" &&
+              Object.keys(callPeers).length <= 1)
+        callCleanup("callEndedByGuest", "ended");
+      else if(st.role === "host")
+        callRemovePeer(peerId); /* group: one guest cut, rest go on */
     } else if(msg.type === "room-full"){
       if(st.role === "guest") callCleanup("callRoomFull", "join");
     } else if(msg.type === "busy"){
@@ -6241,14 +6439,16 @@ function callAttachData(conn, isOutgoing){
     if(callEnding || callPeers[peerId] !== entry) return;
     entry.data = null;
     clearTimeout(entry.iceTimer);
+    var bothGone = !entry.media;
     entry.iceTimer = setTimeout(function(){
       if(callPeers[peerId] === entry && !entry.media)
         callRemovePeer(peerId);
       else if(callPeers[peerId] === entry && entry.isHost &&
               callState.role === "guest" &&
-              callState.phase === "connected")
+              (callState.phase === "connected" ||
+               callState.phase === "connecting"))
         callRemovePeer(peerId);
-    }, 4000);
+    }, bothGone ? 700 : 4000);
   });
   conn.on("error", function(){});
 }
@@ -6310,7 +6510,7 @@ function callHandlePeerError(err){
        before joining means the room is not live. */
     if(st.role === "guest" && st.phase === "connecting" &&
        !st.hostConnected)
-      callCleanup("callHostNotReady", "join");
+      callCleanup("callLinkInactive", "ended");
     return;
   }
   if(type === "browser-incompatible"){
@@ -6391,7 +6591,30 @@ function callCreatePeer(){
     callRefreshPhase();
   });
   peer.on("connection", function(conn){
-    if(peer === callPeer) callAttachData(conn);
+    if(peer !== callPeer) return;
+    if(conn.metadata && conn.metadata.probe){
+      /* Presence probe from a guest still on the join screen:
+         answer "live or not" only. No participant entry, no
+         tile, no count, no join toast/name, no media. */
+      var ack = function(){
+        try{
+          conn.send({type:"probe-ack",
+            live: st.role === "host" && !st.needsResume &&
+                  callStreamLive() &&
+                  (st.phase === "waiting" ||
+                   st.phase === "connecting" ||
+                   st.phase === "connected"),
+            hostName:callSavedName(), mode:st.mode});
+        }catch(e){}
+      };
+      conn.on("open", ack);
+      conn.on("data", function(msg){
+        if(msg && msg.type === "probe") ack();
+      });
+      setTimeout(function(){ try{ conn.close(); }catch(e){} }, 3000);
+      return;
+    }
+    callAttachData(conn);
   });
   peer.on("error", function(err){
     if(peer === callPeer) callHandlePeerError(err);
@@ -6477,10 +6700,10 @@ function callStartMedia(restore){
          fail clearly with retry instead of spinning forever. */
       clearTimeout(callGuestTimer);
       callGuestTimer = setTimeout(function(){
-        if(callState.role === "guest" && callState.phase === "connecting" &&
-           !callState.hostConnected)
-          callCleanup("callHostNotReady", "join");
-      }, 30000);
+        if(callState.role === "guest" &&
+           callState.phase === "connecting")
+          callCleanup("callLinkInactive", "ended");
+      }, 8000);
     }
   }).catch(function(err){
     if(gen !== callGen) return;
@@ -6501,6 +6724,7 @@ function callStartMedia(restore){
     } else {
       st.phase = "join";
       renderCall();
+      callStartProbeLoop();
     }
   });
 }
@@ -6509,7 +6733,8 @@ function callBegin(role, mode){
   if(st.starting || st.phase === "waiting" ||
      st.phase === "connected" || st.phase === "connecting")
     return;
-  st.role = role; st.mode = mode; st.errorKey = "";
+  callStopProbe();
+  st.role = role; st.mode = mode; st.errorKey = ""; st.endedKey = "";
   st.muted = false; st.facing = "user";
   st.remoteMode = null; st.remoteCameraOn = false;
   st.needsResume = false; st.signaling = ""; st.restored = false;
@@ -6615,6 +6840,133 @@ function callEnsureHostLive(){
     var p = local.play(); if(p && p.catch) p.catch(function(){});
   }
 }
+/* ---- Host-presence probe for the guest join screen ----
+   A guest staring at "কলে যোগ দিন" has no connection to the
+   host yet, so a host hang-up/delete used to be invisible and
+   Join silently did nothing. Now the join screen actively
+   checks: a temporary PeerJS data connection with
+   metadata {probe:true} asks the host "are you live?". The
+   host answers probe-ack only — the probe never joins the
+   room, never counts as a participant, never shows a name or
+   toast on the host, and is destroyed right after. Results:
+   present (ack live / any host data), inactive (ack live:
+   false — host paused), absent (peer-unavailable: no host
+   registered), unknown (network/timeout — never flips the
+   screen on a guess). Polls about every 4s while on the join
+   screen, so a host cutting the line changes this screen to
+   the ended screen within a few seconds by itself. */
+function callStopProbe(){
+  callProbeGen++;
+  clearTimeout(callProbeTimer); callProbeTimer = null;
+  clearTimeout(callProbeTimeout); callProbeTimeout = null;
+  if(callProbePeer){
+    try{ callProbePeer.destroy(); }catch(e){}
+    callProbePeer = null;
+  }
+  callProbeInFlight = false;
+}
+function callProbeHost(cb){
+  var st = callState;
+  if(typeof Peer === "undefined" || !st.room){ cb("unknown", null); return; }
+  var gen = ++callProbeGen;
+  callProbeInFlight = true;
+  var peer = null, ackTimer = null, finished = false;
+  function finish(result, info){
+    if(finished || gen !== callProbeGen) return;
+    finished = true;
+    clearTimeout(callProbeTimeout); callProbeTimeout = null;
+    clearTimeout(ackTimer);
+    callProbeInFlight = false;
+    if(callProbePeer === peer) callProbePeer = null;
+    try{ if(peer) peer.destroy(); }catch(e){}
+    cb(result, info || null);
+  }
+  try{
+    peer = new Peer("smdcall-probe-" + callMakeRoomId().slice(0, 10), {
+      debug:0,
+      config:{iceServers:[
+        {urls:"stun:stun.l.google.com:19302"},
+        {urls:"turn:0.peerjs.com:3478", username:"peerjs",
+         credential:"peerjsp"}
+      ]}
+    });
+  }catch(e){ callProbeInFlight = false; cb("unknown", null); return; }
+  callProbePeer = peer;
+  callProbeTimeout = setTimeout(function(){ finish("unknown", null); }, 4500);
+  peer.on("open", function(){
+    if(gen !== callProbeGen) return;
+    var conn = null;
+    try{
+      conn = peer.connect(callHostPeerId(st.room),
+        {reliable:true, metadata:{probe:true}});
+    }catch(e){ finish("unknown", null); return; }
+    if(!conn){ finish("unknown", null); return; }
+    conn.on("open", function(){
+      try{ conn.send({type:"probe"}); }catch(e){}
+      /* Channel open already proves the host exists; give the
+         ack a moment so a paused host can say live:false. An
+         old-version host sends hello instead — also present. */
+      ackTimer = setTimeout(function(){ finish("present", null); }, 1300);
+    });
+    conn.on("data", function(msg){
+      if(msg && msg.type === "probe-ack")
+        finish(msg.live === false ? "inactive" : "present", msg);
+      else finish("present", null);
+    });
+    conn.on("error", function(){});
+  });
+  peer.on("error", function(err){
+    if(err && err.type === "peer-unavailable") finish("absent", null);
+    else finish("unknown", null);
+  });
+  peer.on("disconnected", function(){ finish("unknown", null); });
+}
+function callScheduleProbe(delay){
+  clearTimeout(callProbeTimer);
+  callProbeTimer = setTimeout(callProbeTick, delay);
+}
+function callProbeTick(){
+  var st = callState;
+  if(st.role !== "guest" || st.phase !== "join" || !st.room) return;
+  if(callProbeInFlight){ callScheduleProbe(1000); return; }
+  callProbeHost(function(result, info){
+    if(callState.role !== "guest" || callState.phase !== "join") return;
+    if(result === "present"){
+      callProbeSawHost = true;
+      callProbeAbsentStrikes = 0;
+      st.hostPresence = "live";
+      if(info && info.hostName && !st.invitedBy)
+        st.invitedBy = String(info.hostName).slice(0, 40);
+      renderCall();
+      callScheduleProbe(4000);
+    } else if(result === "absent" || result === "inactive"){
+      /* Host was live and now is not: ended screen at once.
+         Never saw the host (link just opened, host may still
+         be starting): one quick re-check, then ended — a dead
+         link never sits on a Join button for long. */
+      if(callProbeSawHost || callProbeAbsentStrikes >= 1){
+        callCleanup("callLinkInactive", "ended");
+        return;
+      }
+      callProbeAbsentStrikes++;
+      st.hostPresence = "checking";
+      renderCall();
+      callScheduleProbe(2500);
+    } else {
+      st.hostPresence = "unknown";
+      renderCall();
+      callScheduleProbe(4000);
+    }
+  });
+}
+function callStartProbeLoop(){
+  var st = callState;
+  if(st.role !== "guest" || st.phase !== "join" || !st.room) return;
+  if(callProbeInFlight || callProbeTimer) return;
+  st.hostPresence = st.hostPresence || "checking";
+  callProbeTick();
+}
+
 /* Opening/pasting a generated link in the browser lands DIRECTLY
    on this call screen, WhatsApp call-link style: host name, own
    camera preview, one big "কলে যোগ দিন" button, audio-only
@@ -6652,27 +7004,43 @@ function callEnterGuest(room){
     toast(t("callHistoryConnectedWarn"), 6500);
     return false;
   }
+  var proceed = function(){
+    callState.room = room;
+    callState.role = "guest";
+    callState.phase = "join";
+    callState.errorKey = "";
+    callState.endedKey = "";
+    callState.probingEnded = false;
+    callState.hostPresence = "checking";
+    callProbeSawHost = false;
+    callProbeAbsentStrikes = 0;
+    callState.needsResume = false;
+    callState.signaling = "";
+    callState.hostConnected = false;
+    callState.starting = false;
+    callSetRoomInUrl(room);
+    switchView("call");
+    renderCall();
+    callStartPreview();
+    callStartProbeLoop();
+  };
   if((callState.phase === "waiting" ||
       callState.phase === "connecting") &&
      callState.room && callState.room !== room){
-    /* Another room was live (e.g. own link waiting): pause it
-       into history, then open this friend's call. */
-    callBroadcastData({type:callState.role === "host"
-      ? "room-ended" : "leave"});
-    callTeardown();
+    /* Another room was live (e.g. own link waiting): tell its
+       guests the line is cut BEFORE closing, pause it into
+       history, then open this friend's call. */
+    if(callState.role === "host"){
+      callBroadcastEnded("host-ended", function(){
+        callTeardown(); proceed();
+      });
+    } else {
+      callBroadcastData({type:"leave", reason:"guest-left"});
+      setTimeout(function(){ callTeardown(); proceed(); }, 250);
+    }
+    return true;
   }
-  callState.room = room;
-  callState.role = "guest";
-  callState.phase = "join";
-  callState.errorKey = "";
-  callState.needsResume = false;
-  callState.signaling = "";
-  callState.hostConnected = false;
-  callState.starting = false;
-  callSetRoomInUrl(room);
-  switchView("call");
-  renderCall();
-  callStartPreview();
+  proceed();
   return true;
 }
 /* Own camera preview on the join screen: starts as soon as the
@@ -6787,7 +7155,8 @@ window.addEventListener("hashchange", function(){
   if(callState.room === fromUrl.room &&
      (callState.phase === "join" || callState.phase === "waiting" ||
       callState.phase === "connecting" ||
-      callState.phase === "connected")){
+      callState.phase === "connected" ||
+      callState.phase === "ended")){
     switchView("call");
     return;
   }
@@ -6797,7 +7166,7 @@ window.addEventListener("hashchange", function(){
 });
 function callCopyLink(room){
   var link = callLinkFor(room || callState.room);
-  function done(){ toast(t("callCopied"), 5000); }
+  function done(){ toast(t("callCopied"), 2800); }
   function fail(){
     var input = $("callLinkInput");
     if(input && !$("callLinkBox").hidden &&
@@ -6977,7 +7346,7 @@ $("menuNameInput").addEventListener("keydown", function(e){
 });
 $("callCopyCodeBtn").addEventListener("click", function(){
   var code = callState.room;
-  function done(){ toast(t("callCodeCopied"), 4500); }
+  function done(){ toast(t("callCodeCopied"), 2800); }
   if(navigator.clipboard && navigator.clipboard.writeText)
     navigator.clipboard.writeText(code).then(done).catch(function(){
       toast(code, 6000);
@@ -7133,20 +7502,27 @@ function callConnectHistoryEntry(entry, messageKey){
   var previousRoom = (st.role === "host" && st.room) ? st.room
     : (saved ? saved.room : "");
   var switching = previousRoom && previousRoom !== entry.room;
+  var proceed = function(){
+    callRestoreHost(
+      {room:entry.room, mode:entry.mode, createdAt:entry.createdAt},
+      true,
+      messageKey || (switching ? "callHistorySwitched"
+                               : "callHistoryConnecting"));
+    window.scrollTo({top:0, behavior:"smooth"});
+  };
   if(st.phase === "waiting" || st.phase === "connecting" ||
      st.phase === "join"){
-    if(st.role === "host")
-      callBroadcastData({type:"room-ended"});
-    else if(st.role === "guest")
-      callBroadcastData({type:"leave"});
+    if(st.role === "host"){
+      callBroadcastEnded("host-ended", function(){
+        callTeardown(); proceed();
+      });
+      return;
+    }
+    if(st.role === "guest")
+      callBroadcastData({type:"leave", reason:"guest-left"});
     callTeardown();
   }
-  callRestoreHost(
-    {room:entry.room, mode:entry.mode, createdAt:entry.createdAt},
-    true,
-    messageKey || (switching ? "callHistorySwitched"
-                             : "callHistoryConnecting"));
-  window.scrollTo({top:0, behavior:"smooth"});
+  proceed();
 }
 function callDeleteHistoryEntry(room){
   var st = callState;
@@ -7154,11 +7530,11 @@ function callDeleteHistoryEntry(room){
     (callLoadHost() && callLoadHost().room === room);
   callHistoryRemove(room);
   if(isActive){
-    /* Deleting the active link ends the room for everyone. */
-    callBroadcastData({type:"room-ended"});
-    setTimeout(function(){
+    /* Deleting the active link ends the room for everyone:
+       broadcast "ended" first, then close. */
+    callBroadcastEnded("link-deleted", function(){
       callCleanup("callDeleted", "home", {deleteHistory:true});
-    }, 250);
+    });
   } else {
     toast(t("callHistDeleted"), 5000);
     renderCall();
@@ -7189,15 +7565,64 @@ $("callGuestRetryBtn").addEventListener("click", function(){
   if(!callRequireName({type:"join", mode:mode})) return;
   callBegin("guest", mode);
 });
-$("callMakeOwnBtn").addEventListener("click", function(){
+function callGoMakeOwn(){
+  callStopProbe();
   callStopPreview();
   var saved = callLoadHost();
-  if(saved){ callRestoreHost(saved, true, "callRestored"); return; }
+  if(saved && callState.role !== "host"){
+    callRestoreHost(saved, true, "callRestored");
+    return;
+  }
   callState.phase = "home"; callState.role = null;
   callState.room = ""; callState.errorKey = "";
+  callState.endedKey = ""; callState.hostPresence = "";
+  callState.probingEnded = false;
   callSetRoomInUrl("");
   switchView("call");
   renderCall();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("callMakeOwnBtn").addEventListener("click", callGoMakeOwn);
+$("callEndedHomeBtn").addEventListener("click", callGoMakeOwn);
+$("callEndedRetryBtn").addEventListener("click", function(){
+  var st = callState;
+  if(st.phase !== "ended" || st.probingEnded) return;
+  if(st.role === "host"){
+    /* Explicit choice: wait again on the SAME link. */
+    var entry = callHistoryFind(st.room) ||
+      {room:st.room, mode:st.mode, createdAt:st.createdAt};
+    st.endedKey = "";
+    callConnectHistoryEntry(entry, "callHistoryConnecting");
+    return;
+  }
+  /* Guest: re-check the host. Back = join screen returns;
+     still gone = stay on the ended screen (no Join button). */
+  st.probingEnded = true;
+  renderCall();
+  callProbeHost(function(result, info){
+    st.probingEnded = false;
+    if(st.phase !== "ended"){ renderCall(); return; }
+    if(result === "present"){
+      st.phase = "join";
+      st.endedKey = "";
+      st.errorKey = "";
+      st.hostPresence = "live";
+      callProbeSawHost = true;
+      callProbeAbsentStrikes = 0;
+      if(info && info.hostName && !st.invitedBy)
+        st.invitedBy = String(info.hostName).slice(0, 40);
+      renderCall();
+      callStartPreview();
+      callStartProbeLoop();
+      toast(t("callHostBack"), 3000);
+    } else {
+      if(result === "absent" || result === "inactive")
+        st.endedKey = "callLinkInactive";
+      renderCall();
+      toast(t(result === "unknown"
+        ? "callHostUnknown" : "callLinkInactiveTitle"), 3000);
+    }
+  });
 });
 $("callJoinGoBtn").addEventListener("click", function(){
   var room = callParseRoom($("callJoinInput").value);
@@ -7232,10 +7657,9 @@ $("callDeleteBtn").addEventListener("click", function(){
   if(Date.now() < callDeleteArmUntil){
     callDeleteArmUntil = 0;
     clearTimeout(callDeleteArmTimer);
-    callBroadcastData({type:"room-ended"});
-    setTimeout(function(){
+    callBroadcastEnded("link-deleted", function(){
       callCleanup("callDeleted", "home", {deleteHistory:true});
-    }, 250);
+    });
     return;
   }
   callDeleteArmUntil = Date.now() + 5000;
@@ -7247,20 +7671,22 @@ $("callDeleteBtn").addEventListener("click", function(){
 });
 $("callNewLinkBtn").addEventListener("click", function(){
   /* Pause this room into history, back to Generate — old link
-     is NOT deleted and can be reconnected from history. */
-  callBroadcastData({type:"room-ended"});
-  callTeardown();
-  var st = callState;
-  st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
-  st.starting = false; st.cameraOn = false; st.muted = false;
-  st.needsResume = false; st.signaling = ""; st.errorKey = "";
-  st.hostConnected = false;
-  callClearHost();
-  callSetRoomInUrl("");
-  switchView("call");
-  renderCall();
-  toast(t("callHistoryPausedNew"), 6500);
-  window.scrollTo({top:0, behavior:"smooth"});
+     is NOT deleted and can be reconnected from history. Anyone
+     connected is told the line is cut before we close. */
+  callBroadcastEnded("host-ended", function(){
+    callTeardown();
+    var st = callState;
+    st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
+    st.starting = false; st.cameraOn = false; st.muted = false;
+    st.needsResume = false; st.signaling = ""; st.errorKey = "";
+    st.endedKey = ""; st.hostConnected = false;
+    callClearHost();
+    callSetRoomInUrl("");
+    switchView("call");
+    renderCall();
+    toast(t("callHistoryPausedNew"), 5000);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
 });
 $("callClearAllBtn").addEventListener("click", function(){
   if(Date.now() < callClearAllArmUntil){
@@ -7271,10 +7697,9 @@ $("callClearAllBtn").addEventListener("click", function(){
        (callState.phase === "waiting" ||
         callState.phase === "connecting" ||
         callState.phase === "connected")){
-      callBroadcastData({type:"room-ended"});
-      setTimeout(function(){
+      callBroadcastEnded("link-deleted", function(){
         callCleanup("callClearAllDone", "home");
-      }, 250);
+      });
     } else {
       callClearHost();
       toast(t("callClearAllDone"), 5500);
@@ -7403,12 +7828,36 @@ $("callSwitchBtn").addEventListener("click", function(){
   }).catch(function(){ toast(t("callCamSwitchFail"), 5000); });
 });
 $("callHangupBtn").addEventListener("click", function(){
-  var backTo = callState.role === "guest" ? "join" : "home";
-  /* Host ending closes the room for everyone (link stays paused
-     in history); guest leaving only removes themselves. */
-  callBroadcastData({type:callState.role === "host"
-    ? "room-ended" : "leave"});
-  setTimeout(function(){ callCleanup("callYouHungUp", backTo); }, 250);
+  var st = callState;
+  var peerCount = Object.keys(callPeers).length;
+  if(st.role === "host" && st.phase !== "connected"){
+    /* Waiting alone: stop waiting, link pauses in history. */
+    callBroadcastEnded("host-ended", function(){
+      callCleanup("callYouHungUp", "home");
+    });
+    return;
+  }
+  if(st.role === "host"){
+    /* Host cuts: whole room ends for everyone (group too).
+       This side lands on the ended screen with an explicit
+       "wait again on the same link" choice. */
+    callBroadcastEnded("host-ended", function(){
+      callCleanup("callEndedByYouHost", "ended");
+    });
+    return;
+  }
+  /* Guest cuts. 1-to-1: the whole line ends on both sides.
+     Group: only this guest leaves, the rest keep talking. */
+  if(peerCount <= 1){
+    callBroadcastEnded("guest-ended", function(){
+      callCleanup("callEndedByYouGuest", "ended");
+    });
+  } else {
+    callBroadcastData({type:"leave", reason:"guest-left"});
+    setTimeout(function(){
+      callCleanup("callEndedByYouGuest", "ended");
+    }, 300);
+  }
 });
 /* Leaving to share the link must not kill the room: visibility
    changes only save state; returning re-checks signaling/media
@@ -7418,10 +7867,18 @@ document.addEventListener("visibilitychange", function(){
     callSaveHost();
   } else {
     callEnsureHostLive();
+    if(callState.role === "guest" && callState.phase === "join"){
+      clearTimeout(callProbeTimer); callProbeTimer = null;
+      callStartProbeLoop();
+    }
   }
 });
 window.addEventListener("pageshow", function(){
   callEnsureHostLive();
+  if(callState.role === "guest" && callState.phase === "join"){
+    clearTimeout(callProbeTimer); callProbeTimer = null;
+    callStartProbeLoop();
+  }
 });
 window.addEventListener("online", function(){
   callEnsureHostLive();
