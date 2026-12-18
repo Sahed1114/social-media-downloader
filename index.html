@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="12">
+<meta name="app-version" content="14">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।">
+<meta name="description" content="NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12v26m0 0 11-11M32 38 21 27M16 46h32v6H16z' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও</title>
+<title>NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে</title>
+<meta property="og:title" content="NexLink">
+<meta property="og:description" content="ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে">
+<meta name="apple-mobile-web-app-title" content="NexLink">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1025,6 +1028,126 @@ body:has(.download-bar.show) .toast{
   .tool,.speed-tool,.call-tool{margin-top:-58px}
   .gauge{width:min(290px,84vw)}
 }
+
+/* ---------- Premium design system (v13) ----------
+   One calm, consistent system across welcome, downloader,
+   speed test and free call: generous space, soft layered
+   shadows, glass chips, clear primary actions. */
+:root{--radius:24px;--shadow:0 20px 50px rgba(6,60,45,.13),0 4px 14px rgba(6,60,45,.07)}
+@media (prefers-color-scheme:dark){
+  :root{--shadow:0 20px 50px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.35)}
+}
+body{letter-spacing:.1px}
+h1,section.block>h2,.welcome-features>h2{letter-spacing:.2px}
+.card{border-radius:var(--radius)}
+button{transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Welcome — clean hero, lots of air */
+.welcome-hero{
+  background:
+    radial-gradient(circle at 85% -8%,rgba(249,115,22,.32),transparent 42%),
+    radial-gradient(circle at 8% 108%,rgba(124,58,237,.34),transparent 46%),
+    linear-gradient(155deg,#052a27,#065f46 72%,#047857);
+}
+.welcome-hero::after{opacity:.07}
+.welcome-top{flex-wrap:nowrap;padding-top:22px}
+.welcome-center{padding:48px 16px 40px}
+.welcome-logo{
+  width:88px;height:88px;border-radius:28px;margin-bottom:28px;
+  box-shadow:0 24px 50px rgba(249,115,22,.45),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.welcome-center h1{font-size:clamp(34px,8.5vw,56px);text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.welcome-tagline{margin-top:18px;font-size:clamp(16px,4.2vw,19px);max-width:30em}
+.start-explore{
+  margin-top:42px;min-height:76px;padding:15px 52px;
+  box-shadow:0 24px 52px rgba(0,0,0,.4),inset 0 1px 0 #fff;
+}
+.welcome-scroll{padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14.5px;opacity:.92}
+.welcome-features{padding:56px 16px 54px}
+.welcome-features-sub{margin:10px auto 34px}
+.feature-grid{grid-template-columns:1fr;gap:16px;max-width:680px;margin:0 auto}
+.feature-card{
+  width:100%;display:flex;flex-direction:row;align-items:center;gap:18px;
+  padding:22px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;
+}
+.feature-card:hover{border-color:var(--brand);box-shadow:0 24px 54px rgba(6,60,45,.17),0 6px 16px rgba(6,60,45,.08)}
+.feature-card:active{transform:scale(.985)}
+.feature-icon{margin:0;flex:0 0 58px;width:58px;height:58px;border-radius:18px;
+  box-shadow:0 12px 26px rgba(6,60,45,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.feature-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.feature-title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;font-size:21px;line-height:1.3}
+.feature-desc{color:var(--muted);font-size:15.5px;line-height:1.6}
+.feature-arrow{
+  flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-d);
+}
+.feature-arrow svg{width:20px;height:20px;stroke:currentColor}
+.welcome-footer{text-align:center;margin:38px auto 0;max-width:34em}
+@media (min-width:860px){
+  .feature-grid{grid-template-columns:repeat(3,1fr);max-width:none}
+  .feature-card{flex-direction:column;align-items:flex-start;gap:16px;padding:28px 24px;min-height:210px}
+  .feature-arrow{margin-top:auto}
+}
+
+/* App hero + top bar */
+.hero{
+  background:
+    radial-gradient(circle at 88% -10%,rgba(249,115,22,.3),transparent 42%),
+    radial-gradient(circle at 6% 115%,rgba(16,185,129,.34),transparent 46%),
+    linear-gradient(150deg,#052a27,#065f46 74%,#047857);
+}
+.hero::after{opacity:.08}
+.lang-row{margin-bottom:24px}
+.install-btn{box-shadow:0 12px 28px rgba(249,115,22,.42),inset 0 1px 0 rgba(255,255,255,.4)}
+.lang-toggle{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.menu-btn{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px}
+.logo{box-shadow:0 12px 28px rgba(249,115,22,.42),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.version-badge{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* Tools, inputs, primary actions */
+.tool,.speed-tool,.call-tool{padding:26px}
+.url-box{border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.url-box:focus-within{box-shadow:0 0 0 4px var(--brand-soft)}
+.go-btn,.speed-start,.call-big-btn{border-radius:16px}
+.go-btn{box-shadow:0 14px 32px rgba(249,115,22,.36),inset 0 1px 0 rgba(255,255,255,.35)}
+.speed-start{box-shadow:0 14px 32px rgba(5,150,105,.34),inset 0 1px 0 rgba(255,255,255,.3)}
+.call-big-btn{box-shadow:0 14px 32px rgba(124,58,237,.34),inset 0 1px 0 rgba(255,255,255,.3)}
+.opt,.call-mode,.speed-result,.hist-item{border-radius:18px}
+.opt:hover{box-shadow:0 12px 28px rgba(6,60,45,.12)}
+.result,.preview{border-radius:20px}
+section.block{margin-top:48px}
+section.block>h2{font-size:27px;margin-bottom:18px}
+.step,.plat{padding:22px}
+.drawer{border-radius:0 26px 26px 0}
+.menu-item{border-radius:18px}
+.modal{border-radius:26px}
+.toast,.download-bar{border-radius:18px}
+.call-stage{border-radius:22px}
+.call-name-input,.hist-label-input{border-radius:14px}
+.call-name-input:focus,.hist-label-input:focus{box-shadow:0 0 0 4px rgba(124,58,237,.16)}
+
+/* Small phones: tidy one-line top rows, nothing squeezed */
+@media (max-width:560px){
+  .lang-row{flex-wrap:nowrap}
+  .install-btn{flex:0 1 auto}
+  .welcome-top .install-btn,.lang-row .install-btn{padding:8px 13px;font-size:14.5px;min-height:46px;gap:7px}
+  .welcome-top .lang-btn,.lang-row .lang-btn{padding:8px 13px;font-size:14.5px;min-height:42px}
+  .welcome-center{padding:40px 8px 34px}
+  .start-explore{padding:14px 40px;min-height:72px}
+  .feature-card{padding:19px 17px;gap:14px}
+  .feature-icon{flex-basis:52px;width:52px;height:52px;border-radius:16px}
+  .feature-arrow{flex-basis:38px;width:38px;height:38px}
+  .tool,.speed-tool,.call-tool{padding:20px 17px}
+}
+@media (max-width:380px){
+  .welcome-top .install-btn,.lang-row .install-btn{font-size:13.5px;padding:8px 10px}
+  .welcome-top .install-btn svg,.lang-row .install-btn svg{width:17px;height:17px}
+  .welcome-top .lang-btn,.lang-row .lang-btn{font-size:13.5px;padding:8px 10px}
+  .feature-title{font-size:19px}
+  .feature-desc{font-size:14.5px}
+}
 </style>
 </head>
 <body>
@@ -1032,106 +1155,60 @@ body:has(.download-bar.show) .toast{
 <div id="welcome">
   <div class="welcome-hero">
     <div class="wrap welcome-top">
-      <div class="welcome-brand">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
-        </div>
-        <span data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</span>
-      </div>
+      <button type="button" id="welcomeInstallBtn" class="install-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+        <span data-i18n="installApp">অ্যাপ ইনস্টল করুন</span>
+      </button>
       <div class="lang-toggle" role="group" aria-label="ভাষা / Language">
         <button type="button" id="welcomeLangBn" class="lang-btn active" aria-pressed="true">বাংলা</button>
         <button type="button" id="welcomeLangEn" class="lang-btn" aria-pressed="false">English</button>
       </div>
     </div>
     <div class="wrap welcome-center">
-      <div class="welcome-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
-      </div>
-      <h1 data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</h1>
-      <p class="welcome-tagline" data-i18n="welcomeTagline">ভিডিও ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক জায়গায়, ফ্রি-তে, লগইন ছাড়াই।</p>
+      <div class="welcome-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></div>
+      <h1 data-i18n="h1">NexLink</h1>
+      <p class="welcome-tagline" data-i18n="welcomeTagline">ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে</p>
       <button type="button" class="start-explore" id="startExploreBtn">
-        <span class="se-main">Start Explore
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
+        <span class="se-main">Start Explore <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="se-sub" data-i18n="welcomeStartSub">শুরু করতে চাপুন</span>
       </button>
-      <div class="chips welcome-chips" id="welcomeChips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-      <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v12 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
     </div>
     <a class="welcome-scroll" href="#welcomeFeatures">
-      <span data-i18n="welcomeScroll">নিচে স্ক্রল করে সব ফিচার দেখুন</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <span data-i18n="welcomeScroll">নিচে দেখুন</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </a>
   </div>
 
   <div class="wrap welcome-features" id="welcomeFeatures">
-    <h2 data-i18n="welcomeFeaturesTitle">এই সাইটে যা যা আছে</h2>
-    <p class="welcome-features-sub" data-i18n="welcomeFeaturesSub">প্রতিটা ফিচারের বিবরণ নিচে দেওয়া আছে — যেটা ব্যবহার করতে চান, সেটার বাটনে চাপলেই সরাসরি সেখানে চলে যাবেন।</p>
+    <h2 data-i18n="welcomeFeaturesTitle">NexLink-এ যা যা আছে</h2>
+    <p class="welcome-features-sub" data-i18n="welcomeFeaturesSub">যেটা ব্যবহার করবেন, সেটাতে চাপুন।</p>
     <div class="feature-grid">
-      <div class="card feature-card">
-        <div class="feature-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></div>
-        <h3 data-i18n="featDownloadTitle">ডাউনলোড সিস্টেম</h3>
-        <p data-i18n="featDownloadDesc">YouTube, Facebook, TikTok, X আর Instagram-এর পাবলিক ভিডিও, রিল, ফটো আর অডিও লিংক পেস্ট করলেই ডাউনলোড। 1080p, 720p, 480p, 360p — সব কোয়ালিটি শব্দসহ, সঙ্গে অডিও আর ফটো অপশন। ডাউনলোড চলার সময় লাল “বাতিল করুন” বাটনে থামানো যায়, আর একটা শেষ হলে রিফ্রেশ ছাড়াই আবার আরেকটা ডাউনলোড করা যায়।</p>
-        <button type="button" class="feature-btn green" data-enter="download">
-          <span data-i18n="featDownloadBtn">ডাউনলোড শুরু করুন</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="card feature-card">
-        <div class="feature-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
-        <h3 data-i18n="featSpeedTitle">স্পিড টেস্ট</h3>
-        <p data-i18n="featSpeedDesc">আপনার ইন্টারনেটের আসল গতি মাপুন — ডাউনলোড গতি, আপলোড গতি আর পিং। টেস্ট চলার সময়ই লাইভ Mbps বদলাতে দেখা যাবে, শেষে পুরো ফলাফল একসঙ্গে পাবেন।</p>
-        <button type="button" class="feature-btn orange" data-enter="speed">
-          <span data-i18n="featSpeedBtn">স্পিড টেস্ট করুন</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="card feature-card">
-        <div class="feature-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
-        <h3 data-i18n="featCallTitle">ফ্রি কল</h3>
-        <p data-i18n="featCallDesc">একটা ইউনিক লিংক বানিয়ে যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন) — কোনো অ্যাকাউন্ট লাগবে না। সবারই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে। লিংকগুলো ইতিহাসে সেভ থাকে, নাম দিয়ে আলাদা করে রাখা যায়।</p>
-        <button type="button" class="feature-btn violet" data-enter="call">
-          <span data-i18n="featCallBtn">ফ্রি কল করুন</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="card feature-card">
-        <div class="feature-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 8v6m0 0 2.5-2.5M12 14l-2.5-2.5"/></svg></div>
-        <h3 data-i18n="featInstallTitle">অ্যাপের মতো ইনস্টল করুন</h3>
-        <p data-i18n="featInstallDesc">সাইটটা ফোনের হোম স্ক্রিনে অ্যাপের মতো ইনস্টল করে রাখুন — এক চাপেই খুলবে, বারবার লিংক খুঁজতে হবে না।</p>
-        <button type="button" class="feature-btn teal" id="welcomeInstallBtn">
-          <span data-i18n="featInstallBtn">অ্যাপ ইনস্টল করুন</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="card feature-card">
-        <div class="feature-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-        <h3 data-i18n="featLangTitle">বাংলা / English</h3>
-        <p data-i18n="featLangDesc">পুরো সাইট বাংলা আর English — দুই ভাষাতেই ব্যবহার করা যায়। উপরের বাটনে চাপলেই ভাষা বদলে যাবে।</p>
-        <button type="button" class="feature-btn blue" id="welcomeLangBtn">
-          <span data-i18n="featLangBtn">English-এ দেখুন</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="card feature-card">
-        <div class="feature-icon pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h6M9 14v6"/><rect x="16" y="9" width="6" height="11" rx="1.8"/></svg></div>
-        <h3 data-i18n="featDeviceTitle">সব ডিভাইসে মানানসই</h3>
-        <p data-i18n="featDeviceDesc">ছোট ফোন, বড় ফোন, ট্যাব বা কম্পিউটার — যেই ডিভাইসেই খুলুন, সব বাটন আর লেখা ঠিকমতো দেখাবে, কিছু কাটা বা এলোমেলো হবে না।</p>
-        <button type="button" class="feature-btn pink" data-enter="download">
-          <span data-i18n="featDeviceBtn">Start Explore</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="welcome-bottom">
-      <button type="button" class="start-explore" id="startExploreBtn2">
-        <span class="se-main">Start Explore
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <button type="button" class="card feature-card" data-enter="download">
+        <span class="feature-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></span>
+        <span class="feature-text">
+          <span class="feature-title" data-i18n="featDownloadTitle">ডাউনলোড সিস্টেম</span>
+          <span class="feature-desc" data-i18n="featDownloadDesc">লিংক পেস্ট করলেই ভিডিও, রিল, ফটো ও অডিও ডাউনলোড।</span>
         </span>
-        <span class="se-sub" data-i18n="welcomeStartSub">শুরু করতে চাপুন</span>
+        <span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
-      <p class="welcome-footer" data-i18n="welcomeFooter">শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।</p>
+      <button type="button" class="card feature-card" data-enter="speed">
+        <span class="feature-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+        <span class="feature-text">
+          <span class="feature-title" data-i18n="featSpeedTitle">স্পিড টেস্ট</span>
+          <span class="feature-desc" data-i18n="featSpeedDesc">ডাউনলোড, আপলোড ও পিং — লাইভ Mbps-এ দেখুন।</span>
+        </span>
+        <span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="card feature-card" data-enter="call">
+        <span class="feature-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+        <span class="feature-text">
+          <span class="feature-title" data-i18n="featCallTitle">ফ্রি কল</span>
+          <span class="feature-desc" data-i18n="featCallDesc">এক লিংকে সর্বোচ্চ ৬ জনের ফ্রি অডিও/ভিডিও কল।</span>
+        </span>
+        <span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
     </div>
+    <p class="welcome-footer" data-i18n="welcomeFooter">NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।</p>
   </div>
 </div>
 
@@ -1158,11 +1235,11 @@ body:has(.download-bar.show) .toast{
       <div class="logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
       </div>
-      <h1 id="heroTitle" data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</h1>
+      <h1 id="heroTitle" data-i18n="h1">NexLink</h1>
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v12 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v14 · NexLink</span></div>
   </div>
 </header>
 
@@ -1500,6 +1577,7 @@ body:has(.download-bar.show) .toast{
  </div><!-- /viewCall -->
 
   <footer data-i18n-html="footer">
+    <b>NexLink</b> — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে।<br>
     শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>
     এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।
   </footer>
@@ -1508,7 +1586,7 @@ body:has(.download-bar.show) .toast{
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <nav class="drawer" id="menuDrawer" aria-label="মেনু">
   <div class="drawer-head">
-    <h2 data-i18n="menuTitle">মেনু</h2>
+    <h2 data-i18n="menuTitle">NexLink</h2>
     <button type="button" class="drawer-close" id="drawerClose" aria-label="মেনু বন্ধ করুন">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -1555,7 +1633,7 @@ body:has(.download-bar.show) .toast{
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-back" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
   <div class="modal">
-    <h2 id="installTitle" data-i18n="installTitle">ফোনে অ্যাপ ইনস্টল করুন</h2>
+    <h2 id="installTitle" data-i18n="installTitle">NexLink অ্যাপ ইনস্টল করুন</h2>
     <div data-i18n-html="installSteps"></div>
     <button type="button" class="close-btn" id="installClose" data-i18n="installClose">বুঝেছি</button>
   </div>
@@ -1564,7 +1642,7 @@ body:has(.download-bar.show) .toast{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 12;
+var APP_VERSION = 14;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -1573,9 +1651,9 @@ var LANG = "bn";
 var currentHintKey = null;
 var STR = {
 bn:{
-  docTitle:"সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও",
-  metaDesc:"YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।",
-  h1:"সোশ্যাল মিডিয়া ডাউনলোডার",
+  docTitle:"NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে",
+  metaDesc:"NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।",
+  h1:"NexLink",
   tagline:"যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।",
   chipsLabel:"সমর্থিত প্ল্যাটফর্ম",
   step1Label:"ভিডিও বা পোস্টের লিংক পেস্ট করুন",
@@ -1610,7 +1688,7 @@ bn:{
   faq4a:"মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।",
   faq5q:"আমার লিংক কি কোথাও জমা থাকে?",
   faq5a:"না, এই পেজের কোনো সার্ভারে আপনার লিংক জমা থাকে না। শুধু শেষ লিংকটা, তার প্রিভিউ/কোয়ালিটি অপশন আর “সাম্প্রতিক ডাউনলোড” তালিকাটা আপনার নিজের ব্রাউজারেই সেভ থাকে — যাতে পেজ রিফ্রেশ হলেও আবার লিংক পেস্ট করতে না হয়। ব্রাউজারের ডেটা মুছলেই এগুলো মুছে যাবে। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।",
-  footer:"শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।",
+  footer:"<b>NexLink</b> — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে।<br>শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।",
   pasteToast:"{name}-এর লিংক পেস্ট করুন",
   detectInvalid:"সঠিক লিংক মনে হচ্ছে না — https:// দিয়ে শুরু হওয়া পুরো লিংকটা পেস্ট করুন।",
   detectHint:"YouTube · Facebook · TikTok · X · Instagram — সব পাবলিক পোস্ট চলবে।",
@@ -1682,7 +1760,7 @@ bn:{
   errGeneric:"দুঃখিত, এই লিংকটা থেকে ডাউনলোড আনা যায়নি। লিংকটা পাবলিক পোস্টের কিনা যাচাই করে আবার চেষ্টা করুন।",
   otherName:"অন্যান্য সাইট",
   installApp:"অ্যাপ ইনস্টল করুন",
-  installTitle:"ফোনে অ্যাপ ইনস্টল করুন",
+  installTitle:"NexLink অ্যাপ ইনস্টল করুন",
   installSteps:"<ol><li>Chrome-এর উপরে ডানদিকে <b>⋮ (তিন ডট) মেনু</b> চাপুন।</li><li><b>“Install app”</b> থাকলে সেটা চাপুন, না থাকলে <b>“Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন।</li><li><b>Install / Add</b> চাপলেই হোম স্ক্রিনে অ্যাপের আইকন আসবে — এক চাপেই খুলবে।</li></ol>",
   installClose:"বুঝেছি",
   installedToast:"অ্যাপ ইনস্টল হয়ে গেছে ✓ হোম স্ক্রিন থেকে খুলুন",
@@ -1697,7 +1775,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v12 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল",
+  versionBadge:"সংস্করণ v14 · NexLink",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -1710,7 +1788,7 @@ bn:{
   sizeUnknown:"শব্দসহ MP4",
   menuOpenLabel:"মেনু খুলুন",
   menuCloseLabel:"মেনু বন্ধ করুন",
-  menuTitle:"মেনু",
+  menuTitle:"NexLink",
   catDownload:"ডাউনলোড সিস্টেম",
   catDownloadSub:"ভিডিও, রিল, ফটো, অডিও ডাউনলোড",
   catSpeed:"স্পিড টেস্ট",
@@ -1774,7 +1852,7 @@ bn:{
   callCopyShort:"লিংক কপি",
   callCopied:"কল লিংক কপি হয়েছে ✓ যাকে দিতে চান তাকে পাঠিয়ে দিন",
   callCopyFail:"কপি করা যায়নি — লিংকটা চেপে ধরে নিজে কপি করুন",
-  callShareText:"আমার সঙ্গে ফ্রি কলে কথা বলো — এই লিংকটা খুললেই হবে:",
+  callShareText:"NexLink-এ আমার সঙ্গে ফ্রি কলে কথা বলো — এই লিংকটা খুললেই হবে:",
   callMute:"মিউট",
   callUnmute:"মিউট খুলুন",
   callCameraOn:"ক্যামেরা চালু",
@@ -1875,19 +1953,19 @@ bn:{
   callS2p:"“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। অন্য অ্যাপে গিয়ে পাঠালেও লিংকটা হারাবে না — ফিরে এলে একই লিংকই পাবেন।",
   callS3h:"বন্ধুরা খুললেই গ্রুপ কল শুরু",
   callS3p:"বন্ধুরা একই লিংক খুলে অডিও বা ভিডিও কলে যোগ দিলেই সবাই একই রুমে কথা বলতে পারবে (সর্বোচ্চ ৬ জন) — কারো কোনো অ্যাকাউন্ট লাগবে না।",
-  welcomeTagline:"ভিডিও ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক জায়গায়, ফ্রি-তে, লগইন ছাড়াই।",
+  welcomeTagline:"ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে",
   welcomeStartSub:"শুরু করতে চাপুন",
-  welcomeScroll:"নিচে স্ক্রল করে সব ফিচার দেখুন",
-  welcomeFeaturesTitle:"এই সাইটে যা যা আছে",
-  welcomeFeaturesSub:"প্রতিটা ফিচারের বিবরণ নিচে দেওয়া আছে — যেটা ব্যবহার করতে চান, সেটার বাটনে চাপলেই সরাসরি সেখানে চলে যাবেন।",
+  welcomeScroll:"নিচে দেখুন",
+  welcomeFeaturesTitle:"NexLink-এ যা যা আছে",
+  welcomeFeaturesSub:"যেটা ব্যবহার করবেন, সেটাতে চাপুন।",
   featDownloadTitle:"ডাউনলোড সিস্টেম",
-  featDownloadDesc:"YouTube, Facebook, TikTok, X আর Instagram-এর পাবলিক ভিডিও, রিল, ফটো আর অডিও লিংক পেস্ট করলেই ডাউনলোড। 1080p, 720p, 480p, 360p — সব কোয়ালিটি শব্দসহ, সঙ্গে অডিও আর ফটো অপশন। ডাউনলোড চলার সময় লাল “বাতিল করুন” বাটনে থামানো যায়, আর একটা শেষ হলে রিফ্রেশ ছাড়াই আবার আরেকটা ডাউনলোড করা যায়।",
+  featDownloadDesc:"লিংক পেস্ট করলেই ভিডিও, রিল, ফটো ও অডিও ডাউনলোড।",
   featDownloadBtn:"ডাউনলোড শুরু করুন",
   featSpeedTitle:"স্পিড টেস্ট",
-  featSpeedDesc:"আপনার ইন্টারনেটের আসল গতি মাপুন — ডাউনলোড গতি, আপলোড গতি আর পিং। টেস্ট চলার সময়ই লাইভ Mbps বদলাতে দেখা যাবে, শেষে পুরো ফলাফল একসঙ্গে পাবেন।",
+  featSpeedDesc:"ডাউনলোড, আপলোড ও পিং — লাইভ Mbps-এ দেখুন।",
   featSpeedBtn:"স্পিড টেস্ট করুন",
   featCallTitle:"ফ্রি কল",
-  featCallDesc:"একটা ইউনিক লিংক বানিয়ে যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন) — কোনো অ্যাকাউন্ট লাগবে না। সবারই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে। লিংকগুলো ইতিহাসে সেভ থাকে, নাম দিয়ে আলাদা করে রাখা যায়।",
+  featCallDesc:"এক লিংকে সর্বোচ্চ ৬ জনের ফ্রি অডিও/ভিডিও কল।",
   featCallBtn:"ফ্রি কল করুন",
   featInstallTitle:"অ্যাপের মতো ইনস্টল করুন",
   featInstallDesc:"সাইটটা ফোনের হোম স্ক্রিনে অ্যাপের মতো ইনস্টল করে রাখুন — এক চাপেই খুলবে, বারবার লিংক খুঁজতে হবে না।",
@@ -1899,13 +1977,13 @@ bn:{
   featDeviceDesc:"ছোট ফোন, বড় ফোন, ট্যাব বা কম্পিউটার — যেই ডিভাইসেই খুলুন, সব বাটন আর লেখা ঠিকমতো দেখাবে, কিছু কাটা বা এলোমেলো হবে না।",
   featDeviceBtn:"Start Explore",
   menuHome:"হোম — ওয়েলকাম পেজ",
-  menuHomeSub:"ফিচারের বিবরণ আবার দেখুন",
-  welcomeFooter:"শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।"
+  menuHomeSub:"ওয়েলকাম পেজে ফিরুন",
+  welcomeFooter:"NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।"
 },
 en:{
-  docTitle:"Social Media Downloader — Video, Reels, Photos, Audio",
-  metaDesc:"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose, run a live internet speed test, and make free audio/video calls with a unique link — no login needed.",
-  h1:"Social Media Downloader",
+  docTitle:"NexLink — Download, speed test and free calls — all in one link",
+  metaDesc:"NexLink — download, speed test and free calls, all in one link. Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose, run a live internet speed test, and make free audio/video calls with a unique link — no login needed.",
+  h1:"NexLink",
   tagline:"Paste the link of any public post — download the video, reel, photo or audio directly, in the quality you choose. Free, no login needed.",
   chipsLabel:"Supported platforms",
   step1Label:"Paste the video or post link",
@@ -1940,7 +2018,7 @@ en:{
   faq4a:"You cannot get more quality than the original post has. For example, if the video was uploaded in 720p, choosing 1080p will still give you 720p. Some platforms also do not give their best quality without a login.",
   faq5q:"Is my link stored anywhere?",
   faq5a:"No, your link is not stored on any server of this page. Only the last link, its preview/quality options and the “Recent downloads” list are saved in your own browser — so a page refresh never makes you paste the link again. Clearing your browser data removes them. Your link is sent only to a public download service to fetch the video, then the file downloads straight to your phone.",
-  footer:"Download only for your own personal use, and respect the content creator's rights.<br>This page is not affiliated with YouTube, Facebook, TikTok, X or Instagram.",
+  footer:"<b>NexLink</b> — download, speed test and free calls — all in one link.<br>Download only for your own personal use, and respect the content creator's rights.<br>This page is not affiliated with YouTube, Facebook, TikTok, X or Instagram.",
   pasteToast:"Paste a {name} link",
   detectInvalid:"This does not look like a proper link — paste the full link starting with https://.",
   detectHint:"YouTube · Facebook · TikTok · X · Instagram — all public posts work.",
@@ -2012,7 +2090,7 @@ en:{
   errGeneric:"Sorry, the download could not be fetched from this link. Check that it is a public post and try again.",
   otherName:"Other sites",
   installApp:"Install app",
-  installTitle:"Install the app on your phone",
+  installTitle:"Install the NexLink app",
   installSteps:"<ol><li>Tap Chrome's <b>⋮ (three-dot) menu</b> at the top right.</li><li>Tap <b>“Install app”</b> if you see it, otherwise <b>“Add to Home screen”</b>.</li><li>Tap <b>Install / Add</b> and the app icon will appear on your home screen — it opens with one tap.</li></ol>",
   installClose:"Got it",
   installedToast:"App installed ✓ Open it from your home screen",
@@ -2027,7 +2105,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v12 · Download + speed test + free call",
+  versionBadge:"Version v14 · NexLink",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -2040,7 +2118,7 @@ en:{
   sizeUnknown:"MP4 with sound",
   menuOpenLabel:"Open menu",
   menuCloseLabel:"Close menu",
-  menuTitle:"Menu",
+  menuTitle:"NexLink",
   catDownload:"Download system",
   catDownloadSub:"Download video, reels, photos, audio",
   catSpeed:"Speed test",
@@ -2104,7 +2182,7 @@ en:{
   callCopyShort:"Copy link",
   callCopied:"Call link copied ✓ Send it to the person you want to talk to",
   callCopyFail:"Copy failed — press and hold the link to copy it yourself",
-  callShareText:"Talk to me on a free call — just open this link:",
+  callShareText:"Talk to me on a free NexLink call — just open this link:",
   callMute:"Mute",
   callUnmute:"Unmute",
   callCameraOn:"Camera on",
@@ -2205,19 +2283,19 @@ en:{
   callS2p:"Tap “Copy link” or “Send link” and send it to the person you want to talk to. Switching to another app to send it will not lose the link — the same link will be here when you return.",
   callS3h:"Friends open it, the group call starts",
   callS3p:"When friends open the same link and join with audio or video, everyone talks in the same room (up to 6 people) — nobody needs an account.",
-  welcomeTagline:"Video downloads, a speed test and free calls — everything in one place, free, with no login.",
+  welcomeTagline:"Download, speed test and free calls — all in one link",
   welcomeStartSub:"Tap to begin",
-  welcomeScroll:"Scroll down to see all the features",
-  welcomeFeaturesTitle:"What this site can do",
-  welcomeFeaturesSub:"Every feature is described below — tap a feature's button and you will go straight to it.",
+  welcomeScroll:"See below",
+  welcomeFeaturesTitle:"What NexLink can do",
+  welcomeFeaturesSub:"Tap the one you want to use.",
   featDownloadTitle:"Download system",
-  featDownloadDesc:"Paste a link to a public video, reel, photo or audio post from YouTube, Facebook, TikTok, X or Instagram and download it. Every quality — 1080p, 720p, 480p, 360p — with sound, plus audio-only and photo options. Stop a running download anytime with the red Cancel button, and when one finishes you can download again without refreshing.",
+  featDownloadDesc:"Paste a link to download video, reels, photos and audio.",
   featDownloadBtn:"Start downloading",
   featSpeedTitle:"Speed test",
-  featSpeedDesc:"Measure your real internet speed — download speed, upload speed and ping. Watch the live Mbps change while the test runs, then see the full result together.",
+  featSpeedDesc:"Download, upload and ping — live in Mbps.",
   featSpeedBtn:"Run the speed test",
   featCallTitle:"Free call",
-  featCallDesc:"Create a unique link and give it to your friends — everyone joins the same free group audio/video room (up to 6 people), with no account needed. Everyone just needs internet (mobile data or Wi-Fi) switched on. Links are saved in history and can be labelled with names.",
+  featCallDesc:"One link for a free audio/video call with up to 6 people.",
   featCallBtn:"Make a free call",
   featInstallTitle:"Install it like an app",
   featInstallDesc:"Install this site on your phone's home screen like an app — it opens with one tap, no need to hunt for the link every time.",
@@ -2229,8 +2307,8 @@ en:{
   featDeviceDesc:"Small phone, big phone, tablet or computer — whichever device you open it on, every button and line of text fits properly, nothing cut off or jumbled.",
   featDeviceBtn:"Start Explore",
   menuHome:"Home — welcome page",
-  menuHomeSub:"See the feature details again",
-  welcomeFooter:"Download only for your own personal use, and respect the content creator's rights."
+  menuHomeSub:"Back to the welcome page",
+  welcomeFooter:"NexLink — download, speed test and free calls — all in one link. Download only for your own personal use, and respect the content creator's rights."
 }};
 function t(key, vars){
   var str = (STR[LANG] && STR[LANG][key]) || STR.bn[key] || key;
@@ -4367,7 +4445,6 @@ function enterApp(view){
   }catch(e){}
 }
 $("startExploreBtn").addEventListener("click", function(){ enterApp("download"); });
-$("startExploreBtn2").addEventListener("click", function(){ enterApp("download"); });
 Array.prototype.forEach.call(document.querySelectorAll("[data-enter]"),
   function(btn){
     btn.addEventListener("click", function(){
@@ -4377,9 +4454,6 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-enter]"),
 $("menuHome").addEventListener("click", showWelcome);
 $("welcomeLangBn").addEventListener("click", function(){ applyLang("bn", true); });
 $("welcomeLangEn").addEventListener("click", function(){ applyLang("en", true); });
-$("welcomeLangBtn").addEventListener("click", function(){
-  applyLang(LANG === "bn" ? "en" : "bn", true);
-});
 $("welcomeInstallBtn").addEventListener("click", function(){
   $("installBtn").click();
 });
@@ -6750,7 +6824,7 @@ function applyLang(lang, updateUrl){
     wBn.setAttribute("aria-pressed", LANG === "bn" ? "true" : "false");
     wEn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
   }
-  $("welcomeChips").setAttribute("aria-label", t("chipsLabel"));
+  if($("welcomeChips")) $("welcomeChips").setAttribute("aria-label", t("chipsLabel"));
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
     el.textContent = t(el.getAttribute("data-i18n"));
   });
@@ -6834,7 +6908,7 @@ window.addEventListener("appinstalled", function(){
 (function(){
   try{
     var manifest = {
-      name:"Social Media Downloader", short_name:"Downloader",
+      name:"NexLink", short_name:"NexLink",
       start_url:".", scope:".", display:"standalone",
       background_color:"#062e2b", theme_color:"#065f46",
       icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23059669'/%3E%3Cpath d='M256 96v208m0 0 88-88M256 304l-88-88M128 368h256v48H128z' stroke='white' stroke-width='48' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
