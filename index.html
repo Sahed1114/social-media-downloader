@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="7">
+<meta name="app-version" content="8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -366,7 +366,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     </div>
     <p class="tagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v7 · YouTube দ্রুত ডাউনলোড</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v8 · সব কোয়ালিটি ডাউনলোড</span></div>
   </div>
 </header>
 
@@ -462,7 +462,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 
 <script>
 "use strict";
-var APP_VERSION = 7;
+var APP_VERSION = 8;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -531,13 +531,14 @@ bn:{
   retryFreshLink:"আবার চেষ্টা করা হচ্ছে, নতুন লিংক আনা হচ্ছে…",
   saving:"সেভ হচ্ছে…",
   downloadingPct:"ডাউনলোড হচ্ছে… {pct}% ({got} / {total})",
+  downloadingPctSpeed:"ডাউনলোড হচ্ছে… {pct}% ({got} / {total}) · {speed}",
   downloadingGot:"ডাউনলোড হচ্ছে… {got} এসেছে",
   downloading:"ডাউনলোড হচ্ছে…",
   durationLabel:"দৈর্ঘ্য",
   viewsLabel:"{n} বার দেখা হয়েছে",
   readyTitle:"ডাউনলোডের জন্য প্রস্তুত",
   resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
-  ytNote:"বাটনে চাপ দিলেই শব্দসহ ডাউনলোড শুরু হবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। নেট মাঝপথে কেটে গেলেও ডাউনলোডটা যেখানে থেমেছিল সেখান থেকেই আবার শুরু হবে, গোড়া থেকে নয়। 360p সবচেয়ে তাড়াতাড়ি নামে; বড়/লম্বা ভিডিওতে 360p বা 480p-ই নিরাপদ। ডাউনলোড শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন। মূল ভিডিওতে যে কোয়ালিটি নেই, সেটা বেছে নিলে কাছাকাছি কোয়ালিটিই নামবে।",
+  ytNote:"সব কোয়ালিটিই শব্দসহ নামবে — 240p, 360p, 480p, 720p, 1080p। বাটনে চাপ দিলেই ডাউনলোড শুরু হবে, কতটুকু এসেছে আর গতি কত তা বাটনের নিচে দেখা যাবে। বড় কোয়ালিটির ফাইল বড়, তাই সময়ও বেশি লাগবে (সাইজটা বাটনেই লেখা আছে) — শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না। নেট মাঝপথে কেটে গেলে আবার চাপ দিলে যেখানে থেমেছিল সেখান থেকেই শুরু হবে, গোড়া থেকে নয়।",
   bestQualityMp4:"সেরা কোয়ালিটি · MP4",
   mp4Video:"MP4 ভিডিও",
   mp4Small:"MP4 ভিডিও · ছোট ফাইল",
@@ -589,12 +590,12 @@ bn:{
   audioM4a:"অডিও (M4A)",
   withSound:"শব্দসহ MP4",
   approxSize:"আনুমানিক {size}",
-  tooBigQuality:"এই কোয়ালিটির ফাইলটা অনেক বড় — কম কোয়ালিটি (480p/360p) বেছে নিন, ওটা ঠিকমতো নামবে",
+  tooBigQuality:"এই ফাইলটা অস্বাভাবিক বড় — ফোনে জায়গা আছে কিনা দেখে কম কোয়ালিটি বেছে নিন",
   xVideoLabel:"ভিডিও {res}",
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v7 · YouTube দ্রুত ডাউনলোড",
+  versionBadge:"সংস্করণ v8 · সব কোয়ালিটি ডাউনলোড",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   retryBtn:"আবার চেষ্টা করুন",
@@ -665,13 +666,14 @@ en:{
   retryFreshLink:"Trying again, fetching a fresh link…",
   saving:"Saving…",
   downloadingPct:"Downloading… {pct}% ({got} / {total})",
+  downloadingPctSpeed:"Downloading… {pct}% ({got} / {total}) · {speed}",
   downloadingGot:"Downloading… {got} received",
   downloading:"Downloading…",
   durationLabel:"Length",
   viewsLabel:"{n} views",
   readyTitle:"Ready to download",
   resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. Do not close the page until it finishes.",
-  ytNote:"Tap a button and the download with sound starts right away — the button shows how much has arrived. If the network drops midway, the download resumes from where it stopped, not from the beginning. 360p downloads fastest; for big/long videos 360p or 480p is safest. Keep this page open until the download finishes. Choosing a quality the original video does not have downloads the closest available quality.",
+  ytNote:"Every quality downloads with sound — 240p, 360p, 480p, 720p and 1080p. Tap a button and the download starts right away; the button shows how much has arrived and the speed. Higher qualities are bigger files, so they take longer (the size is written on each button) — keep this page open and do not switch to another app until it finishes. If the network drops midway, tap again and it resumes from where it stopped, not from the beginning.",
   bestQualityMp4:"Best quality · MP4",
   mp4Video:"MP4 video",
   mp4Small:"MP4 video · small file",
@@ -723,12 +725,12 @@ en:{
   audioM4a:"Audio (M4A)",
   withSound:"MP4 with sound",
   approxSize:"about {size}",
-  tooBigQuality:"This quality is a very large file — pick a lower quality (480p/360p), that will download properly",
+  tooBigQuality:"This file is unusually large — check your phone has space, or pick a lower quality",
   xVideoLabel:"Video {res}",
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v7 · Faster YouTube download",
+  versionBadge:"Version v8 · Every quality downloads",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   retryBtn:"Try again",
@@ -1001,7 +1003,11 @@ function triggerAnchor(url, filename, newTab){
 function saveBlob(blob, filename){
   var obj = URL.createObjectURL(blob);
   triggerAnchor(obj, filename, false);
-  setTimeout(function(){ URL.revokeObjectURL(obj); }, 120000);
+  /* A big file takes a while to copy into the Download folder;
+     revoking the URL too early can cancel that copy. */
+  var wait = Math.min(900000,
+    Math.max(120000, Math.round(blob.size / 1048576) * 2000));
+  setTimeout(function(){ URL.revokeObjectURL(obj); }, wait);
 }
 var lastFallbackFile = null;
 function hideFallback(){ $("fallback").hidden = true; }
@@ -1303,19 +1309,25 @@ function imagePreview(src, portrait){
    whole file through the wasm filesystem. On the user's phone the
    360p download died after 1-2 minutes, twice.
 
-   v7, VidMate-style instead:
-   - Video and audio stream in parallel, one connection each, with
-     live byte progress. If a connection drops or stalls (25 s with
-     no data), it resumes with a Range request from the exact byte
-     it reached — never from the start. A finished stream is kept
-     and reused on retry.
-   - No ffmpeg.wasm at all. Both streams are fragmented MP4, so they
-     are joined by box surgery only: one combined moov (two traks,
-     audio renumbered to track 2) plus the original moof/mdat
-     segments interleaved by decode time. The output Blob is built
-     from slices of the downloaded Blobs, so muxing copies almost
-     nothing and takes milliseconds. Verified with ffprobe and a
-     full ffmpeg decode of both test videos. */
+   v7 streamed video+audio in parallel, one connection each, and
+   held every byte in RAM as JS arrays. 360p then worked on the
+   user's phone, but no other quality did: 480p/720p/1080p files
+   (50-180 MB on his links) exhausted phone memory / the blob
+   save, and anything over a hard 150 MB cap was refused outright.
+
+   v8 keeps the light mux (no ffmpeg.wasm: one combined moov plus
+   the original moof/mdat segments interleaved by decode time,
+   output Blob built from slices) and replaces the transport:
+   - Each stream downloads as parallel 4 MB ranged chunks
+     (4 workers video, 2 audio), each chunk resuming from its
+     exact byte after a drop or stall.
+   - Bytes land in a temporary OPFS file on disk, not in RAM, so
+     file size no longer decides whether a quality works; Blob
+     parts are the fallback where OPFS is unavailable.
+   - Stream state is cached per video+itag for the session, so
+     re-tapping resumes and the audio is reused across qualities.
+   - No size cap below 2 GB; the object URL and temp file live
+     long enough for a big file to finish copying to Downloads. */
 var INVIDIOUS = "https://yt.chocolatemoo53.com";
 /* Call the companion host directly, NOT via INVIDIOUS + "/latest_version":
    that first 302 redirect carries no Access-Control-Allow-Origin header,
@@ -1327,101 +1339,321 @@ function companionUrl(id, itag){
   return COMPANION + "/companion/latest_version?id=" + encodeURIComponent(id) +
          "&itag=" + itag + "&local=true";
 }
-function newStreamState(total){
-  return {chunks:[], got:0, total:total || 0, finalUrl:"", blob:null};
+var YT_CHUNK_BYTES = 4 * 1024 * 1024;
+/* Per-video stream states, kept for the session so re-tapping a
+   quality (or picking another quality of the same video, which
+   reuses the already-downloaded audio) resumes instead of
+   starting from zero. */
+var ytStates = {};
+function newStreamState(total, key){
+  return {chunks:[], got:0, total:total || 0, finalUrl:"", blob:null,
+          key:key || "", storage:null, probe:null, done:false,
+          writeChain:Promise.resolve(), cleanupTimer:null};
+}
+function ytState(id, itag, size){
+  var key = id + "-" + itag;
+  var state = ytStates[key];
+  if(!state){ state = newStreamState(size, key); ytStates[key] = state; }
+  if(size && !state.total) state.total = size;
+  if(state.cleanupTimer){
+    clearTimeout(state.cleanupTimer); state.cleanupTimer = null;
+  }
+  return state;
 }
 function sleepMs(ms){
   return new Promise(function(r){ setTimeout(r, ms); });
 }
-/* Stream one companion file into a Blob, resuming after drops.
-   state survives across attempts, so a retry continues where the
-   previous try stopped instead of starting over. */
-async function downloadStream(state, url, mime, onProgress){
-  if(state.blob) return state.blob;
+/* Where the downloaded bytes live while downloading. Preferred:
+   a temporary file in the browser's private storage (OPFS), so a
+   100 MB+ video never sits in the phone's RAM — that is what
+   killed every quality above 360p in v7. Fallback: Blob parts,
+   which the browser can also spill to disk. The temp file is
+   deleted after the save, and stale ones on the next page load. */
+async function ensureStorage(state){
+  if(state.storage) return state.storage;
+  try{
+    if(!navigator.storage || !navigator.storage.getDirectory)
+      throw new Error("no-opfs");
+    var root = await navigator.storage.getDirectory();
+    var name = "yt-tmp-" +
+      (state.key || Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "") +
+      ".bin";
+    var handle = await root.getFileHandle(name, {create:true});
+    var writable = await handle.createWritable({keepExistingData:true});
+    state.storage = {kind:"opfs", root:root, name:name,
+                     handle:handle, writable:writable};
+  }catch(e){
+    state.storage = {kind:"mem"};
+  }
+  return state.storage;
+}
+function cleanupState(state){
+  if(state.cleanupTimer){
+    clearTimeout(state.cleanupTimer); state.cleanupTimer = null;
+  }
+  var storage = state.storage;
+  state.blob = null; state.done = false; state.got = 0;
+  state.chunks = []; state.storage = null; state.finalUrl = "";
+  if(state.key && ytStates[state.key] === state)
+    delete ytStates[state.key];
+  if(storage && storage.kind === "opfs"){
+    var close = storage.writable
+      ? storage.writable.close().catch(function(){})
+      : Promise.resolve();
+    close.then(function(){
+      return storage.root.removeEntry(storage.name);
+    }).catch(function(){});
+  }
+}
+function scheduleStateCleanup(state, delayMs){
+  if(state.cleanupTimer) clearTimeout(state.cleanupTimer);
+  state.cleanupTimer = setTimeout(function(){
+    cleanupState(state);
+  }, delayMs);
+}
+/* Delete temp files left by an earlier visit (partial downloads
+   whose resume map lived only in that visit's memory). */
+(function cleanStaleTemps(){
+  try{
+    if(!navigator.storage || !navigator.storage.getDirectory) return;
+    navigator.storage.getDirectory().then(async function(root){
+      var names = [];
+      for await (var entry of root.values()){
+        if(entry.kind === "file" && /^yt-tmp-.*\.bin$/.test(entry.name))
+          names.push(entry.name);
+      }
+      for(var i = 0; i < names.length; i++){
+        try{ await root.removeEntry(names[i]); }catch(e){}
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+/* One headers-only request through the companion: learns the exact
+   file size and the final proxied URL the ranged chunks will use
+   (so each chunk does not pay a fresh companion redirect). */
+function probeStream(state, url){
+  if(state.finalUrl && state.total) return Promise.resolve();
+  if(state.probe) return state.probe;
+  state.probe = (async function(){
+    var failures = 0;
+    while(true){
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 45000) : null;
+      try{
+        var resp = await fetch(url, {credentials:"omit",
+          signal: ctrl ? ctrl.signal : undefined});
+        if(timer) clearTimeout(timer);
+        if(!resp.ok){
+          var httpErr = new Error("http " + resp.status);
+          httpErr.status = resp.status;
+          throw httpErr;
+        }
+        var cl = Number(resp.headers.get("content-length")) || 0;
+        if(cl) state.total = cl;
+        if(resp.url) state.finalUrl = resp.url;
+        try{ if(resp.body) resp.body.cancel(); }catch(e){}
+        return;
+      }catch(err){
+        if(timer) clearTimeout(timer);
+        failures++;
+        if(err && err.status === 400) throw err;
+        if(failures >= 5) throw err;
+        await sleepMs(Math.min(1000 * failures, 4000));
+      }
+    }
+  })();
+  return state.probe.then(function(){ state.probe = null; },
+                          function(err){ state.probe = null; throw err; });
+}
+function planChunks(state){
+  var n = Math.ceil(state.total / YT_CHUNK_BYTES);
+  if(state.chunks.length === n &&
+     state.chunks[n - 1].end === state.total) return;
+  var old = state.chunks;
+  state.chunks = [];
+  state.got = 0;
+  for(var i = 0; i < n; i++){
+    var start = i * YT_CHUNK_BYTES;
+    var end = Math.min(state.total, start + YT_CHUNK_BYTES);
+    var prev = (old[i] && old[i].start === start && old[i].end === end)
+      ? old[i] : null;
+    var chunk = prev || {start:start, end:end, received:0, parts:[]};
+    state.chunks.push(chunk);
+    state.got += chunk.received;
+  }
+}
+/* Store one piece of a chunk at its exact file offset. OPFS writes
+   are serialised through a chain; each worker waits for its own
+   write, which also bounds how much sits in RAM. */
+function storePiece(state, chunk, offsetInChunk, bytes){
+  if(state.storage.kind === "opfs"){
+    var position = chunk.start + offsetInChunk;
+    var writable = state.storage.writable;
+    var write = state.writeChain.catch(function(){}).then(function(){
+      return writable.write({type:"write", position:position, data:bytes});
+    });
+    state.writeChain = write;
+    return write;
+  }
+  chunk.parts.push(new Blob([bytes]));
+  return Promise.resolve();
+}
+async function fetchChunk(state, url, chunk, onProgress, isStopped){
+  var chunkLen = chunk.end - chunk.start;
   var failures = 0;
-  while(true){
+  while(chunk.received < chunkLen){
+    if(isStopped()) throw new Error("stopped");
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var stallTimer = null;
     function armStall(){
       if(!ctrl) return;
       if(stallTimer) clearTimeout(stallTimer);
-      stallTimer = setTimeout(function(){ ctrl.abort(); }, 25000);
+      stallTimer = setTimeout(function(){ ctrl.abort(); }, 45000);
     }
+    var receivedAtStart = chunk.received;
     try{
-      var headers = {};
-      if(state.got > 0) headers["Range"] = "bytes=" + state.got + "-";
+      var start = chunk.start + chunk.received;
       armStall();
       var resp = await fetch(state.finalUrl || url, {
-        credentials:"omit", headers:headers,
+        credentials:"omit",
+        headers:{"Range":"bytes=" + start + "-" + (chunk.end - 1)},
         signal: ctrl ? ctrl.signal : undefined
       });
-      if(resp.url) state.finalUrl = resp.url;
-      if(resp.status === 416 && state.total && state.got >= state.total){
-        break;
+      if(resp.status === 403 || resp.status === 404){
+        /* Expired proxied link: refresh it, keep the bytes we have. */
+        state.finalUrl = "";
+        try{ if(resp.body) resp.body.cancel(); }catch(e){}
+        await probeStream(state, url);
+        throw new Error("link-refreshed");
       }
       if(!resp.ok){
         var httpErr = new Error("http " + resp.status);
         httpErr.status = resp.status;
         throw httpErr;
       }
-      var cr = resp.headers.get("content-range") || "";
-      var crm = cr.match(/bytes\s+(\d+)-(\d+)\/(\d+)/);
-      if(crm){
-        var rangeStart = Number(crm[1]);
-        state.total = Number(crm[3]) || state.total;
-        if(rangeStart !== state.got){
-          /* Server resumed from the wrong place: start this stream
-             clean rather than saving a corrupt file. */
-          state.chunks = []; state.got = 0; state.finalUrl = "";
-          throw new Error("range-mismatch");
-        }
-      } else if(state.got > 0 && resp.status === 200){
-        /* Range ignored, full file coming: take it from the top. */
-        state.chunks = []; state.got = 0;
-        state.total = Number(resp.headers.get("content-length")) || state.total;
-      } else {
-        var cl = Number(resp.headers.get("content-length")) || 0;
-        if(cl) state.total = state.got + cl;
-      }
+      /* 200 means the Range was ignored and the whole file is
+         coming: skip the bytes before this chunk, keep the rest. */
+      var skip = resp.status === 200 ? start : 0;
       if(!resp.body || !resp.body.getReader){
         var whole = new Uint8Array(await resp.arrayBuffer());
-        if(state.got === 0){ state.chunks = [whole]; state.got = whole.length; }
-        else { state.chunks.push(whole); state.got += whole.length; }
+        var piece = whole.subarray(skip,
+          skip + (chunkLen - chunk.received));
+        if(piece.length){
+          await storePiece(state, chunk, chunk.received, piece);
+          chunk.received += piece.length;
+          state.got += piece.length;
+          if(onProgress) onProgress(state.got, state.total);
+        }
       } else {
         var reader = resp.body.getReader();
-        while(true){
+        var pending = [], pendingLen = 0;
+        async function flush(){
+          if(!pendingLen) return;
+          var buf;
+          if(pending.length === 1) buf = pending[0];
+          else{
+            buf = new Uint8Array(pendingLen);
+            var at = 0;
+            pending.forEach(function(p){ buf.set(p, at); at += p.length; });
+          }
+          pending = []; pendingLen = 0;
+          await storePiece(state, chunk, chunk.received, buf);
+          chunk.received += buf.length;
+          state.got += buf.length;
+          if(onProgress) onProgress(state.got, state.total);
+        }
+        while(chunk.received + pendingLen < chunkLen){
           armStall();
           var step = await reader.read();
           if(step.done) break;
-          state.chunks.push(step.value);
-          state.got += step.value.length;
-          failures = 0;
-          if(onProgress) onProgress(state.got, state.total);
+          var data = step.value;
+          if(skip > 0){
+            if(data.length <= skip){ skip -= data.length; continue; }
+            data = data.subarray(skip); skip = 0;
+          }
+          var room = chunkLen - chunk.received - pendingLen;
+          if(data.length > room) data = data.subarray(0, room);
+          pending.push(data); pendingLen += data.length;
+          if(pendingLen >= 1048576) await flush();
         }
+        await flush();
+        try{ reader.cancel(); }catch(e){}
       }
       if(stallTimer) clearTimeout(stallTimer);
-      if(state.total && state.got < state.total)
-        throw new Error("incomplete " + state.got + "/" + state.total);
-      break;
+      if(chunk.received < chunkLen)
+        throw new Error("incomplete-chunk");
     }catch(err){
       if(stallTimer) clearTimeout(stallTimer);
-      failures++;
-      /* A 400 means this itag does not exist for the video; retrying
-         the same request will never help. */
       if(err && err.status === 400) throw err;
-      /* An expired googlevideo link answers 403/404: go back through
-         the companion for a fresh one, keeping the bytes we have. */
-      if(err && (err.status === 403 || err.status === 404))
-        state.finalUrl = "";
-      if(failures >= 10) throw err;
-      await sleepMs(Math.min(1000 * failures, 4000));
+      if(isStopped()) throw err;
+      /* Progress was made: this is a flaky network, not a dead
+         link, so it does not count towards giving up. */
+      if(chunk.received > receivedAtStart) failures = 0;
+      else failures++;
+      if(failures >= 12) throw err;
+      await sleepMs(Math.min(800 * Math.max(1, failures), 5000));
     }
   }
-  if(!state.got) throw new Error("empty-file");
-  state.blob = new Blob(state.chunks, {type:mime});
-  state.chunks = [];
-  if(onProgress) onProgress(state.got, state.total || state.got);
+}
+async function finalizeStream(state, mime){
+  if(state.storage.kind === "opfs"){
+    await state.writeChain;
+    await state.storage.writable.truncate(state.total);
+    await state.storage.writable.close();
+    state.storage.writable = null;
+    var file = await state.storage.handle.getFile();
+    if(file.size !== state.total)
+      throw new Error("incomplete " + file.size + "/" + state.total);
+    state.blob = file.slice(0, file.size, mime);
+  } else {
+    var parts = [];
+    state.chunks.forEach(function(chunk){
+      chunk.parts.forEach(function(p){ parts.push(p); });
+      chunk.parts = [];
+    });
+    state.blob = new Blob(parts, {type:mime});
+    if(state.blob.size !== state.total)
+      throw new Error("incomplete " + state.blob.size + "/" + state.total);
+  }
+  state.done = true;
   return state.blob;
+}
+/* Download one companion file in parallel ranged chunks into
+   disk-backed storage, resuming after drops. state survives across
+   attempts and taps, so a retry continues where it stopped.
+   v7 used one connection per stream and held every byte in RAM:
+   fine at 360p, fatal on a phone at 720p/1080p sizes. */
+async function downloadStream(state, url, mime, onProgress, workers){
+  if(state.blob) return state.blob;
+  await ensureStorage(state);
+  await probeStream(state, url);
+  if(!state.total) throw new Error("empty-file");
+  planChunks(state);
+  if(onProgress) onProgress(state.got, state.total);
+  var queue = state.chunks.filter(function(c){
+    return c.received < c.end - c.start;
+  });
+  var next = 0, firstErr = null;
+  function isStopped(){ return !!firstErr; }
+  async function worker(){
+    while(next < queue.length && !firstErr){
+      var chunk = queue[next++];
+      try{
+        await fetchChunk(state, url, chunk, onProgress, isStopped);
+      }catch(err){
+        if(!firstErr && !(err && err.message === "stopped"))
+          firstErr = err;
+      }
+    }
+  }
+  var count = Math.max(1, Math.min(workers || 4, queue.length || 1));
+  var running = [];
+  for(var i = 0; i < count; i++) running.push(worker());
+  await Promise.all(running);
+  if(firstErr) throw firstErr;
+  var blob = await finalizeStream(state, mime);
+  if(onProgress) onProgress(state.got, state.total);
+  return blob;
 }
 
 /* ----- Fragmented-MP4 box surgery (the light mux) ----- */
@@ -1599,8 +1831,9 @@ var YT_COBALT = ["https://rue-cobalt.xenon.zone",
                  "https://api.cobalt.liubquanti.click",
                  "https://cobaltapi.cjs.nz"];
 function ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state){
-  var filename = cleanName(title, "youtube-video") + ".mp4";
-  state = state || {v:newStreamState(videoSize), a:newStreamState(audioSize)};
+  var filename = cleanName(title, "youtube-video") + "-" + quality + "p.mp4";
+  state = state || {v:ytState(id, itag, videoSize),
+                    a:ytState(id, 140, audioSize)};
   function failFile(){
     return {url:companionUrl(id, itag), filename:filename, ext:".mp4",
       titleKey:"ytFailTitle", textKey:"ytFailText", openKey:"ytOpenSilent",
@@ -1616,32 +1849,47 @@ function ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state){
       .catch(function(err){ err.file = failFile(); throw err; });
   }
   var releaseWake = keepScreenAwake();
+  var startedAt = Date.now(), startedGot = state.v.got + state.a.got;
+  var lastShown = 0;
+  function progress(){
+    var now = Date.now();
+    if(now - lastShown < 250) return;
+    lastShown = now;
+    var got = state.v.got + state.a.got;
+    var tot = (state.v.total || videoSize || 0) +
+              (state.a.total || audioSize || 0);
+    if(tot > 0){
+      var pct = Math.min(100, Math.round(got / tot * 100));
+      var elapsed = (now - startedAt) / 1000;
+      var speed = elapsed > 2 ? (got - startedGot) / elapsed : 0;
+      if(speed > 0 && pct < 100){
+        setBtnProgress(btn, t("downloadingPctSpeed",
+          {pct:pct, got:fmtBytes(got) || "0 MB", total:fmtBytes(tot),
+           speed:fmtBytes(speed) + "/s"}), pct);
+      } else {
+        setBtnProgress(btn, t("downloadingPct",
+          {pct:pct, got:fmtBytes(got) || "0 MB", total:fmtBytes(tot)}), pct);
+      }
+    } else {
+      setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
+    }
+  }
   return attemptDownload(function(attempt){
-    if(attempt >= 2 || (attempt === 1 && state.muxFailed))
+    /* Cobalt only as a last resort when the companion delivered
+       nothing at all; with partial bytes, resuming beats it. */
+    if(attempt >= 2 && state.v.got === 0 && state.a.got === 0)
       return cobaltPath();
     var total = (state.v.total || videoSize || 0) +
                 (state.a.total || audioSize || 0);
-    if(total > 150 * 1024 * 1024){
+    if(total > 2 * 1024 * 1024 * 1024){
       var big = new Error("too-large"); big.code = "too-large";
       big.file = failFile();
       throw big;
     }
-    function progress(){
-      var got = state.v.got + state.a.got;
-      var tot = (state.v.total || videoSize || 0) +
-                (state.a.total || audioSize || 0);
-      if(tot > 0){
-        var pct = Math.min(100, Math.round(got / tot * 100));
-        setBtnProgress(btn, t("downloadingPct",
-          {pct:pct, got:fmtBytes(got), total:fmtBytes(tot)}), pct);
-      } else {
-        setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
-      }
-    }
     progress();
     return Promise.all([
-      downloadStream(state.v, companionUrl(id, itag), "video/mp4", progress),
-      downloadStream(state.a, companionUrl(id, 140), "audio/mp4", progress)
+      downloadStream(state.v, companionUrl(id, itag), "video/mp4", progress, 4),
+      downloadStream(state.a, companionUrl(id, 140), "audio/mp4", progress, 2)
     ]).then(function(blobs){
       return muxFmp4(blobs[0], blobs[1], btn);
     }).then(function(blob){
@@ -1651,12 +1899,18 @@ function ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state){
       err.file = failFile();
       throw err;
     });
-  }, btn, 3).then(function(){ releaseWake(); },
-                  function(){ releaseWake(); });
+  }, btn, 3).then(function(){
+    releaseWake();
+    if(state.v.done){
+      var wait = Math.min(900000, Math.max(180000,
+        Math.round((state.v.total || 0) / 1048576) * 2000)) + 60000;
+      scheduleStateCleanup(state.v, wait);
+    }
+  }, function(){ releaseWake(); });
 }
 function ytAudioDownload(btn, id, audioSize, title, state){
   var filename = cleanName(title, "youtube-audio");
-  state = state || {a:newStreamState(audioSize)};
+  state = state || {a:ytState(id, 140, audioSize)};
   function failFile(){
     return {url:companionUrl(id, 140), filename:filename + ".m4a", ext:".m4a",
       titleKey:"ytFailTitle", textKey:"ytAudioFailText",
@@ -1666,7 +1920,7 @@ function ytAudioDownload(btn, id, audioSize, title, state){
   }
   var releaseWake = keepScreenAwake();
   return attemptDownload(function(attempt){
-    if(attempt >= 2){
+    if(attempt >= 2 && state.a.got === 0){
       var clean = "https://www.youtube.com/watch?v=" + id;
       return cobalt(clean, "1080", "audio", 0, YT_COBALT.slice(0, 1), 15000,
                     {alwaysProxy:true})
@@ -1678,11 +1932,11 @@ function ytAudioDownload(btn, id, audioSize, title, state){
           if(tot > 0){
             var pct = Math.min(100, Math.round(got / tot * 100));
             setBtnProgress(btn, t("downloadingPct",
-              {pct:pct, got:fmtBytes(got), total:fmtBytes(tot)}), pct);
+              {pct:pct, got:fmtBytes(got) || "0 MB", total:fmtBytes(tot)}), pct);
           } else {
             setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
           }
-        })
+        }, 3)
       .then(function(blob){
         return {blob:blob, filename:filename + ".m4a", ext:".m4a"};
       })
@@ -1739,6 +1993,11 @@ function fetchYouTube(url){
       });
   }
   return Promise.all([oembed, invidious(0)]).then(function(){
+    if(!downloading){
+      Object.keys(ytStates).forEach(function(key){
+        if(key.indexOf(id + "-") !== 0) cleanupState(ytStates[key]);
+      });
+    }
     var isShort = /\/shorts\//.test(url);
     var preview = '<div class="preview' + (isShort ? " portrait" : "") + '">' +
       '<img class="main" src="' + thumbMax + '" alt="' + esc(t("thumbAlt")) + '" data-alt-key="thumbAlt" ' +
@@ -1756,7 +2015,16 @@ function fetchYouTube(url){
       {label:"1080p Full HD", quality:"1080", itags:["137","299"]},
       {label:"240p",          quality:"240",  itags:["133"]}
     ];
-    var opts = qualities.map(function(q, i){
+    /* When the format list is known, offer only qualities the
+       video actually has (a missing itag would just fail). When
+       it is unknown, offer all and let the download find out. */
+    var haveSizes = Object.keys(meta.sizes).length > 0;
+    var offered = qualities.filter(function(q){
+      return !haveSizes ||
+        q.itags.some(function(x){ return meta.sizes[x]; });
+    });
+    if(!offered.length) offered = qualities;
+    var opts = offered.map(function(q, i){
       var itag = q.itags.filter(function(x){ return meta.sizes[x]; })[0] || q.itags[0];
       var size = (meta.sizes[itag] || 0) + meta.audioSize;
       return {
