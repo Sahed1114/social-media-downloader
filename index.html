@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="11">
+<meta name="app-version" content="12">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -577,7 +577,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 .call-dot{width:11px;height:11px;border-radius:50%;background:#f59e0b;flex:0 0 11px}
 .call-dot.live{background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.3)}
 .call-status-text{flex:1;min-width:0;font-weight:700;font-size:15.5px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  line-height:1.4;overflow-wrap:anywhere}
 .call-timer{
   font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;
   background:rgba(255,255,255,.16);border-radius:999px;padding:3px 13px;
@@ -604,6 +604,183 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 .call-copy-btn{background:linear-gradient(150deg,#7c3aed,#2563eb);color:#fff}
 .call-share-btn{background:var(--brand-soft);color:var(--brand-d);border:2px solid var(--brand)!important}
 .call-link-actions button:active{transform:scale(.97)}
+.call-code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.call-code-label{font-weight:700;color:var(--muted);font-size:14.5px}
+.call-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;
+  letter-spacing:2px;background:var(--card);border:1.5px dashed #a78bfa;
+  border-radius:11px;padding:5px 16px}
+.call-delete-btn{
+  width:100%;min-height:56px;margin-top:11px;border-radius:13px;
+  border:2px solid var(--danger);background:var(--danger-bg);color:var(--danger);
+  font-weight:800;font-size:16.5px;display:flex;align-items:center;
+  justify-content:center;gap:9px;padding:8px 14px;line-height:1.35;
+}
+.call-delete-btn svg{width:20px;height:20px;stroke:currentColor;flex:0 0 20px}
+.call-delete-btn:active{transform:scale(.97)}
+.call-delete-btn.armed{background:linear-gradient(150deg,#ef4444,#dc2626);
+  border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(220,38,38,.4)}
+.call-resume-btn{margin-top:15px}
+.call-resume-btn[hidden]{display:none}
+.call-secondary-btn{
+  width:100%;min-height:56px;margin-top:11px;border-radius:13px;
+  border:2px solid #7c3aed;background:transparent;color:#7c3aed;
+  font-weight:800;font-size:16.5px;display:flex;align-items:center;
+  justify-content:center;gap:9px;padding:8px 14px;line-height:1.35;
+}
+@media (prefers-color-scheme:dark){.call-secondary-btn{color:#c4b5fd;border-color:#a78bfa}}
+.call-secondary-btn:active{transform:scale(.97)}
+.call-secondary-btn[hidden]{display:none}
+.call-retry-btn[hidden]{display:none}
+/* Group call grid: one tile per participant (local + remotes). */
+.call-stage{aspect-ratio:auto;max-height:none;width:100%;padding:0 0 14px}
+.call-topbar{position:relative;background:none;padding:13px 15px 4px}
+.call-count{
+  font-weight:800;font-size:14.5px;background:rgba(255,255,255,.16);
+  border-radius:999px;padding:3px 13px;white-space:nowrap;
+}
+.call-count[hidden]{display:none}
+.call-grid{
+  display:grid;grid-template-columns:1fr;gap:10px;padding:10px 12px 2px;
+}
+.call-grid.n2{grid-template-columns:1fr 1fr}
+.call-grid.n3,.call-grid.n4{grid-template-columns:1fr 1fr}
+.call-grid.n5,.call-grid.n6{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){
+  .call-grid.n5,.call-grid.n6{grid-template-columns:1fr 1fr}
+  .call-grid{gap:8px;padding:8px 9px 2px}
+}
+.call-tile{
+  position:relative;border-radius:15px;overflow:hidden;background:#16233d;
+  aspect-ratio:3/4;min-height:150px;
+}
+.call-grid.n1 .call-tile{aspect-ratio:4/3;max-height:460px}
+.call-tile video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.call-tile video.mirror{transform:scaleX(-1)}
+.tile-avatar{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:9px;
+  align-items:center;justify-content:center;color:#dbeafe;text-align:center;
+  padding:14px;background:radial-gradient(circle at 50% 34%,rgba(124,58,237,.5),transparent 64%),
+             linear-gradient(160deg,#1b2a4a,#111c33);
+}
+.tile-avatar[hidden]{display:none}
+.tile-avatar .ta-circle{
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);font-weight:800;font-size:26px;color:#fff;
+}
+.tile-avatar .ta-note{font-size:13px;color:#a5b8d8;font-weight:600;line-height:1.45}
+.tile-namebar{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;align-items:center;gap:7px;padding:20px 11px 9px;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(4,10,24,.78));
+  font-weight:700;font-size:14.5px;
+}
+.tile-namebar .tn-name{flex:1;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.tile-badge{
+  flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:999px;
+  padding:2px 9px;background:rgba(255,255,255,.2);
+}
+.tile-badge.muted{background:#dc2626}
+.call-placeholder{position:relative;inset:auto;background:none;padding:16px 20px 6px}
+.call-name-row{margin-top:16px}
+.call-name-row label{font-weight:700;font-size:15.5px;display:block;margin-bottom:8px}
+.call-name-input{
+  width:100%;min-height:52px;border:2px solid var(--line);border-radius:13px;
+  background:var(--card2);color:var(--ink);padding:0 14px;font-size:16px;outline:0;
+}
+.call-name-input:focus{border-color:#7c3aed}
+.call-name-prompt{
+  margin-top:16px;border:2px solid #7c3aed;border-radius:15px;
+  background:rgba(124,58,237,.08);padding:16px;
+}
+.call-name-prompt[hidden]{display:none}
+.call-name-prompt h3{margin:0;font-size:18.5px}
+.call-name-prompt p{margin:7px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.call-name-prompt .call-big-btn{margin-top:13px}
+.call-stage-name{margin-top:14px;display:flex;gap:9px;flex-wrap:wrap;align-items:end}
+.call-stage-name[hidden]{display:none}
+.call-stage-name .sn-field{flex:1 1 190px;min-width:0}
+.call-stage-name label{font-weight:700;font-size:14.5px;display:block;margin-bottom:7px}
+/* Call link history */
+.call-history{margin-top:24px;padding-top:19px;border-top:1.5px dashed var(--line)}
+.call-history-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.call-history-head h3{margin:0;flex:1;min-width:0;font-size:19px;
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
+.call-clear-all{
+  min-height:46px;padding:7px 15px;border-radius:11px;cursor:pointer;
+  border:2px solid var(--danger);background:var(--danger-bg);color:var(--danger);
+  font-weight:800;font-size:14.5px;
+}
+.call-clear-all.armed{background:linear-gradient(150deg,#ef4444,#dc2626);
+  border-color:transparent;color:#fff}
+.call-clear-all[hidden]{display:none}
+.call-history-note{margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+.call-history-note b{color:var(--ink)}
+.call-history-empty{margin:15px 0 2px;color:var(--muted);font-size:15px;
+  border:1.5px dashed var(--line);border-radius:13px;padding:15px;text-align:center}
+.hist-item{
+  margin-top:13px;border:2px solid var(--line);border-radius:16px;
+  background:var(--card2);overflow:hidden;
+}
+.hist-item.active{border-color:#7c3aed;background:rgba(124,58,237,.07)}
+.hist-main{
+  width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+  padding:15px 15px 12px;display:block;cursor:pointer;
+}
+.hist-main:active{background:rgba(124,58,237,.1)}
+.hist-main:disabled{cursor:default;opacity:.75}
+.hist-title-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.hist-title{font-weight:800;font-size:17.5px;flex:1;min-width:120px;
+  overflow-wrap:anywhere}
+.hist-chip{
+  font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 11px;
+  background:var(--brand-soft);color:var(--brand-d);white-space:nowrap;
+}
+.hist-chip.mode{background:rgba(124,58,237,.14);color:#7c3aed}
+@media (prefers-color-scheme:dark){.hist-chip.mode{color:#c4b5fd}}
+.hist-chip.live{background:#059669;color:#fff}
+.hist-chip.paused{background:var(--line);color:var(--muted)}
+.hist-meta{margin-top:6px;color:var(--muted);font-size:14px;line-height:1.55;
+  overflow-wrap:anywhere}
+.hist-connect{
+  margin-top:11px;min-height:52px;border-radius:12px;color:#fff;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:800;font-size:17px;padding:8px 14px;text-align:center;
+}
+.hist-item.active .hist-connect{background:linear-gradient(150deg,var(--brand),var(--brand-d))}
+.hist-connect svg{width:21px;height:21px;stroke:#fff;flex:0 0 21px}
+.hist-label-row{display:flex;gap:9px;padding:0 15px 12px;flex-wrap:wrap}
+.hist-label-input{
+  flex:1 1 180px;min-width:0;min-height:50px;border:1.5px solid var(--line);
+  border-radius:11px;background:var(--card);color:var(--ink);
+  padding:0 12px;font-size:15.5px;outline:0;
+}
+.hist-label-input:focus{border-color:#7c3aed}
+.hist-small-btn{
+  min-height:50px;padding:7px 15px;border-radius:11px;cursor:pointer;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-weight:800;font-size:15px;display:inline-flex;align-items:center;
+  justify-content:center;gap:7px;
+}
+.hist-small-btn svg{width:18px;height:18px;stroke:currentColor;flex:0 0 18px}
+.hist-small-btn:active{transform:scale(.97)}
+.hist-small-btn.save{border-color:#7c3aed;color:#7c3aed}
+@media (prefers-color-scheme:dark){.hist-small-btn.save{color:#c4b5fd}}
+.hist-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;
+  padding:0 15px 15px}
+.hist-actions .hist-small-btn{width:100%;padding:7px 8px}
+.hist-small-btn.danger{border-color:var(--danger);color:var(--danger);
+  background:var(--danger-bg)}
+.hist-small-btn.danger.armed{background:linear-gradient(150deg,#ef4444,#dc2626);
+  border-color:transparent;color:#fff}
+@media (max-width:400px){
+  .hist-actions{grid-template-columns:1fr 1fr}
+  .hist-actions .hist-small-btn.danger{grid-column:1/-1}
+  .call-tile{min-height:128px}
+}
 .call-controls{
   display:flex;justify-content:center;gap:clamp(8px,3.4vw,20px);
   margin-top:19px;flex-wrap:wrap;
@@ -879,7 +1056,7 @@ body:has(.download-bar.show) .toast{
         <span class="se-sub" data-i18n="welcomeStartSub">শুরু করতে চাপুন</span>
       </button>
       <div class="chips welcome-chips" id="welcomeChips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-      <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v11 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
+      <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v12 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
     </div>
     <a class="welcome-scroll" href="#welcomeFeatures">
       <span data-i18n="welcomeScroll">নিচে স্ক্রল করে সব ফিচার দেখুন</span>
@@ -912,7 +1089,7 @@ body:has(.download-bar.show) .toast{
       <div class="card feature-card">
         <div class="feature-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
         <h3 data-i18n="featCallTitle">ফ্রি কল</h3>
-        <p data-i18n="featCallDesc">একটা ইউনিক লিংক বানিয়ে যাকে দেবেন, সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে — কোনো অ্যাকাউন্ট লাগবে না। শুধু দুজনেরই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে।</p>
+        <p data-i18n="featCallDesc">একটা ইউনিক লিংক বানিয়ে যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন) — কোনো অ্যাকাউন্ট লাগবে না। সবারই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে। লিংকগুলো ইতিহাসে সেভ থাকে, নাম দিয়ে আলাদা করে রাখা যায়।</p>
         <button type="button" class="feature-btn violet" data-enter="call">
           <span data-i18n="featCallBtn">ফ্রি কল করুন</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -985,7 +1162,7 @@ body:has(.download-bar.show) .toast{
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v11 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v12 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল</span></div>
   </div>
 </header>
 
@@ -1125,10 +1302,26 @@ body:has(.download-bar.show) .toast{
  <div id="viewCall" class="view-hidden">
   <div class="card call-tool">
     <div class="call-head"><span class="step-no" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span> <span data-i18n="callTitle">ফ্রি কল — ইউনিক লিংক দিয়ে</span></div>
-    <p class="call-sub" data-i18n="callSub">একটা ইউনিক লিংক বানান, যাকে দেবেন সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে। কোনো অ্যাকাউন্ট লাগবে না।</p>
+    <p class="call-sub" data-i18n="callSub">একটা ইউনিক লিংক বানান — একই লিংক যাদের দেবেন, সবাই একই রুমে গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না।</p>
+
+    <div class="call-name-prompt" id="callNamePrompt" hidden role="alert">
+      <h3 data-i18n="callNamePromptTitle">আগে আপনার নাম লিখুন</h3>
+      <p data-i18n="callNamePromptSub">কলে বন্ধুরা এই নামটাই দেখবে। নাম লিখে নিচের বাটনে চাপুন, অথবা অতিথি হিসেবে চালিয়ে যান।</p>
+      <button type="button" class="call-big-btn" id="callNameContinueBtn">
+        <span data-i18n="callNameContinue">নাম দিয়ে এগিয়ে যান</span>
+      </button>
+      <button type="button" class="call-secondary-btn" id="callNameGuestBtn">
+        <span data-i18n="callContinueGuest">অতিথি হিসেবে চালিয়ে যান</span>
+      </button>
+    </div>
 
     <!-- Home: create a link / join with a received link -->
     <div id="callHome">
+      <div class="call-name-row">
+        <label for="callNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
+        <input class="call-name-input" id="callNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
+      </div>
+      <p class="call-sub" style="margin-top:16px;font-weight:800;color:var(--ink);font-size:17.5px" data-i18n="callOptionGenerate">১) লিংক Generate করুন</p>
       <div class="call-mode-row" role="group" aria-label="কলের ধরন">
         <button type="button" class="call-mode active" id="callModeVideo" aria-pressed="true">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
@@ -1146,20 +1339,24 @@ body:has(.download-bar.show) .toast{
         <span data-i18n="callCreate">নতুন কল লিংক বানান</span>
       </button>
       <div class="call-join-box">
-        <label for="callJoinInput" data-i18n="callJoinLabel">কেউ কল লিংক পাঠিয়েছে? এখানে পেস্ট করুন</label>
+        <label for="callJoinInput" data-i18n="callJoinLabel">২) লিংক Paste করুন — কেউ কল লিংক দিলে এখানে পেস্ট করুন</label>
         <div class="call-join-row">
           <div class="url-box">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-            <input id="callJoinInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/?room=…">
+            <input id="callJoinInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/?c=Ab3x9K অথবা শুধু কোড: Ab3x9K">
           </div>
-          <button type="button" class="call-join-go" id="callJoinGoBtn" data-i18n="callJoinGo">কলে যান</button>
+          <button type="button" class="call-join-go" id="callJoinGoBtn" data-i18n="callJoinGo">কলে যোগ দিন</button>
         </div>
       </div>
     </div>
 
     <!-- Guest: opened a ?room= link, choose how to join -->
     <div id="callJoin" class="view-hidden">
-      <p class="call-sub" style="margin-top:14px;font-weight:700;color:var(--ink);font-size:16.5px" data-i18n="callInvited">আপনাকে ফ্রি কলে ডাকা হয়েছে — কীভাবে যোগ দেবেন বেছে নিন:</p>
+      <p class="call-sub" id="callInvitedText" style="margin-top:14px;font-weight:700;color:var(--ink);font-size:16.5px" data-i18n="callInvited">আপনাকে ফ্রি গ্রুপ কলে ডাকা হয়েছে — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:</p>
+      <div class="call-name-row">
+        <label for="callJoinNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
+        <input class="call-name-input" id="callJoinNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
+      </div>
       <div class="call-join-btns">
         <button type="button" class="call-big-btn" id="callJoinVideoBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
@@ -1171,12 +1368,38 @@ body:has(.download-bar.show) .toast{
         </button>
       </div>
       <p class="call-note" data-i18n="callJoinNote">অডিও কলে ক্যামেরা লাগবে না, শুধু মাইকের অনুমতি চাইবে। ভিডিও কলে ক্যামেরা আর মাইক — দুটোরই অনুমতি চাইবে।</p>
+      <button type="button" class="call-big-btn call-retry-btn" id="callGuestRetryBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+        <span data-i18n="callRetry">আবার চেষ্টা করুন</span>
+      </button>
+      <button type="button" class="call-secondary-btn" id="callMakeOwnBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span data-i18n="callMakeOwn">নিজের নতুন কল লিংক বানান</span>
+      </button>
     </div>
 
     <!-- In-call stage -->
     <div id="callStageWrap" class="call-stage-wrap view-hidden">
       <div class="call-stage">
-        <video class="remote" id="callRemoteVideo" autoplay playsinline></video>
+        <div class="call-topbar">
+          <span class="call-dot" id="callDot" aria-hidden="true"></span>
+          <span class="call-status-text" id="callStatusText" aria-live="polite"></span>
+          <span class="call-count" id="callCount"></span>
+          <span class="call-timer" id="callTimer" hidden>00:00</span>
+        </div>
+        <div class="call-grid n1" id="callGrid">
+          <div class="call-tile" id="callLocalTile">
+            <video id="callLocalVideo" autoplay playsinline muted></video>
+            <div class="tile-avatar" id="callLocalAvatar" hidden>
+              <div class="ta-circle" id="callLocalInitial">?</div>
+              <div class="ta-note" id="callLocalAvatarNote"></div>
+            </div>
+            <div class="tile-namebar">
+              <span class="tn-name" id="callLocalName"></span>
+              <span class="tile-badge muted" id="callLocalMuteBadge" hidden></span>
+            </div>
+          </div>
+        </div>
         <div class="call-placeholder" id="callPlaceholder">
           <div class="call-avatar" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
@@ -1184,22 +1407,24 @@ body:has(.download-bar.show) .toast{
           <div class="cp-text" id="callPlaceholderText"></div>
           <div class="cp-sub" id="callPlaceholderSub"></div>
         </div>
-        <div class="call-topbar">
-          <span class="call-dot" id="callDot" aria-hidden="true"></span>
-          <span class="call-status-text" id="callStatusText" aria-live="polite"></span>
-          <span class="call-timer" id="callTimer" hidden>00:00</span>
-        </div>
-        <div class="call-pip" id="callPip">
-          <video id="callLocalVideo" autoplay playsinline muted></video>
-          <span class="pip-off" id="callPipOff" hidden data-i18n="callCameraOff">ক্যামেরা বন্ধ</span>
-        </div>
       </div>
+
+      <button type="button" class="call-big-btn call-resume-btn" id="callResumeBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        <span id="callResumeLabel">ক্যামেরা/মাইক চালু করে অপেক্ষা করুন</span>
+      </button>
 
       <div class="call-link-box" id="callLinkBox" hidden>
         <div class="call-link-label" data-i18n="callYourLink">আপনার কল লিংক — এটা যাকে দেবেন, সে খুললেই কলে যোগ দিতে পারবে:</div>
         <div class="call-link-row">
           <input id="callLinkInput" type="text" readonly>
         </div>
+        <div class="call-code-row">
+          <span class="call-code-label" data-i18n="callRoomCode">রুম কোড</span>
+          <strong class="call-code" id="callRoomCode"></strong>
+          <button type="button" class="hist-small-btn" id="callCopyCodeBtn" data-i18n="callCopyCode">কোড কপি করুন</button>
+        </div>
+        <p class="call-note" style="margin-top:8px" data-i18n="callCodeNote">বন্ধু চাইলে পুরো লিংকের বদলে শুধু এই ছোট কোডটা পেস্ট করেও কলে যোগ দিতে পারবে।</p>
         <div class="call-link-actions">
           <button type="button" class="call-copy-btn" id="callCopyBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1210,6 +1435,10 @@ body:has(.download-bar.show) .toast{
             <span data-i18n="callShareLink">লিংক পাঠান</span>
           </button>
         </div>
+        <button type="button" class="call-delete-btn" id="callDeleteBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 5v6m4-6v6"/></svg>
+          <span id="callDeleteLabel">লিংক ডিলিট করুন</span>
+        </button>
       </div>
 
       <div class="call-controls">
@@ -1231,22 +1460,41 @@ body:has(.download-bar.show) .toast{
         </button>
         <button type="button" class="call-ctl hangup" id="callHangupBtn">
           <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
-          <span data-i18n="callHangup">কল কাটুন</span>
+          <span id="callHangupLabel">কল কাটুন</span>
         </button>
       </div>
     </div>
 
+      <div class="call-stage-name" id="callStageName" hidden>
+        <div class="sn-field">
+          <label for="callStageNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
+          <input class="call-name-input" id="callStageNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
+        </div>
+        <button type="button" class="hist-small-btn save" id="callStageNameSave" data-i18n="callLabelSave">নাম সেভ করুন</button>
+      </div>
+
     <div class="error call-error" id="callError" role="alert"></div>
-    <div class="call-warn" data-i18n-html="callWarn"><b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একবারে একজনই যোগ দিতে পারবে।</div>
-    <p class="call-note" data-i18n-html="callNote"><b>ইন্টারনেট লাগবেই:</b> দুজনের ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি দুই ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।</p>
+    <div class="call-history" id="callHistory">
+      <div class="call-history-head">
+        <h3 data-i18n="callHistoryTitle">আমার কল লিংকসমূহ</h3>
+        <button type="button" class="call-clear-all" id="callClearAllBtn" hidden></button>
+      </div>
+      <p class="call-history-note" data-i18n-html="callHistoryNote"><b>একবারে একটা লিংকই চালু (অপেক্ষায়) থাকতে পারে।</b> অন্য লিংকে চাপ দিলে সেটা চালু হবে, আগেরটা থেমে যাবে — কিন্তু ইতিহাসে থাকবে, পরে আবার চাপ দিলেই চালু করা যাবে। নতুন লিংক বানালে পুরোনো লিংক মুছবে না।</p>
+      <button type="button" class="call-secondary-btn" id="callNewLinkBtn" hidden>
+        <span data-i18n="callNewLinkAnother">আরেকটা নতুন লিংক বানান (আগেরটা ইতিহাসে থাকবে)</span>
+      </button>
+      <div id="callHistoryList"></div>
+    </div>
+    <div class="call-warn" data-i18n-html="callWarn"><b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একই লিংকে সর্বোচ্চ ৬ জন একই রুমে যোগ দিতে পারবে। ডিলিট করলে রুমটা সবার জন্য বন্ধ হয়ে যাবে। শেষ হলে “লিংক ডিলিট করুন” চেপে মুছে দিন, তাহলে ওই লিংকে আর কেউ ঢুকতে পারবে না।</div>
+    <p class="call-note" data-i18n-html="callNote"><b>ইন্টারনেট লাগবেই:</b> সবার ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি সবার ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।</p>
   </div>
 
   <section class="block">
     <h2 data-i18n="callHowTitle">কীভাবে কল করবেন</h2>
     <div class="steps">
       <div class="card step"><div class="num" data-num="1">১</div><h3 data-i18n="callS1h">লিংক বানান</h3><p data-i18n="callS1p">ভিডিও না অডিও কল — বেছে নিয়ে “নতুন কল লিংক বানান” চাপুন। ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন।</p></div>
-      <div class="card step"><div class="num" data-num="2">২</div><h3 data-i18n="callS2h">লিংকটা পাঠান</h3><p data-i18n="callS2p">“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। এই পেজটা খোলা রাখুন।</p></div>
-      <div class="card step"><div class="num" data-num="3">৩</div><h3 data-i18n="callS3h">সে খুললেই কল শুরু</h3><p data-i18n="callS3p">অপরজন লিংকটা খুলে অডিও বা ভিডিও কলে যোগ দিলেই কথা শুরু হয়ে যাবে — তার কোনো অ্যাকাউন্ট লাগবে না।</p></div>
+      <div class="card step"><div class="num" data-num="2">২</div><h3 data-i18n="callS2h">লিংকটা পাঠান</h3><p data-i18n="callS2p">“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। অন্য অ্যাপে গিয়ে পাঠালেও লিংকটা হারাবে না — ফিরে এলে একই লিংকই পাবেন।</p></div>
+      <div class="card step"><div class="num" data-num="3">৩</div><h3 data-i18n="callS3h">বন্ধুরা খুললেই গ্রুপ কল শুরু</h3><p data-i18n="callS3p">বন্ধুরা একই লিংক খুলে অডিও বা ভিডিও কলে যোগ দিলেই সবাই একই রুমে কথা বলতে পারবে (সর্বোচ্চ ৬ জন) — কারো কোনো অ্যাকাউন্ট লাগবে না।</p></div>
     </div>
   </section>
  </div><!-- /viewCall -->
@@ -1292,7 +1540,7 @@ body:has(.download-bar.show) .toast{
     <span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
     <span class="mi-text">
       <span class="mi-title" data-i18n="catCall">ফ্রি কল</span>
-      <span class="mi-sub" data-i18n="catCallSub">ইউনিক লিংক দিয়ে অডিও · ভিডিও কল</span>
+      <span class="mi-sub" data-i18n="catCallSub">ইউনিক লিংকে গ্রুপ অডিও · ভিডিও কল (সর্বোচ্চ ৬ জন)</span>
     </span>
     <span class="mi-check" aria-hidden="true">✓</span>
   </button>
@@ -1316,7 +1564,7 @@ body:has(.download-bar.show) .toast{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 11;
+var APP_VERSION = 12;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -1449,7 +1697,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v11 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল",
+  versionBadge:"সংস্করণ v12 · ডাউনলোড + স্পিড টেস্ট + ফ্রি কল",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -1468,7 +1716,7 @@ bn:{
   catSpeed:"স্পিড টেস্ট",
   catSpeedSub:"ডাউনলোড · আপলোড · পিং, লাইভ",
   catCall:"ফ্রি কল",
-  catCallSub:"ইউনিক লিংক দিয়ে অডিও · ভিডিও কল",
+  catCallSub:"ইউনিক লিংকে গ্রুপ অডিও · ভিডিও কল (সর্বোচ্চ ৬ জন)",
   cancelBtn:"✕ বাতিল করুন",
   cancellingBtn:"বাতিল হচ্ছে…",
   downloadRunning:"ডাউনলোড চলছে · {label}",
@@ -1504,22 +1752,23 @@ bn:{
   speedHowUpload:"<b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।",
   speedHowPing:"<b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।",
   callH1:"ফ্রি কল",
-  callTagline:"ইউনিক লিংক বানিয়ে যাকে দেবেন, সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে। কোনো অ্যাকাউন্ট লাগবে না — শুধু দুজনেরই ইন্টারনেট (ডেটা বা Wi-Fi) চালু থাকতে হবে।",
+  callTagline:"আগে আপনার নাম লিখুন, তারপর ইউনিক লিংক Generate করুন — একই লিংক যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না — সবারই ইন্টারনেট (ডেটা বা Wi-Fi) চালু থাকতে হবে।",
   callTitle:"ফ্রি কল — ইউনিক লিংক দিয়ে",
-  callSub:"একটা ইউনিক লিংক বানান, যাকে দেবেন সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে। কোনো অ্যাকাউন্ট লাগবে না।",
+  callSub:"একটা ইউনিক লিংক বানান — একই লিংক যাদের দেবেন, সবাই একই রুমে গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না।",
   callVideo:"ভিডিও কল",
   callVideoSub:"ক্যামেরা + মাইক লাগবে",
   callAudio:"অডিও কল",
   callAudioSub:"শুধু মাইক, ক্যামেরা লাগবে না",
+  callOptionGenerate:"১) লিংক Generate করুন",
   callCreate:"নতুন কল লিংক বানান",
   callCreating:"লিংক বানানো হচ্ছে…",
-  callJoinLabel:"কেউ কল লিংক পাঠিয়েছে? এখানে পেস্ট করুন",
-  callJoinGo:"কলে যান",
-  callInvited:"আপনাকে ফ্রি কলে ডাকা হয়েছে — কীভাবে যোগ দেবেন বেছে নিন:",
+  callJoinLabel:"২) লিংক Paste করুন — কেউ কল লিংক দিলে এখানে পেস্ট করুন",
+  callJoinGo:"কলে যোগ দিন",
+  callInvited:"আপনাকে ফ্রি গ্রুপ কলে ডাকা হয়েছে — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:",
   callJoinVideo:"ভিডিও কলে যোগ দিন",
   callJoinAudio:"অডিও কলে যোগ দিন",
   callJoinNote:"অডিও কলে ক্যামেরা লাগবে না, শুধু মাইকের অনুমতি চাইবে। ভিডিও কলে ক্যামেরা আর মাইক — দুটোরই অনুমতি চাইবে।",
-  callYourLink:"আপনার কল লিংক — এটা যাকে দেবেন, সে খুললেই কলে যোগ দিতে পারবে:",
+  callYourLink:"আপনার কল লিংক — এই একই লিংক যাদের দেবেন, সবাই একই রুমে যোগ দেবে (সর্বোচ্চ ৬ জন):",
   callCopyLink:"লিংক কপি করুন",
   callShareLink:"লিংক পাঠান",
   callCopyShort:"লিংক কপি",
@@ -1533,8 +1782,70 @@ bn:{
   callCameraOff:"ক্যামেরা বন্ধ",
   callSwitchCam:"ক্যামেরা বদলান",
   callHangup:"কল কাটুন",
-  callWaiting:"অপেক্ষা করা হচ্ছে…",
-  callWaitingSub:"লিংকটা যাকে দিয়েছেন, সে খুলে যোগ দিলেই কল শুরু হয়ে যাবে। এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না।",
+  callStopWaiting:"অপেক্ষা বন্ধ করুন",
+  callDelete:"লিংক ডিলিট করুন",
+  callDeleteConfirm:"সত্যিই ডিলিট করবেন? আবার চাপুন — এই লিংকে আর কেউ ঢুকতে পারবে না",
+  callDeleted:"লিংক ডিলিট হয়ে গেছে ✓ ওই লিংকে আর কেউ ঢুকতে পারবে না। দরকার হলে নিচে নতুন লিংক বানান",
+  callResumeVideo:"ক্যামেরা/মাইক চালু করে অপেক্ষা করুন",
+  callResumeAudio:"মাইক চালু করে অপেক্ষা করুন",
+  callPaused:"অপেক্ষা থেমে আছে — নিচের বাটনে চাপুন",
+  callPausedSubVideo:"আপনার লিংকটা ঠিক আছে, একই লিংকই থাকবে। ক্যামেরা/মাইক চালু করলেই অপরজন এই লিংকে যোগ দিতে পারবে।",
+  callPausedSubAudio:"আপনার লিংকটা ঠিক আছে, একই লিংকই থাকবে। মাইক চালু করলেই অপরজন এই লিংকে যোগ দিতে পারবে।",
+  callReconnecting:"সংযোগ আবার তৈরি হচ্ছে…",
+  callReconnectingSub:"নেট/সার্ভারের সংযোগ ছিন্ন হয়েছে, নিজে থেকেই আবার জোড়া লাগানো হচ্ছে। লিংকটা একই থাকবে, হারাবে না। অন্য ট্যাবে এই লিংক খোলা থাকলে সেই ট্যাবটা বন্ধ করুন।",
+  callRestored:"আপনার আগের কল লিংকটাই ফিরিয়ে আনা হয়েছে ✓ একই লিংক — ডিলিট না করা পর্যন্ত থাকবে",
+  callOwnLink:"এটা আপনার নিজের লিংক ✓ আপনি অপেক্ষা করছেন — অপরজন যোগ দিলেই কল শুরু হবে",
+  callRetry:"আবার চেষ্টা করুন",
+  callMakeOwn:"নিজের নতুন কল লিংক বানান",
+  callHistoryTitle:"আমার কল লিংকসমূহ",
+  callHistoryNote:"<b>একবারে একটা লিংকই চালু (অপেক্ষায়) থাকতে পারে।</b> অন্য লিংকে চাপ দিলে সেটা চালু হবে, আগেরটা থেমে যাবে — কিন্তু ইতিহাসে থাকবে, পরে আবার চাপ দিলেই চালু করা যাবে। নতুন লিংক বানালে পুরোনো লিংক মুছবে না।",
+  callHistoryEmpty:"এখনো কোনো কল লিংক বানানো হয়নি। উপরে “নতুন কল লিংক বানান” চাপলেই লিংকটা এখানে সেভ হয়ে থাকবে।",
+  callHistoryActive:"● এখন চালু আছে",
+  callHistoryActivePaused:"● চালু আছে — ক্যামেরা/মাইক চালু করা বাকি",
+  callHistoryPaused:"থেমে আছে",
+  callConnect:"কানেক্ট করুন",
+  callConnectActive:"এখন এই লিংকেই অপেক্ষা করছেন",
+  callHistoryUntitled:"কল লিংক",
+  callHistoryMade:"বানানো হয়েছে: {when}",
+  callLabelPlaceholder:"কার জন্য? নাম লিখুন (যেমন: বন্ধুর নাম)",
+  callLabelSave:"নাম সেভ করুন",
+  callLabelSaved:"নাম সেভ হয়েছে ✓",
+  callHistCopy:"কপি",
+  callHistShare:"পাঠান",
+  callHistDelete:"ডিলিট করুন",
+  callHistDeleteConfirm:"সত্যিই ডিলিট? আবার চাপুন",
+  callHistDeleted:"লিংকটা ইতিহাস থেকে ডিলিট হয়ে গেছে ✓",
+  callClearAll:"সব ইতিহাস মুছুন",
+  callClearAllConfirm:"সত্যিই সব মুছবেন? চালু লিংকটাও ডিলিট হবে — আবার চাপুন",
+  callClearAllDone:"সব কল লিংকের ইতিহাস মুছে ফেলা হয়েছে ✓",
+  callNewLinkAnother:"আরেকটা নতুন লিংক বানান (আগেরটা ইতিহাসে থাকবে)",
+  callHistorySwitched:"আগের লিংকটা থেমে গেছে, ইতিহাসে আছে — পরে আবার চালু করা যাবে। এখন এই লিংকটাই চালু — একবারে একটা লিংকই চালু থাকতে পারে।",
+  callHistoryConnecting:"এই লিংকটাই চালু করা হচ্ছে — বন্ধুরা এই লিংক খুললেই একই রুমে যোগ দেবে।",
+  callHistoryPausedNew:"আগের লিংকটা থেমে গেছে, ইতিহাসে আছে — পরে আবার চালু করা যাবে। এখন নতুন লিংক বানান।",
+  callHistoryConnectedWarn:"কল চলছে — আগে কল কেটে তারপর অন্য লিংক চালু করুন। একবারে একটা লিংকই চালু থাকতে পারে, বাকিগুলো ইতিহাসে থাকবে।",
+  callNamePromptTitle:"আগে আপনার নাম লিখুন",
+  callNamePromptSub:"কলে বন্ধুরা এই নামটাই দেখবে। নাম লিখে নিচের বাটনে চাপুন, অথবা অতিথি হিসেবে চালিয়ে যান।",
+  callNameContinue:"নাম দিয়ে এগিয়ে যান",
+  callContinueGuest:"অতিথি হিসেবে চালিয়ে যান",
+  callInvitedBy:"{name} আপনাকে কলে ডেকেছেন — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:",
+  callRoomCode:"রুম কোড",
+  callCopyCode:"কোড কপি করুন",
+  callCodeCopied:"রুম কোড কপি হয়েছে ✓ বন্ধুকে পাঠিয়ে দিন",
+  callCodeNote:"বন্ধু চাইলে পুরো লিংকের বদলে শুধু এই ছোট কোডটা পেস্ট করেও কলে যোগ দিতে পারবে।",
+  callNameLabel:"আপনার নাম — কলে সবাই এই নাম দেখবে",
+  callNamePlaceholder:"আপনার নাম লিখুন",
+  callYou:"আপনি",
+  callHostLabel:"হোস্ট",
+  callGuestLabel:"অতিথি",
+  callMutedBadge:"মিউট",
+  callParticipantCount:"{n} জন",
+  callRoomFull:"এই রুমটা ভর্তি হয়ে গেছে — এক রুমে সর্বোচ্চ ৬ জন থাকতে পারে। কেউ বের হলে আবার চেষ্টা করুন।",
+  callRoomEnded:"রুমটা বন্ধ হয়ে গেছে — যিনি লিংক বানিয়েছিলেন তিনি কল শেষ করেছেন বা লিংক ডিলিট করেছেন। তিনি আবার চালু করলে এই লিংকেই আবার চেষ্টা করুন।",
+  callSomeoneJoined:"{name} কলে যোগ দিয়েছেন ✓",
+  callSomeoneLeft:"{name} কল থেকে চলে গেছেন",
+  callGroupWaitingSub:"এই একই লিংক যাদের দেবেন, সবাই একই রুমে যোগ দেবে — সর্বোচ্চ ৬ জন। লিংকটা পাঠাতে অন্য অ্যাপে গেলেও সমস্যা নেই — ফিরে এলে এই একই লিংক আর অপেক্ষার স্ক্রিনই থাকবে। “লিংক ডিলিট করুন” না চাপা পর্যন্ত লিংকটা মুছবে না।",
+  callWaiting:"Waiting... বন্ধুরা যোগ দেওয়ার অপেক্ষায়",
+  callWaitingSub:"লিংকটা যাকে দিয়েছেন, সে খুলে যোগ দিলেই কল শুরু হয়ে যাবে। লিংকটা পাঠাতে অন্য অ্যাপে গেলেও সমস্যা নেই — ফিরে এলে এই একই লিংকই থাকবে। “লিংক ডিলিট করুন” না চাপা পর্যন্ত লিংকটা মুছবে না।",
   callConnecting:"সংযোগ হচ্ছে…",
   callConnectingSub:"একটু অপেক্ষা করুন, অপরজনের সঙ্গে সংযোগ তৈরি হচ্ছে।",
   callConnected:"কল চলছে",
@@ -1543,27 +1854,27 @@ bn:{
   callRemoteAudioSub:"তার ক্যামেরা বন্ধ, শুধু কথা শোনা যাবে।",
   callRemoteCamOff:"অপরজনের ক্যামেরা বন্ধ",
   callEnded:"কল শেষ হয়েছে",
-  callYouHungUp:"আপনি কল কেটে দিয়েছেন। আবার কল করতে নতুন লিংক বানান।",
-  callRemoteLeft:"অপরজন কল ছেড়ে গেছেন। আবার কল করতে নতুন লিংক বানান।",
-  callBusy:"এই কলে এখন অন্য একজন কথা বলছেন — একবারে একজনই যোগ দিতে পারে। একটু পরে আবার চেষ্টা করুন।",
-  callHostNotReady:"অপরজন এখনো কল চালু করেননি, অথবা লিংকটা ভুল/পুরোনো। যিনি লিংক পাঠিয়েছেন তাকে পেজটা খোলা রাখতে বলুন, তারপর আবার চেষ্টা করুন।",
+  callYouHungUp:"আপনি কল কেটে দিয়েছেন। লিংকটা ইতিহাসে আছে — আবার চাপ দিলেই একই লিংক চালু হবে, অথবা নতুন লিংক বানান।",
+  callRemoteLeft:"সবাই কল ছেড়ে গেছেন। লিংকটা ইতিহাসে আছে — আবার চাপ দিলেই একই লিংক চালু হবে, অথবা নতুন লিংক বানান।",
+  callBusy:"এই রুমে এখন যোগ দেওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+  callHostNotReady:"অপরজন এখনো অপেক্ষায় নেই, অথবা লিংকটা ডিলিট হয়ে গেছে/ভুল। যিনি লিংক পাঠিয়েছেন তাকে লিংকটা খুলে অপেক্ষা করতে বলুন, তারপর নিচের “আবার চেষ্টা করুন” বাটনে চাপুন।",
   callPermissionVideo:"ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি। ব্রাউজার অনুমতি চাইলে Allow দিন; আগে Block করে থাকলে অ্যাড্রেস বারের পাশের আইকন থেকে ক্যামেরা আর মাইক Allow করে আবার চেষ্টা করুন।",
   callPermissionAudio:"মাইকের অনুমতি পাওয়া যায়নি। ব্রাউজার অনুমতি চাইলে Allow দিন; আগে Block করে থাকলে অ্যাড্রেস বারের পাশের আইকন থেকে মাইক Allow করে আবার চেষ্টা করুন।",
   callNoDevice:"এই ডিভাইসে ক্যামেরা/মাইক পাওয়া যায়নি, অথবা অন্য অ্যাপ সেটা ব্যবহার করছে। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।",
   callNetError:"কলের সার্ভারে সংযোগ করা যায়নি। ইন্টারনেট (ডেটা বা Wi-Fi) চালু আছে কিনা দেখে আবার চেষ্টা করুন।",
-  callBadLink:"এই লিংকটা বোঝা যায়নি। পুরো কল লিংকটা পেস্ট করুন — লিংকের শেষে ?room= থাকবে।",
+  callBadLink:"এই লিংকটা ঠিক নেই। পুরো কল লিংকটা পেস্ট করুন (শেষে ?c= থাকবে), অথবা শুধু ছোট রুম কোডটা পেস্ট করুন — তারপর “কলে যোগ দিন” চাপুন।",
   callLibFail:"কলের সিস্টেমটা লোড হয়নি। ইন্টারনেট চালু করে পেজটা রিফ্রেশ দিয়ে আবার চেষ্টা করুন।",
   callCamSwitchFail:"ক্যামেরা বদলানো যায়নি — এই ডিভাইসে হয়তো একটাই ক্যামেরা আছে।",
   callCamOnFail:"ক্যামেরা চালু করা যায়নি। অনুমতি Allow করে আবার চেষ্টা করুন।",
-  callWarn:"<b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একবারে একজনই যোগ দিতে পারবে।",
-  callNote:"<b>ইন্টারনেট লাগবেই:</b> দুজনের ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি দুই ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।",
+  callWarn:"<b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একই লিংকে সর্বোচ্চ ৬ জন একই রুমে যোগ দিতে পারবে। ডিলিট করলে রুমটা সবার জন্য বন্ধ হয়ে যাবে। শেষ হলে “লিংক ডিলিট করুন” চেপে মুছে দিন, তাহলে ওই লিংকে আর কেউ ঢুকতে পারবে না।",
+  callNote:"<b>ইন্টারনেট লাগবেই:</b> সবার ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি সবার ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।",
   callHowTitle:"কীভাবে কল করবেন",
   callS1h:"লিংক বানান",
   callS1p:"ভিডিও না অডিও কল — বেছে নিয়ে “নতুন কল লিংক বানান” চাপুন। ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন।",
   callS2h:"লিংকটা পাঠান",
-  callS2p:"“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। এই পেজটা খোলা রাখুন।",
-  callS3h:"সে খুললেই কল শুরু",
-  callS3p:"অপরজন লিংকটা খুলে অডিও বা ভিডিও কলে যোগ দিলেই কথা শুরু হয়ে যাবে — তার কোনো অ্যাকাউন্ট লাগবে না।",
+  callS2p:"“লিংক কপি করুন” বা “লিংক পাঠান” চেপে যার সঙ্গে কথা বলবেন তাকে লিংকটা পাঠান। অন্য অ্যাপে গিয়ে পাঠালেও লিংকটা হারাবে না — ফিরে এলে একই লিংকই পাবেন।",
+  callS3h:"বন্ধুরা খুললেই গ্রুপ কল শুরু",
+  callS3p:"বন্ধুরা একই লিংক খুলে অডিও বা ভিডিও কলে যোগ দিলেই সবাই একই রুমে কথা বলতে পারবে (সর্বোচ্চ ৬ জন) — কারো কোনো অ্যাকাউন্ট লাগবে না।",
   welcomeTagline:"ভিডিও ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক জায়গায়, ফ্রি-তে, লগইন ছাড়াই।",
   welcomeStartSub:"শুরু করতে চাপুন",
   welcomeScroll:"নিচে স্ক্রল করে সব ফিচার দেখুন",
@@ -1576,7 +1887,7 @@ bn:{
   featSpeedDesc:"আপনার ইন্টারনেটের আসল গতি মাপুন — ডাউনলোড গতি, আপলোড গতি আর পিং। টেস্ট চলার সময়ই লাইভ Mbps বদলাতে দেখা যাবে, শেষে পুরো ফলাফল একসঙ্গে পাবেন।",
   featSpeedBtn:"স্পিড টেস্ট করুন",
   featCallTitle:"ফ্রি কল",
-  featCallDesc:"একটা ইউনিক লিংক বানিয়ে যাকে দেবেন, সে লিংকটা খুললেই আপনার সঙ্গে ফ্রি-তে অডিও বা ভিডিও কলে কথা বলতে পারবে — কোনো অ্যাকাউন্ট লাগবে না। শুধু দুজনেরই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে।",
+  featCallDesc:"একটা ইউনিক লিংক বানিয়ে যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন) — কোনো অ্যাকাউন্ট লাগবে না। সবারই ইন্টারনেট (মোবাইল ডেটা বা Wi-Fi) চালু থাকতে হবে। লিংকগুলো ইতিহাসে সেভ থাকে, নাম দিয়ে আলাদা করে রাখা যায়।",
   featCallBtn:"ফ্রি কল করুন",
   featInstallTitle:"অ্যাপের মতো ইনস্টল করুন",
   featInstallDesc:"সাইটটা ফোনের হোম স্ক্রিনে অ্যাপের মতো ইনস্টল করে রাখুন — এক চাপেই খুলবে, বারবার লিংক খুঁজতে হবে না।",
@@ -1716,7 +2027,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v11 · Download + speed test + free call",
+  versionBadge:"Version v12 · Download + speed test + free call",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -1735,7 +2046,7 @@ en:{
   catSpeed:"Speed test",
   catSpeedSub:"Download · upload · ping, live",
   catCall:"Free call",
-  catCallSub:"Audio · video call with a unique link",
+  catCallSub:"Group audio · video call with a unique link (up to 6)",
   cancelBtn:"✕ Cancel",
   cancellingBtn:"Cancelling…",
   downloadRunning:"Downloading · {label}",
@@ -1771,22 +2082,23 @@ en:{
   speedHowUpload:"<b>Upload speed</b> — how fast you can post photos/videos and send files.",
   speedHowPing:"<b>Ping</b> — how quickly the server responds. Lower ms is better; low ping matters for games and video calls.",
   callH1:"Free Call",
-  callTagline:"Make a unique link and give it to someone — they open it and can talk to you free on an audio or video call. No account needed — both of you just need internet (mobile data or Wi-Fi) switched on.",
+  callTagline:"Write your name first, then generate a unique link — everyone you give the same link to joins the same free group audio/video room (up to 6 people). No account needed — everyone just needs internet (mobile data or Wi-Fi) switched on.",
   callTitle:"Free call — with a unique link",
-  callSub:"Make a unique link, give it to someone, and when they open it they can talk to you free on an audio or video call. No account needed.",
+  callSub:"Create a unique link — everyone you give the same link to joins the same group audio/video room (up to 6 people). No account needed.",
   callVideo:"Video call",
   callVideoSub:"Needs camera + microphone",
   callAudio:"Audio call",
   callAudioSub:"Microphone only, no camera",
+  callOptionGenerate:"1) Generate a link",
   callCreate:"Create a new call link",
   callCreating:"Creating your link…",
-  callJoinLabel:"Did someone send you a call link? Paste it here",
-  callJoinGo:"Go to call",
-  callInvited:"You have been invited to a free call — choose how to join:",
+  callJoinLabel:"2) Paste a link — paste a call link someone gave you",
+  callJoinGo:"Join the call",
+  callInvited:"You have been invited to a free group call — everyone is in the same room (up to 6 people). Choose how to join:",
   callJoinVideo:"Join with video",
   callJoinAudio:"Join with audio only",
   callJoinNote:"Audio joining needs no camera, only microphone permission. Video joining asks for camera and microphone permission.",
-  callYourLink:"Your call link — whoever you give it to can join the call by opening it:",
+  callYourLink:"Your call link — everyone you give this same link to joins the same room (up to 6 people):",
   callCopyLink:"Copy link",
   callShareLink:"Send link",
   callCopyShort:"Copy link",
@@ -1800,8 +2112,70 @@ en:{
   callCameraOff:"Camera off",
   callSwitchCam:"Switch camera",
   callHangup:"Hang up",
-  callWaiting:"Waiting…",
-  callWaitingSub:"When the person you gave the link to opens it and joins, the call will start. Keep this page open and do not switch to another app.",
+  callStopWaiting:"Stop waiting",
+  callDelete:"Delete link",
+  callDeleteConfirm:"Really delete it? Tap again — nobody will be able to join with this link",
+  callDeleted:"Link deleted ✓ Nobody can join with that link anymore. Create a new link below if you need one",
+  callResumeVideo:"Turn on camera/mic and wait",
+  callResumeAudio:"Turn on microphone and wait",
+  callPaused:"Waiting is paused — tap the button below",
+  callPausedSubVideo:"Your link is fine and stays the same. Turn on your camera/mic and the other person can join with this link.",
+  callPausedSubAudio:"Your link is fine and stays the same. Turn on your microphone and the other person can join with this link.",
+  callReconnecting:"Reconnecting…",
+  callReconnectingSub:"The network/server connection dropped and is being restored automatically. Your link stays the same and will not be lost. If this link is open in another tab, close that tab.",
+  callRestored:"Your previous call link is back ✓ Same link — it stays until you delete it",
+  callOwnLink:"This is your own link ✓ You are waiting — the call starts when the other person joins",
+  callRetry:"Try again",
+  callMakeOwn:"Create your own new call link",
+  callHistoryTitle:"My call links",
+  callHistoryNote:"<b>Only one link can be active (waiting) at a time.</b> Tap another link to activate it — the previous one pauses but stays in history, and tapping it later reactivates it. Creating a new link never deletes older links.",
+  callHistoryEmpty:"No call links yet. Tap “Create a new call link” above and the link will be saved here.",
+  callHistoryActive:"● Active now",
+  callHistoryActivePaused:"● Active — camera/mic still to turn on",
+  callHistoryPaused:"Paused",
+  callConnect:"Connect",
+  callConnectActive:"You are waiting on this link now",
+  callHistoryUntitled:"Call link",
+  callHistoryMade:"Created: {when}",
+  callLabelPlaceholder:"Who is it for? Write a name (e.g. a friend's name)",
+  callLabelSave:"Save name",
+  callLabelSaved:"Name saved ✓",
+  callHistCopy:"Copy",
+  callHistShare:"Send",
+  callHistDelete:"Delete",
+  callHistDeleteConfirm:"Really delete? Tap again",
+  callHistDeleted:"Link deleted from history ✓",
+  callClearAll:"Clear all history",
+  callClearAllConfirm:"Really clear everything? The active link will also be deleted — tap again",
+  callClearAllDone:"All call link history cleared ✓",
+  callNewLinkAnother:"Create another new link (the previous stays in history)",
+  callHistorySwitched:"The previous link has paused and stays in history — you can reactivate it later. This link is active now — only one link can be active at a time.",
+  callHistoryConnecting:"Activating this link — friends who open it will join the same room.",
+  callHistoryPausedNew:"The previous link has paused and stays in history — you can reactivate it later. Create a new link now.",
+  callHistoryConnectedWarn:"A call is in progress — hang up first, then activate another link. Only one link can be active at a time; the rest stay in history.",
+  callNamePromptTitle:"First, write your name",
+  callNamePromptSub:"Friends in the call will see this name. Write it and tap the button below, or continue as a guest.",
+  callNameContinue:"Continue with this name",
+  callContinueGuest:"Continue as guest",
+  callInvitedBy:"{name} invited you to a call — everyone is in the same room (up to 6 people). Choose how to join:",
+  callRoomCode:"Room code",
+  callCopyCode:"Copy code",
+  callCodeCopied:"Room code copied ✓ Send it to your friend",
+  callCodeNote:"Friends can also join by pasting just this short code instead of the full link.",
+  callNameLabel:"Your name — everyone in the call will see it",
+  callNamePlaceholder:"Write your name",
+  callYou:"You",
+  callHostLabel:"Host",
+  callGuestLabel:"Guest",
+  callMutedBadge:"Muted",
+  callParticipantCount:"{n} people",
+  callRoomFull:"This room is full — a room can hold at most 6 people. Try again when someone leaves.",
+  callRoomEnded:"The room has closed — whoever created the link ended the call or deleted the link. If they activate it again, try this same link again.",
+  callSomeoneJoined:"{name} joined the call ✓",
+  callSomeoneLeft:"{name} left the call",
+  callGroupWaitingSub:"Everyone you give this same link to joins the same room — up to 6 people. You can switch to another app to send it; when you return, this same link and waiting screen will still be here. It stays until you tap “Delete link”.",
+  callWaiting:"Waiting... waiting for friends to join",
+  callWaitingSub:"When the person you gave the link to opens it and joins, the call will start. You can switch to another app to send the link — when you come back, this same link will still be here. It stays until you tap “Delete link”.",
   callConnecting:"Connecting…",
   callConnectingSub:"Please wait a moment while the connection is set up.",
   callConnected:"Call in progress",
@@ -1810,27 +2184,27 @@ en:{
   callRemoteAudioSub:"Their camera is off — you will only hear their voice.",
   callRemoteCamOff:"The other person's camera is off",
   callEnded:"Call ended",
-  callYouHungUp:"You hung up. Create a new link to call again.",
-  callRemoteLeft:"The other person left the call. Create a new link to call again.",
-  callBusy:"Someone else is already talking on this call — only one person can join at a time. Try again in a little while.",
-  callHostNotReady:"The other person has not started the call yet, or the link is wrong/old. Ask whoever sent the link to keep the page open, then try again.",
+  callYouHungUp:"You hung up. The link is in your history — tap it to reactivate the same link, or create a new one.",
+  callRemoteLeft:"Everyone left the call. The link is in your history — tap it to reactivate the same link, or create a new one.",
+  callBusy:"You cannot join this room right now. Try again in a little while.",
+  callHostNotReady:"The other person is not waiting yet, or the link has been deleted/is wrong. Ask whoever sent the link to open it and wait, then tap “Try again” below.",
   callPermissionVideo:"Camera/microphone permission was not given. Tap Allow when the browser asks; if you blocked it before, allow camera and microphone from the icon beside the address bar and try again.",
   callPermissionAudio:"Microphone permission was not given. Tap Allow when the browser asks; if you blocked it before, allow the microphone from the icon beside the address bar and try again.",
   callNoDevice:"No camera/microphone was found on this device, or another app is using it. Close other apps and try again.",
   callNetError:"Could not connect to the call server. Check that your internet (mobile data or Wi-Fi) is on and try again.",
-  callBadLink:"This link could not be understood. Paste the full call link — it ends with ?room=…",
+  callBadLink:"That link is not right. Paste the full call link (it ends with ?c=…) or just the short room code, then tap “Join the call”.",
   callLibFail:"The call system did not load. Turn on your internet, refresh the page and try again.",
   callCamSwitchFail:"The camera could not be switched — this device may have only one camera.",
   callCamOnFail:"The camera could not be turned on. Allow permission and try again.",
-  callWarn:"<b>Please note:</b> anyone who has this link can join this call. So give the link only to the person you want to talk to — do not post it publicly. Only one person can join at a time.",
-  callNote:"<b>Internet is required:</b> both phones need mobile data or Wi-Fi switched on — without a data pack or internet the call will not work. The call is free and needs no account, but talking on mobile data will use your data. PeerJS's free service (0.peerjs.com) is used to set up the connection; voice and video go directly between the two phones (peer-to-peer), and nothing is recorded here.",
+  callWarn:"<b>Please note:</b> anyone who has this link can join this call. So give the link only to the person you want to talk to — do not post it publicly. Up to 6 people can join the same room with this link. Deleting the link closes the room for everyone. The link stays until you delete it — when you are done, tap “Delete link” and nobody will be able to join with it again.",
+  callNote:"<b>Internet is required:</b> everyone needs mobile data or Wi-Fi switched on — without a data pack or internet the call will not work. The call is free and needs no account, but talking on mobile data will use your data. PeerJS's free service (0.peerjs.com) is used to set up the connection; voice and video go directly between everyone's phones (peer-to-peer), and nothing is recorded here.",
   callHowTitle:"How to make a call",
   callS1h:"Create the link",
   callS1p:"Choose video or audio, then tap “Create a new call link”. Tap Allow when camera/microphone permission is asked.",
   callS2h:"Send the link",
-  callS2p:"Tap “Copy link” or “Send link” and send it to the person you want to talk to. Keep this page open.",
-  callS3h:"They open it, the call starts",
-  callS3p:"When the other person opens the link and joins with audio or video, the call starts — they need no account.",
+  callS2p:"Tap “Copy link” or “Send link” and send it to the person you want to talk to. Switching to another app to send it will not lose the link — the same link will be here when you return.",
+  callS3h:"Friends open it, the group call starts",
+  callS3p:"When friends open the same link and join with audio or video, everyone talks in the same room (up to 6 people) — nobody needs an account.",
   welcomeTagline:"Video downloads, a speed test and free calls — everything in one place, free, with no login.",
   welcomeStartSub:"Tap to begin",
   welcomeScroll:"Scroll down to see all the features",
@@ -1843,7 +2217,7 @@ en:{
   featSpeedDesc:"Measure your real internet speed — download speed, upload speed and ping. Watch the live Mbps change while the test runs, then see the full result together.",
   featSpeedBtn:"Run the speed test",
   featCallTitle:"Free call",
-  featCallDesc:"Create a unique link and give it to someone — when they open it, they can talk to you free on an audio or video call, with no account needed. Both of you just need internet (mobile data or Wi-Fi) switched on.",
+  featCallDesc:"Create a unique link and give it to your friends — everyone joins the same free group audio/video room (up to 6 people), with no account needed. Everyone just needs internet (mobile data or Wi-Fi) switched on. Links are saved in history and can be labelled with names.",
   featCallBtn:"Make a free call",
   featInstallTitle:"Install it like an app",
   featInstallDesc:"Install this site on your phone's home screen like an app — it opens with one tap, no need to hunt for the link every time.",
@@ -3940,6 +4314,13 @@ function switchView(view){
      return — no refresh, no re-paste. */
   if(currentView === "download" && lastResult)
     $("result").classList.add("show");
+  /* Opening the call screen resumes a parked host room (same
+     link) if media/signaling needs reacquiring. */
+  if(currentView === "call" &&
+     typeof callEnsureHostLive === "function" &&
+     typeof callState !== "undefined" && callState &&
+     callState.role === "host")
+    callEnsureHostLive();
   closeMenu();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -4358,46 +4739,211 @@ $("speedStartBtn").addEventListener("click", runSpeedTest);
    taken guest ID, and the host refuses any extra incoming call.
    Audio-only joining never asks for the camera: a silent canvas
    placeholder track stands in as the video sender so the camera
-   can still be switched on mid-call with replaceTrack. */
+   can still be switched on mid-call with replaceTrack.
+
+   Host room lifecycle (v12, from the user's real phone test):
+   the created room {room, mode, createdAt} is saved in
+   localStorage the moment it is made and is NEVER silently
+   expired. Leaving to share the link, switching app/tab,
+   reloading or reopening the site restores the host waiting
+   screen with the SAME link, re-registers the same peer ID and
+   re-acquires camera/mic (a tap-to-resume button appears if the
+   browser will not hand media back automatically). Opening your
+   own link on the same device is recognised as the host, not a
+   guest. The room only ends when the host taps "লিংক ডিলিট
+   করুন" (delete), hangs up, or the call finishes — then the
+   create screen returns so a fresh link can be made anytime.
+   A dropped signaling connection while waiting auto-reconnects
+   with the same room ID; the link never changes under the user. */
 var callState = {
   phase:"home", /* home|join|connecting|waiting|connected */
   role:null, room:"", mode:"video", createMode:"video",
   muted:false, cameraOn:false, facing:"user",
   remoteMode:null, remoteCameraOn:false,
-  startedAt:0, errorKey:"", starting:false
+  startedAt:0, errorKey:"", starting:false,
+  createdAt:0, needsResume:false, signaling:"", /* ""|online|reconnecting */
+  lastGuestMode:"video", restored:false, name:"", hostConnected:false,
+  invitedBy:"", hostNameAnnounced:false
 };
 var callPeer = null, callMedia = null, callData = null;
 var callLocalStream = null, callRemoteStream = null;
 var callPlaceholderTrack = null, callTimerInt = null;
-var callEnding = false, callHostRetried = false, callIceTimer = null;
+var callEnding = false, callIceTimer = null;
+var callReconnectTimer = null, callReconnectAttempts = 0;
+var callGuestTimer = null, callGen = 0;
+var callDeleteArmUntil = 0, callDeleteArmTimer = null;
+var CALL_HOST_KEY = "smd-call-host-v1";
+var CALL_HISTORY_KEY = "smd-call-history-v1";
+var CALL_NAME_KEY = "smd-call-name-v1";
+var CALL_MAX_PEOPLE = 6; /* host + 5 guests, stated in the UI */
+/* Group mesh: every participant holds a media + data connection
+   to every other participant. callPeers maps peerId ->
+   {id,name,mode,cameraOn,muted,isHost,media,data,stream,tile,
+    videoEl,avatarEl,initialEl,noteEl,nameEl,muteEl,joinedAt,
+    iceTimer}. The host coordinates the roster over data
+   connections; a newcomer calls everyone already in the room,
+   existing members answer — so each pair has exactly one media
+   connection and duplicates are refused. */
+var callPeers = {};
+var callHistDeleteArm = {}; /* room -> arm-until timestamp */
+var callClearAllArmUntil = 0, callClearAllArmTimer = null;
+var callPendingNameAction = null; /* {type:create|join|paste|connect,...} */
 
 function callRoomValid(room){
   return /^[A-Za-z0-9_-]{6,40}$/.test(String(room || ""));
 }
 function callMakeRoomId(){
   var alphabet = "abcdefghjkmnpqrstuvwxyz23456789", out = "";
-  var buf = new Uint32Array(14);
+  var buf = new Uint32Array(8);
   if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
   else for(var i = 0; i < buf.length; i++) buf[i] = Math.floor(Math.random() * 4294967296);
   for(var j = 0; j < buf.length; j++) out += alphabet[buf[j] % alphabet.length];
   return out;
 }
 function callLinkFor(room){
-  var host = location.hostname;
-  var base = (host === "sahed1114.github.io" || host === "localhost" ||
-              host === "127.0.0.1")
-    ? location.origin + location.pathname
-    : "https://sahed1114.github.io/social-media-downloader/";
-  return base + "?room=" + room + (LANG === "en" ? "&lang=en" : "");
+  return "https://sahed1114.github.io/social-media-downloader/?c=" +
+    room + (LANG === "en" ? "&lang=en" : "");
 }
 function callParseRoom(text){
   var s = String(text || "").trim();
-  var m = s.match(/[?&]room=([A-Za-z0-9_-]{6,40})/);
+  var m = s.match(/[?&](?:room|c)=([A-Za-z0-9_-]{6,40})/);
   if(m) return m[1];
-  if(/^[A-Za-z0-9_-]{8,40}$/.test(s)) return s;
+  if(/^[A-Za-z0-9_-]{6,40}$/.test(s)) return s;
   return "";
 }
-function callPeerId(role){ return "smdcall-" + callState.room + "-" + role; }
+function callPeerId(role){
+  if(role === "host") return "smdcall-" + callState.room + "-host";
+  return "smdcall-" + callState.room + "-g-" + callMakeRoomId().slice(0, 8);
+}
+function callHostPeerId(room){ return "smdcall-" + room + "-host"; }
+function callMyPeerId(){
+  return callPeer && callPeer.id ? callPeer.id
+    : callState.role === "host" ? callHostPeerId(callState.room) : "";
+}
+
+/* ---- Saved host room: survives leaving, reloading, reopening ---- */
+function callSaveHost(){
+  if(callState.role !== "host" || !callState.room) return;
+  try{
+    localStorage.setItem(CALL_HOST_KEY, JSON.stringify({
+      room:callState.room,
+      mode:callState.mode === "audio" ? "audio" : "video",
+      createdAt:callState.createdAt || Date.now()
+    }));
+  }catch(e){}
+}
+function callLoadHost(){
+  try{
+    var raw = localStorage.getItem(CALL_HOST_KEY);
+    if(!raw) return null;
+    var o = JSON.parse(raw);
+    if(!o || !callRoomValid(o.room)) return null;
+    return {room:o.room,
+            mode:o.mode === "audio" ? "audio" : "video",
+            createdAt:Number(o.createdAt) || 0};
+  }catch(e){ return null; }
+}
+function callClearHost(){
+  try{ localStorage.removeItem(CALL_HOST_KEY); }catch(e){}
+}
+/* ---- Call link history: every generated link is kept ----
+   Generating a new link NEVER deletes/replaces earlier ones, so
+   different links can be given to different people and told
+   apart by an editable label ("কার জন্য"), date/time and mode.
+   Only one room can be actively hosted at a time; the rest stay
+   paused in history and one tap (কানেক্ট করুন) reactivates the
+   exact same room. Deleting a link removes its entry; deleting
+   the active link also ends the room for everyone. */
+function callHistoryLoad(){
+  try{
+    var raw = localStorage.getItem(CALL_HISTORY_KEY);
+    if(!raw) return [];
+    var arr = JSON.parse(raw);
+    if(!Array.isArray(arr)) return [];
+    var seen = {}, out = [];
+    arr.forEach(function(o){
+      if(!o || !callRoomValid(o.room) || seen[o.room]) return;
+      seen[o.room] = true;
+      out.push({
+        room:o.room,
+        mode:o.mode === "audio" ? "audio" : "video",
+        createdAt:Number(o.createdAt) || 0,
+        lastUsedAt:Number(o.lastUsedAt) || Number(o.createdAt) || 0,
+        label:String(o.label || "").slice(0, 60)
+      });
+    });
+    out.sort(function(a, b){ return b.createdAt - a.createdAt; });
+    return out.slice(0, 50);
+  }catch(e){ return []; }
+}
+function callHistorySave(list){
+  try{ localStorage.setItem(CALL_HISTORY_KEY, JSON.stringify(list)); }
+  catch(e){}
+}
+function callHistoryUpsert(room, mode, createdAt){
+  if(!callRoomValid(room)) return;
+  var list = callHistoryLoad(), found = null;
+  list.forEach(function(o){ if(o.room === room) found = o; });
+  if(found){
+    found.mode = mode === "audio" ? "audio" : "video";
+    found.lastUsedAt = Date.now();
+    if(!found.createdAt && createdAt) found.createdAt = createdAt;
+  } else {
+    list.unshift({
+      room:room, mode:mode === "audio" ? "audio" : "video",
+      createdAt:createdAt || Date.now(), lastUsedAt:Date.now(), label:""
+    });
+  }
+  callHistorySave(list.slice(0, 50));
+}
+function callHistoryRemove(room){
+  callHistorySave(callHistoryLoad().filter(function(o){
+    return o.room !== room;
+  }));
+  delete callHistDeleteArm[room];
+}
+function callHistoryFind(room){
+  var found = null;
+  callHistoryLoad().forEach(function(o){
+    if(o.room === room) found = o;
+  });
+  return found;
+}
+function callLoadName(){
+  try{ return String(localStorage.getItem(CALL_NAME_KEY) || "").slice(0, 40); }
+  catch(e){ return ""; }
+}
+function callSaveName(name){
+  callState.name = String(name || "").trim().slice(0, 40);
+  try{ localStorage.setItem(CALL_NAME_KEY, callState.name); }catch(e){}
+}
+function callDisplayName(name, isHost){
+  var n = String(name || "").trim();
+  if(n) return n;
+  return t(isHost ? "callHostLabel" : "callGuestLabel");
+}
+function callParticipantCount(){
+  return 1 + Object.keys(callPeers).length;
+}
+/* Keep ?room= in the address bar while a room is active so a
+   reload (or copying the address) lands back on the same room;
+   clear it when the room ends so a reload shows the create
+   screen instead of resurrecting a deleted link. */
+function callSetRoomInUrl(room){
+  try{
+    var q = new URLSearchParams(location.search);
+    q.delete("room");
+    if(room){ q.set("c", room); q.set("view", "call"); }
+    else q.delete("c");
+    var s = q.toString();
+    history.replaceState(null, "", s ? "?" + s : location.pathname);
+  }catch(e){}
+}
+function callStreamLive(){
+  if(!callLocalStream) return false;
+  var audio = callLocalStream.getAudioTracks();
+  return !!(audio.length && audio[0].readyState === "live");
+}
 
 function callPlaceholder(){
   if(callPlaceholderTrack && callPlaceholderTrack.readyState === "live")
@@ -4441,8 +4987,22 @@ function callMediaErrorKey(err, mode){
     return mode === "video" ? "callPermissionVideo" : "callPermissionAudio";
   return "callNoDevice";
 }
-function callSendData(msg){
-  try{ if(callData && callData.open) callData.send(msg); }catch(e){}
+function callBroadcastData(msg, exceptId){
+  Object.keys(callPeers).forEach(function(id){
+    if(id === exceptId) return;
+    var entry = callPeers[id];
+    try{ if(entry.data && entry.data.open) entry.data.send(msg); }
+    catch(e){}
+  });
+}
+function callSendData(msg){ callBroadcastData(msg); }
+function callMyInfo(){
+  var st = callState;
+  return {
+    id:callMyPeerId(), name:st.name, mode:st.mode,
+    cameraOn:st.cameraOn, muted:st.muted,
+    isHost:st.role === "host"
+  };
 }
 function callFmtTimer(ms){
   var s = Math.floor(ms / 1000);
@@ -4464,13 +5024,50 @@ function renderCall(){
   $("callCreateBtn").disabled = st.starting;
   $("callJoinVideoBtn").disabled = st.starting;
   $("callJoinAudioBtn").disabled = st.starting;
+  /* Guest dead-link recovery: a clear message (error box) plus a
+     retry button and a way to make your own link — never blank. */
+  $("callGuestRetryBtn").hidden = !(st.phase === "join" && st.errorKey);
+  $("callGuestRetryBtn").disabled = st.starting;
+  /* Host tap-to-resume + delete: visible whenever a saved room is
+     waiting without live media, and delete is always offered for
+     a created room so the link can be killed on purpose. */
+  var resumeBtn = $("callResumeBtn");
+  resumeBtn.hidden = !(st.role === "host" && st.needsResume && inStage);
+  resumeBtn.disabled = st.starting;
+  $("callResumeLabel").textContent =
+    t(st.mode === "audio" ? "callResumeAudio" : "callResumeVideo");
+  var deleteBtn = $("callDeleteBtn");
+  var deleteArmed = Date.now() < callDeleteArmUntil;
+  deleteBtn.classList.toggle("armed", deleteArmed);
+  $("callDeleteLabel").textContent =
+    t(deleteArmed ? "callDeleteConfirm" : "callDelete");
+  /* History is always reachable on the call screen; "another new
+     link" pauses the waiting room into history instead of
+     deleting it, so 2-3 links for different people can coexist. */
+  $("callNewLinkBtn").hidden =
+    !(st.role === "host" && st.phase !== "connected" && inStage);
+  renderCallHistory();
+  /* Name is editable anytime: home, join and in-call fields all
+     stay in sync with the saved name. */
+  ["callNameInput", "callJoinNameInput", "callStageNameInput"]
+    .forEach(function(id){
+      var el = $(id);
+      if(el && document.activeElement !== el) el.value = st.name || "";
+    });
+  $("callStageName").hidden = !inStage;
+  $("callInvitedText").textContent = st.invitedBy
+    ? t("callInvitedBy", {name:st.invitedBy}) : t("callInvited");
+  if(st.room) $("callRoomCode").textContent = st.room;
   var mv = $("callModeVideo"), ma = $("callModeAudio");
   mv.classList.toggle("active", st.createMode === "video");
   ma.classList.toggle("active", st.createMode === "audio");
   mv.setAttribute("aria-pressed", st.createMode === "video" ? "true" : "false");
   ma.setAttribute("aria-pressed", st.createMode === "audio" ? "true" : "false");
   if(!inStage) return;
-  var statusKey = st.phase === "waiting" ? "callWaiting"
+  var statusKey = st.needsResume ? "callPaused"
+    : (st.signaling === "reconnecting" && st.phase !== "connected")
+      ? "callReconnecting"
+    : st.phase === "waiting" ? "callWaiting"
     : st.phase === "connecting" ? "callConnecting"
     : (st.mode === "audio" && !st.cameraOn && !st.remoteCameraOn)
       ? "callConnectedAudio" : "callConnected";
@@ -4480,33 +5077,56 @@ function renderCall(){
   timer.hidden = st.phase !== "connected";
   if(st.phase === "connected" && st.startedAt)
     timer.textContent = callFmtTimer(Date.now() - st.startedAt);
-  var showPlaceholder = st.phase !== "connected" || !st.remoteCameraOn;
+  var showPlaceholder = st.phase !== "connected" ||
+    Object.keys(callPeers).length === 0;
   var ph = $("callPlaceholder");
   ph.hidden = !showPlaceholder;
   if(showPlaceholder){
     var titleKey, subKey = "";
-    if(st.phase === "waiting"){ titleKey = "callWaiting"; subKey = "callWaitingSub"; }
+    if(st.needsResume){
+      titleKey = "callPaused";
+      subKey = st.mode === "audio" ? "callPausedSubAudio" : "callPausedSubVideo";
+    }
+    else if(st.signaling === "reconnecting" && st.phase !== "connected"){
+      titleKey = "callReconnecting"; subKey = "callReconnectingSub";
+    }
+    else if(st.phase === "waiting"){ titleKey = "callWaiting"; subKey = "callGroupWaitingSub"; }
     else if(st.phase === "connecting"){ titleKey = "callConnecting"; subKey = "callConnectingSub"; }
-    else if(st.remoteMode === "audio" && !st.remoteCameraOn){
-      titleKey = "callRemoteAudioOnly"; subKey = "callRemoteAudioSub";
-    } else titleKey = "callRemoteCamOff";
+    else { titleKey = "callWaiting"; subKey = "callGroupWaitingSub"; }
     $("callPlaceholderText").textContent = t(titleKey);
     $("callPlaceholderSub").textContent = subKey ? t(subKey) : "";
   }
   var linkBox = $("callLinkBox");
   linkBox.hidden = !(st.role === "host" && st.room);
   if(st.room) $("callLinkInput").value = callLinkFor(st.room);
-  /* Local preview (picture-in-picture). */
+  /* Participant count: 1 while the host waits alone, then the
+     whole group. Always visible on the stage. */
+  $("callCount").textContent =
+    t("callParticipantCount", {n:callParticipantCount()});
+  /* Own camera preview tile — on while waiting, so the host can
+     see themselves before friends join. */
   var local = $("callLocalVideo");
   var realTrack = callRealVideoTrack();
   var showLocal = !!(st.cameraOn && realTrack && callLocalStream);
   local.style.display = showLocal ? "" : "none";
-  $("callPipOff").hidden = showLocal;
+  $("callLocalAvatar").hidden = showLocal;
+  var myName = callDisplayName(st.name, st.role === "host");
+  $("callLocalInitial").textContent = myName.charAt(0) || "?";
+  $("callLocalAvatarNote").textContent =
+    t(st.mode === "audio" && !st.cameraOn
+      ? "callRemoteAudioSub" : "callCameraOff");
+  $("callLocalName").textContent = myName + " (" + t("callYou") + ")" +
+    (st.role === "host" ? " · " + t("callHostLabel") : "");
+  var localMute = $("callLocalMuteBadge");
+  localMute.hidden = !st.muted;
+  localMute.textContent = t("callMutedBadge");
   if(showLocal && local.srcObject !== callLocalStream){
     local.srcObject = callLocalStream;
     var p = local.play(); if(p && p.catch) p.catch(function(){});
   }
+  if(!showLocal && local.srcObject) local.srcObject = null;
   local.classList.toggle("mirror", st.facing === "user");
+  callSyncTiles();
   /* Controls. */
   var muteBtn = $("callMuteBtn");
   muteBtn.classList.toggle("off", st.muted);
@@ -4517,7 +5137,12 @@ function renderCall(){
   camBtn.setAttribute("aria-pressed", st.cameraOn ? "true" : "false");
   $("callCameraLabel").textContent =
     t(st.cameraOn ? "callCameraOffBtn" : "callCameraOn");
-  $("callSwitchBtn").disabled = !st.cameraOn;
+  $("callSwitchBtn").disabled = !st.cameraOn || st.needsResume;
+  muteBtn.disabled = st.needsResume || !callLocalStream;
+  camBtn.disabled = st.needsResume || !callLocalStream;
+  $("callHangupLabel").textContent = t(
+    st.role === "host" && st.phase !== "connected"
+      ? "callStopWaiting" : "callHangup");
 }
 function callStartTimer(){
   clearInterval(callTimerInt);
@@ -4528,16 +5153,31 @@ function callStartTimer(){
   }, 500);
 }
 /* Tear everything down and return to the home or join screen with
-   a Bangla/English message. Safe to call from several events. */
-function callCleanup(messageKey, backTo){
-  if(callEnding && backTo) { /* already heading back */ }
-  callEnding = true;
+   a Bangla/English message. Safe to call from several events.
+   Ending a host room (delete / hang up / call finished) clears
+   the saved room so the link really stops working and the
+   create screen comes back; a guest returning to the join
+   screen keeps the room so "আবার চেষ্টা করুন" can retry it. */
+function callTeardown(){
+  callGen++; /* invalidate any pending media/peer callbacks */
   clearInterval(callTimerInt); callTimerInt = null;
   clearTimeout(callIceTimer); callIceTimer = null;
-  try{ if(callMedia) callMedia.close(); }catch(e){}
-  try{ if(callData) callData.close(); }catch(e){}
+  clearTimeout(callReconnectTimer); callReconnectTimer = null;
+  clearTimeout(callGuestTimer); callGuestTimer = null;
+  clearTimeout(callDeleteArmTimer); callDeleteArmTimer = null;
+  callDeleteArmUntil = 0;
+  Object.keys(callPeers).forEach(function(id){
+    var entry = callPeers[id];
+    clearTimeout(entry.iceTimer);
+    try{ if(entry.media) entry.media.close(); }catch(e){}
+    try{ if(entry.data) entry.data.close(); }catch(e){}
+    if(entry.tile && entry.tile.parentNode)
+      entry.tile.parentNode.removeChild(entry.tile);
+  });
+  callPeers = {};
+  callMedia = null; callData = null;
   try{ if(callPeer) callPeer.destroy(); }catch(e){}
-  callMedia = null; callData = null; callPeer = null;
+  callPeer = null;
   if(callLocalStream){
     callLocalStream.getTracks().forEach(function(tr){
       try{ tr.stop(); }catch(e){}
@@ -4546,127 +5186,435 @@ function callCleanup(messageKey, backTo){
   if(callPlaceholderTrack){ try{ callPlaceholderTrack.stop(); }catch(e){} }
   callPlaceholderTrack = null;
   callLocalStream = null; callRemoteStream = null;
-  $("callRemoteVideo").srcObject = null;
   $("callLocalVideo").srcObject = null;
+}
+function callCleanup(messageKey, backTo, opts){
+  callEnding = true;
+  var wasHost = callState.role === "host";
+  callTeardown();
   var st = callState;
   st.starting = false; st.muted = false; st.cameraOn = false;
   st.remoteMode = null; st.remoteCameraOn = false; st.startedAt = 0;
+  st.needsResume = false; st.signaling = ""; st.restored = false;
+  st.hostConnected = false;
+  callReconnectAttempts = 0;
   st.errorKey = messageKey || "";
   if(backTo === "join" && st.room){
     st.phase = "join"; st.role = "guest";
+    callSetRoomInUrl(st.room);
   } else {
-    st.phase = "home"; st.role = null; st.room = "";
+    var endedRoom = st.room;
+    st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
+    if(wasHost) callClearHost();
+    /* Delete removes the history entry; stop/hang-up/finish only
+       pause it, so the same link can be resumed from history. */
+    if(opts && opts.deleteHistory && endedRoom)
+      callHistoryRemove(endedRoom);
+    callSetRoomInUrl("");
   }
   callEnding = false;
   renderCall();
   if(messageKey) toast(t(messageKey), 6000);
 }
-function callAttachMedia(call){
-  callMedia = call;
-  call.on("stream", function(stream){
-    callRemoteStream = stream;
-    var remote = $("callRemoteVideo");
-    if(remote.srcObject !== stream) remote.srcObject = stream;
-    var p = remote.play(); if(p && p.catch) p.catch(function(){});
-    if(callState.phase !== "connected"){
-      callState.phase = "connected";
-      callState.startedAt = Date.now();
-      callStartTimer();
+/* ---- Group mesh participants ---- */
+function callEnsurePeer(id, info){
+  if(!id || id === callMyPeerId()) return null;
+  var entry = callPeers[id];
+  if(!entry){
+    entry = callPeers[id] = {
+      id:id, name:"", mode:"video", cameraOn:false, muted:false,
+      isHost:false, media:null, data:null, stream:null, tile:null,
+      videoEl:null, avatarEl:null, initialEl:null, noteEl:null,
+      nameEl:null, muteEl:null, joinedAt:Date.now(), iceTimer:null,
+      announced:false
+    };
+  }
+  if(info){
+    if(info.name != null) entry.name = String(info.name).slice(0, 40);
+    if(info.mode) entry.mode = info.mode === "audio" ? "audio" : "video";
+    if(info.cameraOn != null) entry.cameraOn = !!info.cameraOn;
+    if(info.muted != null) entry.muted = !!info.muted;
+    if(info.isHost != null) entry.isHost = !!info.isHost;
+  }
+  if(callState.role === "guest" && entry.isHost && entry.name &&
+     !callState.hostNameAnnounced){
+    callState.hostNameAnnounced = true;
+    callState.invitedBy = entry.name;
+    toast(t("callInvitedBy", {name:entry.name}), 6000);
+  }
+  return entry;
+}
+function callSyncTiles(){
+  var grid = $("callGrid");
+  if(!grid) return;
+  var ids = Object.keys(callPeers).sort(function(a, b){
+    return callPeers[a].joinedAt - callPeers[b].joinedAt;
+  });
+  var n = Math.min(CALL_MAX_PEOPLE, 1 + ids.length);
+  grid.className = "call-grid n" + n;
+  ids.forEach(function(id){
+    var entry = callPeers[id];
+    if(!entry.tile){
+      var tile = document.createElement("div");
+      tile.className = "call-tile";
+      var video = document.createElement("video");
+      video.autoplay = true; video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      var avatar = document.createElement("div");
+      avatar.className = "tile-avatar";
+      var circle = document.createElement("div");
+      circle.className = "ta-circle";
+      var note = document.createElement("div");
+      note.className = "ta-note";
+      avatar.appendChild(circle); avatar.appendChild(note);
+      var bar = document.createElement("div");
+      bar.className = "tile-namebar";
+      var nameEl = document.createElement("span");
+      nameEl.className = "tn-name";
+      var muteEl = document.createElement("span");
+      muteEl.className = "tile-badge muted";
+      bar.appendChild(nameEl); bar.appendChild(muteEl);
+      tile.appendChild(video); tile.appendChild(avatar);
+      tile.appendChild(bar);
+      entry.tile = tile; entry.videoEl = video;
+      entry.avatarEl = avatar; entry.initialEl = circle;
+      entry.noteEl = note; entry.nameEl = nameEl; entry.muteEl = muteEl;
+      grid.appendChild(tile);
     }
-    renderCall();
+    var display = callDisplayName(entry.name, entry.isHost);
+    entry.nameEl.textContent = display +
+      (entry.isHost ? " · " + t("callHostLabel") : "");
+    entry.initialEl.textContent = display.charAt(0) || "?";
+    entry.noteEl.textContent = t(entry.mode === "audio" && !entry.cameraOn
+      ? "callRemoteAudioSub" : "callCameraOff");
+    entry.avatarEl.hidden = !!entry.cameraOn;
+    entry.videoEl.style.display = entry.cameraOn ? "" : "none";
+    entry.muteEl.hidden = !entry.muted;
+    entry.muteEl.textContent = t("callMutedBadge");
+    if(entry.stream && entry.videoEl.srcObject !== entry.stream){
+      entry.videoEl.srcObject = entry.stream;
+      var p = entry.videoEl.play(); if(p && p.catch) p.catch(function(){});
+    }
+  });
+}
+/* Phase/count after someone joins or leaves. Host with no guests
+   is back to the clear Waiting screen on the SAME link; a guest
+   whose host vanishes gets a clear retry message. */
+function callRefreshPhase(){
+  var st = callState;
+  var count = Object.keys(callPeers).length;
+  if(st.role === "host"){
+    if(count > 0 && st.phase !== "connected"){
+      st.phase = "connected";
+      if(!st.startedAt){ st.startedAt = Date.now(); callStartTimer(); }
+    } else if(count === 0 && st.phase === "connected"){
+      st.phase = "waiting"; st.startedAt = 0;
+      clearInterval(callTimerInt); callTimerInt = null;
+    }
+  }
+  renderCall();
+}
+function callRemovePeer(id, silent){
+  var entry = callPeers[id];
+  if(!entry) return;
+  var wasHost = entry.isHost;
+  var display = callDisplayName(entry.name, entry.isHost);
+  clearTimeout(entry.iceTimer);
+  try{ if(entry.media) entry.media.close(); }catch(e){}
+  try{ if(entry.data) entry.data.close(); }catch(e){}
+  if(entry.tile && entry.tile.parentNode)
+    entry.tile.parentNode.removeChild(entry.tile);
+  delete callPeers[id];
+  if(callEnding) return;
+  if(callState.role === "host"){
+    /* Tell the rest of the room, keep waiting for more friends. */
+    callBroadcastData({type:"peer-left", id:id});
+    if(!silent && entry.announced)
+      toast(t("callSomeoneLeft", {name:display}), 4500);
+    callRefreshPhase();
+  } else if(wasHost && callState.phase === "connected"){
+    /* Host ended/left: room closed, clear message + retry. */
+    callCleanup("callRoomEnded", "join");
+  } else {
+    if(!silent && entry.announced)
+      toast(t("callSomeoneLeft", {name:display}), 4500);
+    callRefreshPhase();
+  }
+}
+function callAttachMedia(call, isOutgoing){
+  var peerId = call.peer;
+  var entry = callEnsurePeer(peerId, isOutgoing ? null : (call.metadata || {}));
+  if(!entry){ try{ call.close(); }catch(e){} return; }
+  if(entry.media && entry.media !== call){
+    /* Duplicate prevention: one media connection per pair. */
+    try{ call.close(); }catch(e){}
+    return;
+  }
+  entry.media = call;
+  call.on("stream", function(stream){
+    if(callPeers[peerId] !== entry) return;
+    entry.stream = stream;
+    clearTimeout(callGuestTimer); callGuestTimer = null;
+    if(callState.role === "guest") callState.hostConnected = true;
+    if(!entry.announced){
+      entry.announced = true;
+      toast(t("callSomeoneJoined", {
+        name:callDisplayName(entry.name, entry.isHost)}), 4500);
+    }
+    callRefreshPhase();
   });
   call.on("close", function(){
-    if(callEnding) return;
-    if(callState.phase === "connected" || callState.phase === "connecting")
-      callCleanup("callRemoteLeft",
-                  callState.role === "guest" ? "join" : "home");
+    if(callEnding || callPeers[peerId] !== entry) return;
+    /* Data channel may still be alive (camera restart etc.) —
+       only drop the participant if data is gone too, after a
+       short grace period. Explicit leave messages are instant. */
+    entry.media = null; entry.stream = null;
+    clearTimeout(entry.iceTimer);
+    entry.iceTimer = setTimeout(function(){
+      if(callPeers[peerId] === entry &&
+         !(entry.data && entry.data.open))
+        callRemovePeer(peerId);
+      else renderCall();
+    }, 4000);
+    renderCall();
   });
   call.on("error", function(){
-    if(callEnding) return;
-    if(callState.phase === "connecting")
-      callCleanup("callNetError",
-                  callState.role === "guest" ? "join" : "home");
+    if(callEnding || callPeers[peerId] !== entry) return;
+    if(callState.role === "guest" && !callState.hostConnected &&
+       callState.phase === "connecting" && entry.isHost)
+      callCleanup("callHostNotReady", "join");
   });
   if(call.on) call.on("iceStateChanged", function(state){
-    clearTimeout(callIceTimer);
+    if(callPeers[peerId] !== entry) return;
+    clearTimeout(entry.iceTimer);
     if(state === "failed"){
-      if(!callEnding && callState.phase === "connected")
-        callCleanup("callRemoteLeft",
-                    callState.role === "guest" ? "join" : "home");
-    } else if(state === "disconnected" && callState.phase === "connected"){
-      callIceTimer = setTimeout(function(){
-        if(!callEnding && callState.phase === "connected" && callMedia &&
-           callMedia.peerConnection &&
-           callMedia.peerConnection.iceConnectionState === "disconnected")
-          callCleanup("callRemoteLeft",
-                      callState.role === "guest" ? "join" : "home");
+      entry.iceTimer = setTimeout(function(){
+        if(callPeers[peerId] === entry) callRemovePeer(peerId);
+      }, 3000);
+    } else if(state === "disconnected"){
+      entry.iceTimer = setTimeout(function(){
+        if(callPeers[peerId] === entry && entry.media &&
+           entry.media.peerConnection &&
+           entry.media.peerConnection.iceConnectionState === "disconnected")
+          callRemovePeer(peerId);
       }, 9000);
     }
   });
 }
-function callAttachData(conn){
-  if(callData && callData.open && callData.peer !== conn.peer){
-    /* One-to-one: a second joiner is told the call is busy. */
-    conn.on("open", function(){
-      try{ conn.send({type:"busy"}); }catch(e){}
-      setTimeout(function(){ try{ conn.close(); }catch(e){} }, 400);
-    });
+function callRosterList(){
+  var list = [callMyInfo()];
+  Object.keys(callPeers).forEach(function(id){
+    var e = callPeers[id];
+    list.push({id:e.id, name:e.name, mode:e.mode,
+               cameraOn:e.cameraOn, muted:e.muted, isHost:e.isHost});
+  });
+  return list;
+}
+/* Guest side: given the roster, call + data-connect everyone
+   already in the room. Existing members answer, so no pair is
+   ever called twice. */
+function callJoinMesh(roster){
+  var st = callState;
+  (roster || []).forEach(function(info){
+    if(!info || !info.id || info.id === callMyPeerId()) return;
+    var entry = callEnsurePeer(info.id, info);
+    if(!entry) return;
+    if(!entry.data && callPeer && !callPeer.destroyed){
+      var conn = callPeer.connect(info.id, {reliable:true,
+        metadata:callMyInfo()});
+      if(conn) callAttachData(conn, true);
+    }
+    if(!entry.media && callPeer && !callPeer.destroyed && callLocalStream){
+      var call = callPeer.call(info.id, callLocalStream,
+                               {metadata:callMyInfo()});
+      if(call) callAttachMedia(call, true);
+    }
+  });
+  st.hostConnected = true;
+  clearTimeout(callGuestTimer); callGuestTimer = null;
+  if(st.phase === "connecting"){
+    st.phase = "connected";
+    st.startedAt = Date.now();
+    callStartTimer();
+  }
+  callRefreshPhase();
+}
+function callAttachData(conn, isOutgoing){
+  var peerId = conn.peer;
+  var entry = callEnsurePeer(peerId, isOutgoing ? null : (conn.metadata || {}));
+  if(!entry){ try{ conn.close(); }catch(e){} return; }
+  if(entry.data && entry.data !== conn && entry.data.open){
+    try{ conn.close(); }catch(e){}
     return;
   }
-  callData = conn;
+  entry.data = conn;
   conn.on("open", function(){
-    /* Tell the other side our camera state right away — the guest
-       otherwise never learns whether the host's camera is on. */
-    callSendData({type:"camera", on:callState.cameraOn, mode:callState.mode});
+    if(callPeers[peerId] !== entry) return;
+    /* Introduce ourselves + current camera/mute state. */
+    try{
+      conn.send({type:"hello", info:callMyInfo()});
+      conn.send({type:"camera", on:callState.cameraOn,
+                 mode:callState.mode});
+      conn.send({type:"mute", muted:callState.muted});
+    }catch(e){}
+    if(callState.role === "guest" && entry.isHost)
+      callState.hostConnected = true;
+    renderCall();
   });
   conn.on("data", function(msg){
-    if(!msg || typeof msg !== "object") return;
-    if(msg.type === "busy"){
-      if(!callEnding) callCleanup("callBusy", "join");
-    } else if(msg.type === "hangup"){
-      if(!callEnding && callState.phase !== "home" && callState.phase !== "join")
-        callCleanup("callRemoteLeft",
-                    callState.role === "guest" ? "join" : "home");
+    if(!msg || typeof msg !== "object" || callEnding) return;
+    var st = callState;
+    if(msg.type === "hello" && msg.info){
+      callEnsurePeer(peerId, msg.info);
+      if(st.role === "host"){
+        /* Room limit: host + 5 guests = 6 people total. */
+        if(Object.keys(callPeers).length >= CALL_MAX_PEOPLE){
+          try{ conn.send({type:"room-full"}); }catch(e){}
+          setTimeout(function(){ callRemovePeer(peerId, true); }, 350);
+          return;
+        }
+        /* Send the newcomer the roster (they call everyone), and
+           tell everyone else who just joined. */
+        try{ conn.send({type:"roster", peers:callRosterList()}); }
+        catch(e){}
+        var joined = callPeers[peerId];
+        callBroadcastData({type:"peer-joined", info:{
+          id:peerId, name:joined.name, mode:joined.mode,
+          cameraOn:joined.cameraOn, muted:joined.muted,
+          isHost:false}}, peerId);
+        callRefreshPhase();
+      } else {
+        renderCall();
+      }
+    } else if(msg.type === "roster"){
+      if(st.role === "guest") callJoinMesh(msg.peers);
+    } else if(msg.type === "peer-joined" && msg.info){
+      callEnsurePeer(msg.info.id, msg.info);
+      renderCall();
+    } else if(msg.type === "peer-left" && msg.id){
+      if(msg.id !== callMyPeerId()) callRemovePeer(msg.id);
+    } else if(msg.type === "leave"){
+      callRemovePeer(peerId);
+    } else if(msg.type === "room-ended" || msg.type === "hangup"){
+      if(st.role === "guest" && st.phase !== "join")
+        callCleanup("callRoomEnded", "join");
+    } else if(msg.type === "room-full"){
+      if(st.role === "guest") callCleanup("callRoomFull", "join");
+    } else if(msg.type === "busy"){
+      if(st.role === "guest" && !st.hostConnected)
+        callCleanup("callBusy", "join");
     } else if(msg.type === "camera"){
-      callState.remoteCameraOn = !!msg.on;
-      if(msg.mode) callState.remoteMode = msg.mode;
+      entry.cameraOn = !!msg.on;
+      if(msg.mode) entry.mode = msg.mode;
+      renderCall();
+    } else if(msg.type === "mute"){
+      entry.muted = !!msg.muted;
+      renderCall();
+    } else if(msg.type === "name"){
+      entry.name = String(msg.name || "").slice(0, 40);
       renderCall();
     }
   });
+  conn.on("close", function(){
+    if(callEnding || callPeers[peerId] !== entry) return;
+    entry.data = null;
+    clearTimeout(entry.iceTimer);
+    entry.iceTimer = setTimeout(function(){
+      if(callPeers[peerId] === entry && !entry.media)
+        callRemovePeer(peerId);
+      else if(callPeers[peerId] === entry && entry.isHost &&
+              callState.role === "guest" &&
+              callState.phase === "connected")
+        callRemovePeer(peerId);
+    }, 4000);
+  });
+  conn.on("error", function(){});
+}
+/* Signaling dropped while the host waits: keep the SAME room and
+   link, show "সংযোগ আবার তৈরি হচ্ছে…" and re-register the same
+   peer ID with backoff. The room is never silently expired or
+   renumbered — it only ends on delete/hang-up/call-finished. */
+function callScheduleHostRetry(){
+  var st = callState;
+  if(st.role !== "host" || st.phase === "home" || st.phase === "join" ||
+     st.phase === "connected") return;
+  st.signaling = "reconnecting";
+  if(st.phase === "connecting" && callStreamLive()) st.phase = "waiting";
+  renderCall();
+  clearTimeout(callReconnectTimer);
+  var delay = Math.min(15000, 1500 * Math.pow(2, callReconnectAttempts));
+  callReconnectAttempts++;
+  callReconnectTimer = setTimeout(function(){
+    callReconnectTimer = null;
+    if(callState.role !== "host" || callState.phase === "home" ||
+       callState.phase === "join" || callState.phase === "connected")
+      return;
+    if(callPeer && !callPeer.destroyed && !callPeer.disconnected){
+      callState.signaling = "online";
+      callReconnectAttempts = 0;
+      renderCall();
+      return;
+    }
+    if(!callStreamLive()){
+      /* Media is gone too (OS took the camera): keep the room and
+         link, offer tap-to-resume instead of disappearing. */
+      callState.needsResume = true;
+      callState.signaling = "";
+      renderCall();
+      return;
+    }
+    try{ if(callPeer) callPeer.destroy(); }catch(e){}
+    callPeer = null;
+    callCreatePeer();
+  }, delay);
 }
 function callHandlePeerError(err){
   var type = err && err.type;
   if(callEnding) return;
+  var st = callState;
   if(type === "unavailable-id"){
-    if(callState.role === "host" && !callHostRetried){
-      /* Room ID collision: pick a fresh room and re-register. */
-      callHostRetried = true;
-      try{ if(callPeer) callPeer.destroy(); }catch(e){}
-      callPeer = null;
-      callState.room = callMakeRoomId();
-      callCreatePeer();
+    if(st.role === "host"){
+      /* Our own ID is still held — the previous page/tab has not
+         released it yet (reload, app switch, second tab). Retry
+         the SAME room; never silently mint a different link. */
+      callScheduleHostRetry();
       return;
     }
     callCleanup("callBusy", "join");
     return;
   }
   if(type === "peer-unavailable"){
-    if(callState.role === "guest" && callState.phase === "connecting")
+    /* A mesh peer who just left is not fatal; only a missing host
+       before joining means the room is not live. */
+    if(st.role === "guest" && st.phase === "connecting" &&
+       !st.hostConnected)
       callCleanup("callHostNotReady", "join");
+    return;
+  }
+  if(type === "browser-incompatible"){
+    if(st.role === "host" && st.phase !== "connected"){
+      st.needsResume = true; st.signaling = "";
+      st.errorKey = "callLibFail"; renderCall();
+    } else if(st.phase === "connecting")
+      callCleanup("callLibFail", st.role === "guest" ? "join" : "home");
     return;
   }
   if(type === "network" || type === "server-error" ||
      type === "socket-error" || type === "socket-closed" ||
      type === "invalid-id" || type === "invalid-key" ||
-     type === "ssl-unavailable" || type === "browser-incompatible"){
-    if(callState.phase === "connecting" || callState.phase === "waiting")
-      callCleanup(type === "browser-incompatible" ? "callLibFail" : "callNetError",
-                  callState.role === "guest" ? "join" : "home");
+     type === "ssl-unavailable"){
+    if(st.role === "host" && st.phase !== "connected"){
+      callScheduleHostRetry();
+    } else if(st.role === "guest" && st.phase === "connecting"){
+      callCleanup("callNetError", "join");
+    }
+    /* A connected call keeps its media even if signaling drops;
+       the disconnected handler re-registers in the background. */
   }
 }
 function callCreatePeer(){
   var st = callState;
-  callPeer = new Peer(callPeerId(st.role), {
+  var peer = new Peer(callPeerId(st.role), {
     debug:0,
     config:{iceServers:[
       {urls:"stun:stun.l.google.com:19302"},
@@ -4674,89 +5622,323 @@ function callCreatePeer(){
        credential:"peerjsp"}
     ]}
   });
-  callPeer.on("open", function(){
+  callPeer = peer;
+  peer.on("open", function(){
+    if(peer !== callPeer) return;
+    st.signaling = "online";
+    callReconnectAttempts = 0;
+    clearTimeout(callReconnectTimer); callReconnectTimer = null;
     if(st.role === "host"){
       if(st.phase === "connecting") st.phase = "waiting";
       renderCall();
     } else {
-      /* Guest: open the control channel, then place the media call. */
-      var conn = callPeer.connect(callPeerId("host"),
-                                  {reliable:true,
-                                   metadata:{mode:st.mode}});
-      callAttachData(conn);
-      var call = callPeer.call(callPeerId("host"), callLocalStream,
-                               {metadata:{mode:st.mode,
-                                          cameraOn:st.cameraOn}});
-      if(call) callAttachMedia(call);
+      /* Guest: data-connect the host first (roster + limit), and
+         call the host; the roster then meshes us with everyone
+         else already in the room. */
+      var hostId = callHostPeerId(st.room);
+      callEnsurePeer(hostId, {isHost:true});
+      var conn = peer.connect(hostId, {reliable:true,
+                                       metadata:callMyInfo()});
+      if(conn) callAttachData(conn, true);
+      var call = peer.call(hostId, callLocalStream,
+                           {metadata:callMyInfo()});
+      if(call) callAttachMedia(call, true);
       renderCall();
     }
   });
-  callPeer.on("call", function(incoming){
-    if(callMedia || st.role !== "host"){
-      /* Already talking to someone: refuse the extra caller. */
+  peer.on("call", function(incoming){
+    if(peer !== callPeer) return;
+    if(st.role !== "host" || !callStreamLive()){
       try{ incoming.close(); }catch(e){}
       return;
     }
-    var meta = incoming.metadata || {};
-    st.remoteMode = meta.mode || "video";
-    st.remoteCameraOn = !!meta.cameraOn;
-    st.phase = "connecting";
-    renderCall();
+    if(!callPeers[incoming.peer] &&
+       Object.keys(callPeers).length >= CALL_MAX_PEOPLE - 1){
+      /* Room full (6 total): refuse; data channel tells them why. */
+      try{ incoming.close(); }catch(e){}
+      return;
+    }
     incoming.answer(callLocalStream);
-    callAttachMedia(incoming);
+    callAttachMedia(incoming, false);
+    callRefreshPhase();
   });
-  callPeer.on("connection", function(conn){ callAttachData(conn); });
-  callPeer.on("error", callHandlePeerError);
-  callPeer.on("disconnected", function(){
-    if(callPeer && !callPeer.destroyed &&
-       (st.phase === "waiting" || st.phase === "connected")){
-      try{ callPeer.reconnect(); }catch(e){}
+  peer.on("connection", function(conn){
+    if(peer === callPeer) callAttachData(conn);
+  });
+  peer.on("error", function(err){
+    if(peer === callPeer) callHandlePeerError(err);
+  });
+  peer.on("disconnected", function(){
+    if(peer !== callPeer || peer.destroyed) return;
+    if(st.phase === "waiting" || st.phase === "connecting" ||
+       st.phase === "connected"){
+      if(st.phase !== "connected") st.signaling = "reconnecting";
+      renderCall();
+      try{ peer.reconnect(); }catch(e){}
+      /* If reconnect() does not take (still disconnected after a
+         while), the retry loop re-registers the same ID. During a
+         connected call only signaling is restored — media and the
+         Peer object are left alone. */
+      if(st.role === "host" && st.phase !== "connected")
+        callScheduleHostRetry();
+    }
+  });
+  peer.on("close", function(){
+    if(peer !== callPeer) return;
+    if(st.role === "host" && st.phase !== "connected" &&
+       st.phase !== "home" && st.phase !== "join")
+      callScheduleHostRetry();
+    else if(st.role === "guest" && st.phase === "connecting")
+      callCleanup("callNetError", "join");
+  });
+}
+/* Acquire camera/mic, then register the peer. Shared by create,
+   guest-join and host-resume. A restored host whose media cannot
+   be reacquired automatically keeps the room + link on screen
+   with a tap-to-resume button — it never vanishes. */
+function callStartMedia(restore){
+  var st = callState;
+  var gen = ++callGen;
+  if(typeof Peer === "undefined"){
+    st.starting = false;
+    if(st.role === "host" && restore){
+      st.phase = "waiting"; st.needsResume = true;
+      st.errorKey = "callLibFail"; renderCall();
+    } else if(st.role === "host"){
+      callClearHost();
+      st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
+      st.errorKey = "callLibFail"; callSetRoomInUrl(""); renderCall();
+    } else {
+      st.phase = "join"; st.errorKey = "callLibFail"; renderCall();
+    }
+    return;
+  }
+  st.starting = true;
+  st.errorKey = "";
+  renderCall();
+  callGetMedia(st.mode).then(function(stream){
+    if(gen !== callGen){
+      stream.getTracks().forEach(function(tr){
+        try{ tr.stop(); }catch(e){}
+      });
+      return;
+    }
+    callLocalStream = stream;
+    st.cameraOn = st.mode === "video";
+    st.starting = false;
+    st.needsResume = false;
+    st.signaling = "reconnecting";
+    if(st.phase !== "connected") st.phase = "connecting";
+    renderCall();
+    callCreatePeer();
+    if(st.role === "guest"){
+      /* Host peer exists but never answers (paused, busy, gone):
+         fail clearly with retry instead of spinning forever. */
+      clearTimeout(callGuestTimer);
+      callGuestTimer = setTimeout(function(){
+        if(callState.role === "guest" && callState.phase === "connecting" &&
+           !callState.hostConnected)
+          callCleanup("callHostNotReady", "join");
+      }, 30000);
+    }
+  }).catch(function(err){
+    if(gen !== callGen) return;
+    st.starting = false;
+    st.signaling = "";
+    st.errorKey = callMediaErrorKey(err, st.mode);
+    if(st.role === "host" && restore){
+      /* Saved room: keep the same link visible, tap to resume. */
+      st.phase = "waiting"; st.needsResume = true;
+      renderCall();
+      toast(t(st.errorKey), 6000);
+    } else if(st.role === "host"){
+      /* Fresh room that never started: back to create screen. */
+      callClearHost();
+      st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
+      callSetRoomInUrl("");
+      renderCall();
+    } else {
+      st.phase = "join";
+      renderCall();
     }
   });
 }
 function callBegin(role, mode){
   var st = callState;
-  if(st.starting || st.phase === "waiting" || st.phase === "connected")
+  if(st.starting || st.phase === "waiting" ||
+     st.phase === "connected" || st.phase === "connecting")
     return;
-  if(typeof Peer === "undefined"){
-    st.errorKey = "callLibFail"; renderCall(); return;
-  }
   st.role = role; st.mode = mode; st.errorKey = "";
   st.muted = false; st.facing = "user";
   st.remoteMode = null; st.remoteCameraOn = false;
-  st.starting = true; st.phase = "connecting";
-  callHostRetried = false;
+  st.needsResume = false; st.signaling = ""; st.restored = false;
+  st.hostConnected = false;
+  callReconnectAttempts = 0;
+  if(role === "guest"){
+    st.lastGuestMode = mode;
+    st.hostNameAnnounced = false;
+  }
+  if(role === "host"){
+    st.createdAt = Date.now();
+    st.createMode = mode;
+    /* Save BEFORE anything can interrupt us: from this moment the
+       room survives leaving, reloading and reopening. History
+       keeps every generated link — a new one never erases old. */
+    callSaveHost();
+    callHistoryUpsert(st.room, mode, st.createdAt);
+    callSetRoomInUrl(st.room);
+  }
+  st.phase = "connecting";
   renderCall();
-  callGetMedia(mode).then(function(stream){
-    callLocalStream = stream;
-    st.cameraOn = mode === "video";
-    st.starting = false;
-    renderCall();
-    callCreatePeer();
-  }).catch(function(err){
-    st.starting = false;
-    st.phase = role === "guest" ? "join" : "home";
-    if(role !== "guest"){ st.role = null; st.room = ""; }
-    st.errorKey = callMediaErrorKey(err, mode);
-    renderCall();
-  });
+  callStartMedia(false);
 }
-function callEnterGuest(room){
+/* Bring a saved host room back: same link on screen, same peer
+   ID, camera/mic reacquired (tap-to-resume if the browser
+   refuses). autoStart=false keeps it parked (needsResume) while
+   the user is on another screen; opening the call screen then
+   resumes it. */
+function callRestoreHost(saved, autoStart, messageKey){
+  var st = callState;
+  st.role = "host"; st.room = saved.room; st.mode = saved.mode;
+  st.createMode = saved.mode; st.createdAt = saved.createdAt || Date.now();
+  st.phase = "waiting"; st.needsResume = true; st.restored = true;
+  st.muted = false; st.cameraOn = false; st.facing = "user";
+  st.remoteMode = null; st.remoteCameraOn = false;
+  st.startedAt = 0; st.errorKey = ""; st.signaling = "";
+  st.starting = false;
+  callReconnectAttempts = 0;
+  st.hostConnected = false;
+  callSaveHost();
+  callHistoryUpsert(st.room, st.mode, st.createdAt);
+  if(autoStart){
+    switchView("call");
+    callSetRoomInUrl(st.room);
+    renderCall();
+    if(messageKey) toast(t(messageKey), 6000);
+    callResumeHost();
+  } else {
+    renderCall();
+  }
+}
+function callResumeHost(){
+  var st = callState;
+  if(st.role !== "host" || st.starting) return;
+  if(st.phase !== "waiting" && st.phase !== "connecting") return;
+  if(callStreamLive()){
+    st.needsResume = false;
+    if(!callPeer || callPeer.destroyed){
+      st.signaling = "reconnecting";
+      st.phase = "connecting";
+      renderCall();
+      callCreatePeer();
+    } else if(callPeer.disconnected){
+      st.signaling = "reconnecting";
+      renderCall();
+      try{ callPeer.reconnect(); }catch(e){}
+      callScheduleHostRetry();
+    } else {
+      st.signaling = "online";
+      if(st.phase === "connecting") st.phase = "waiting";
+      renderCall();
+    }
+    return;
+  }
+  st.phase = "waiting";
+  callStartMedia(true);
+}
+/* Returning to the page (app switch, tab switch, bfcache, back
+   online, opening the call screen): make sure a waiting host is
+   really live again with the same link — reconnect signaling or
+   reacquire media as needed, never silently expire. */
+function callEnsureHostLive(){
+  var st = callState;
+  if(typeof st === "undefined" || !st) return;
+  if(st.role !== "host") return;
+  if(st.phase === "connected"){
+    if(!callStreamLive() || !callPeer || callPeer.destroyed){
+      /* Page was frozen/killed mid-call: fall back to waiting on
+         the same link so the other person can rejoin it. */
+      callTeardown();
+      st.phase = "waiting"; st.startedAt = 0;
+      st.remoteMode = null; st.remoteCameraOn = false;
+      st.needsResume = true;
+      callResumeHost();
+    }
+    return;
+  }
+  if(st.phase !== "waiting" && st.phase !== "connecting") return;
+  if(st.starting) return;
+  callResumeHost();
+  var local = $("callLocalVideo");
+  if(local && local.srcObject){
+    var p = local.play(); if(p && p.catch) p.catch(function(){});
+  }
+}
+function callEnterGuest(room, autoJoin){
   if(!callRoomValid(room)) return false;
+  /* Your own generated link (active or anywhere in history) on
+     your own device is the host Waiting screen with a clear
+     Bangla message — never the guest join page, whether opened
+     directly or pasted into the paste box. */
+  var saved = callLoadHost();
+  if(saved && saved.room === room){
+    if(callState.role === "host" && callState.room === room &&
+       (callState.phase === "waiting" ||
+        callState.phase === "connecting" ||
+        callState.phase === "connected")){
+      switchView("call");
+      toast(t("callOwnLink"), 6000);
+      callEnsureHostLive();
+      return true;
+    }
+    callRestoreHost(saved, true, "callOwnLink");
+    return true;
+  }
+  var own = callHistoryFind(room);
+  if(own){
+    callConnectHistoryEntry(own, "callOwnLink");
+    return true;
+  }
   callState.room = room;
   callState.role = "guest";
   callState.phase = "join";
   callState.errorKey = "";
+  callState.needsResume = false;
+  callState.signaling = "";
+  callState.hostConnected = false;
+  callSetRoomInUrl(room);
   switchView("call");
   renderCall();
+  if(autoJoin) callMaybeAutoJoin();
   return true;
 }
-function callCopyLink(){
-  var link = callLinkFor(callState.room);
+/* Opening a friend's link connects as fast as possible: if
+   camera+mic permission is already granted, join with video
+   immediately; otherwise the big join buttons ask right away. */
+function callMaybeAutoJoin(){
+  if(callState.role !== "guest" || callState.phase !== "join") return;
+  if(!callCurrentNameInput()){
+    /* Name asked first even on an opened link. */
+    callRequireName({type:"join", mode:"video"});
+    return;
+  }
+  if(!navigator.permissions || !navigator.permissions.query) return;
+  Promise.all([
+    navigator.permissions.query({name:"camera"}),
+    navigator.permissions.query({name:"microphone"})
+  ]).then(function(results){
+    if(callState.role !== "guest" || callState.phase !== "join") return;
+    if(results[0].state === "granted" && results[1].state === "granted")
+      callBegin("guest", "video");
+  }).catch(function(){});
+}
+function callCopyLink(room){
+  var link = callLinkFor(room || callState.room);
   function done(){ toast(t("callCopied"), 5000); }
   function fail(){
     var input = $("callLinkInput");
-    if(input && !$("callLinkBox").hidden){
+    if(input && !$("callLinkBox").hidden &&
+       (!room || room === callState.room)){
       input.focus(); input.select();
       try{
         if(document.execCommand("copy")){ done(); return; }
@@ -4768,13 +5950,23 @@ function callCopyLink(){
     navigator.clipboard.writeText(link).then(done).catch(fail);
   else fail();
 }
-function callVideoSender(){
-  if(!callMedia || !callMedia.peerConnection) return null;
-  var senders = callMedia.peerConnection.getSenders();
-  for(var i = 0; i < senders.length; i++)
-    if(senders[i].track && senders[i].track.kind === "video")
-      return senders[i];
-  return null;
+function callShareLink(room){
+  var link = callLinkFor(room || callState.room);
+  if(navigator.share){
+    navigator.share({title:t("callTitle"),
+                     text:t("callShareText"), url:link})
+      .catch(function(){});
+  } else callCopyLink(room);
+}
+function callReplaceVideoTrackEverywhere(track){
+  Object.keys(callPeers).forEach(function(id){
+    var entry = callPeers[id];
+    if(!entry.media || !entry.media.peerConnection) return;
+    entry.media.peerConnection.getSenders().forEach(function(sender){
+      if(sender.track && sender.track.kind === "video" && track)
+        sender.replaceTrack(track).catch(function(){});
+    });
+  });
 }
 function callSetCamera(on){
   var st = callState;
@@ -4782,8 +5974,7 @@ function callSetCamera(on){
   if(!on){
     var real = callRealVideoTrack();
     var ph = callPlaceholder();
-    var sender = callVideoSender();
-    if(sender && ph) sender.replaceTrack(ph).catch(function(){});
+    if(ph) callReplaceVideoTrackEverywhere(ph);
     if(real){
       callLocalStream.removeTrack(real);
       try{ real.stop(); }catch(e){}
@@ -4791,7 +5982,7 @@ function callSetCamera(on){
     if(ph && callLocalStream.getVideoTracks().indexOf(ph) < 0)
       callLocalStream.addTrack(ph);
     st.cameraOn = false;
-    callSendData({type:"camera", on:false, mode:st.mode});
+    callBroadcastData({type:"camera", on:false, mode:st.mode});
     renderCall();
     return;
   }
@@ -4804,22 +5995,278 @@ function callSetCamera(on){
   }).then(function(stream){
     var track = stream.getVideoTracks()[0];
     if(!track) throw new Error("no-video");
-    var sender = callVideoSender();
-    if(callMedia && !sender){
-      try{ track.stop(); }catch(e){}
-      toast(t("callCamOnFail"), 5000);
-      return;
-    }
-    if(sender) sender.replaceTrack(track).catch(function(){});
+    callReplaceVideoTrackEverywhere(track);
     if(callPlaceholderTrack)
       callLocalStream.removeTrack(callPlaceholderTrack);
     callLocalStream.addTrack(track);
     st.cameraOn = true;
     if(st.mode === "audio") st.mode = "video";
-    callSendData({type:"camera", on:true, mode:st.mode});
+    callBroadcastData({type:"camera", on:true, mode:st.mode});
     renderCall();
   }).catch(function(){ toast(t("callCamOnFail"), 5000); });
 }
+
+/* ---- Name first ----
+   Generate/join only after a name: if none is saved, ask
+   "আপনার নাম লিখুন" first, with a continue-as-অতিথি option.
+   The saved name is prefilled next time and editable anytime. */
+function callCurrentNameInput(){
+  var ids = ["callNameInput", "callJoinNameInput", "callStageNameInput"];
+  for(var i = 0; i < ids.length; i++){
+    var el = $(ids[i]);
+    if(el && el.value.trim()) return el.value.trim().slice(0, 40);
+  }
+  return callState.name || callLoadName() || "";
+}
+function callRequireName(pending){
+  var name = callCurrentNameInput();
+  if(name){
+    callSaveName(name);
+    $("callNamePrompt").hidden = true;
+    callPendingNameAction = null;
+    return true;
+  }
+  callPendingNameAction = pending;
+  $("callNamePrompt").hidden = false;
+  var focusEl = callState.phase === "join"
+    ? $("callJoinNameInput") : $("callNameInput");
+  if(focusEl && focusEl.offsetParent !== null) focusEl.focus();
+  $("callNamePrompt").scrollIntoView({behavior:"smooth", block:"center"});
+  return false;
+}
+function callRunPendingNameAction(){
+  var pending = callPendingNameAction;
+  callPendingNameAction = null;
+  $("callNamePrompt").hidden = true;
+  if(!pending) return;
+  if(pending.type === "create"){
+    callState.room = callMakeRoomId();
+    callBegin("host", callState.createMode);
+  } else if(pending.type === "join"){
+    callBegin("guest", pending.mode || "video");
+  } else if(pending.type === "paste"){
+    callEnterGuest(pending.room, false);
+  } else if(pending.type === "connect"){
+    var entry = callHistoryFind(pending.room);
+    if(entry) callConnectHistoryEntry(entry);
+  }
+}
+$("callNameContinueBtn").addEventListener("click", function(){
+  var name = callCurrentNameInput();
+  if(!name){
+    var focusEl = callState.phase === "join"
+      ? $("callJoinNameInput") : $("callNameInput");
+    if(focusEl) focusEl.focus();
+    toast(t("callNamePromptTitle"), 4500);
+    return;
+  }
+  callSaveName(name);
+  callRunPendingNameAction();
+});
+$("callNameGuestBtn").addEventListener("click", function(){
+  callSaveName(t("callGuestLabel"));
+  ["callNameInput", "callJoinNameInput", "callStageNameInput"]
+    .forEach(function(id){ $(id).value = callState.name; });
+  callRunPendingNameAction();
+});
+$("callStageNameSave").addEventListener("click", function(){
+  var name = $("callStageNameInput").value.trim().slice(0, 40);
+  if(!name){ $("callStageNameInput").focus(); return; }
+  callSaveName(name);
+  callBroadcastData({type:"name", name:callState.name});
+  toast(t("callLabelSaved"), 4000);
+  renderCall();
+});
+$("callCopyCodeBtn").addEventListener("click", function(){
+  var code = callState.room;
+  function done(){ toast(t("callCodeCopied"), 4500); }
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(code).then(done).catch(function(){
+      toast(code, 6000);
+    });
+  else toast(code, 6000);
+});
+
+/* ---- History list UI ---- */
+function callHistoryWhen(ts){
+  if(!ts) return "";
+  try{
+    return new Date(ts).toLocaleString(
+      LANG === "bn" ? "bn-BD" : "en-GB",
+      {day:"numeric", month:"short", year:"numeric",
+       hour:"numeric", minute:"2-digit"});
+  }catch(e){ return new Date(ts).toLocaleString(); }
+}
+function renderCallHistory(){
+  var listEl = $("callHistoryList");
+  if(!listEl) return;
+  /* Never rebuild under the user's fingers while they type a
+     label — the next render after saving/blur refreshes it. */
+  var active = document.activeElement;
+  if(active && active.classList &&
+     active.classList.contains("hist-label-input")) return;
+  var st = callState;
+  var list = callHistoryLoad();
+  var saved = callLoadHost();
+  var activeRoom = (st.role === "host" && st.room) ? st.room
+    : (saved ? saved.room : "");
+  var clearBtn = $("callClearAllBtn");
+  clearBtn.hidden = list.length === 0;
+  var clearArmed = Date.now() < callClearAllArmUntil;
+  clearBtn.classList.toggle("armed", clearArmed);
+  clearBtn.textContent = t(clearArmed ? "callClearAllConfirm" : "callClearAll");
+  listEl.innerHTML = "";
+  if(!list.length){
+    var empty = document.createElement("p");
+    empty.className = "call-history-empty";
+    empty.textContent = t("callHistoryEmpty");
+    listEl.appendChild(empty);
+    return;
+  }
+  list.forEach(function(entry){
+    var isActive = entry.room === activeRoom;
+    var item = document.createElement("div");
+    item.className = "hist-item" + (isActive ? " active" : "");
+    /* Whole entry head = one tap connect/resume this exact room.
+       Copy/share/delete/label are separate controls below, so
+       they never trigger connect. */
+    var main = document.createElement("button");
+    main.type = "button";
+    main.className = "hist-main";
+    main.setAttribute("data-hist-connect", entry.room);
+    main.disabled = st.starting || st.phase === "connected";
+    var titleRow = document.createElement("div");
+    titleRow.className = "hist-title-row";
+    var title = document.createElement("span");
+    title.className = "hist-title";
+    title.textContent = entry.label ||
+      (t("callHistoryUntitled") + " · …" + entry.room.slice(-6));
+    var modeChip = document.createElement("span");
+    modeChip.className = "hist-chip mode";
+    modeChip.textContent = t(entry.mode === "audio" ? "callAudio" : "callVideo");
+    var statusChip = document.createElement("span");
+    statusChip.className = "hist-chip " + (isActive ? "live" : "paused");
+    statusChip.textContent = isActive
+      ? t(st.needsResume ? "callHistoryActivePaused" : "callHistoryActive")
+      : t("callHistoryPaused");
+    titleRow.appendChild(title);
+    titleRow.appendChild(modeChip);
+    titleRow.appendChild(statusChip);
+    var meta = document.createElement("div");
+    meta.className = "hist-meta";
+    meta.textContent = t("callHistoryMade",
+      {when:callHistoryWhen(entry.createdAt)}) + " · " +
+      callLinkFor(entry.room);
+    var connect = document.createElement("div");
+    connect.className = "hist-connect";
+    connect.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" ' +
+      'stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 ' +
+      '19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 ' +
+      '2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 ' +
+      '2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
+    var connectText = document.createElement("span");
+    connectText.textContent =
+      t(isActive ? "callConnectActive" : "callConnect");
+    connect.appendChild(connectText);
+    main.appendChild(titleRow);
+    main.appendChild(meta);
+    main.appendChild(connect);
+    item.appendChild(main);
+    /* Label: কার জন্য — editable, saved per link. */
+    var labelRow = document.createElement("div");
+    labelRow.className = "hist-label-row";
+    var labelInput = document.createElement("input");
+    labelInput.type = "text";
+    labelInput.className = "hist-label-input";
+    labelInput.maxLength = 60;
+    labelInput.value = entry.label || "";
+    labelInput.placeholder = t("callLabelPlaceholder");
+    labelInput.setAttribute("data-hist-label", entry.room);
+    labelInput.setAttribute("aria-label", t("callLabelPlaceholder"));
+    var saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "hist-small-btn save";
+    saveBtn.textContent = t("callLabelSave");
+    saveBtn.setAttribute("data-hist-action", "label-save");
+    saveBtn.setAttribute("data-hist-room", entry.room);
+    labelRow.appendChild(labelInput);
+    labelRow.appendChild(saveBtn);
+    item.appendChild(labelRow);
+    var actions = document.createElement("div");
+    actions.className = "hist-actions";
+    [["copy", "callHistCopy", ""],
+     ["share", "callHistShare", ""],
+     ["delete", "callHistDelete", "danger"]].forEach(function(spec){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hist-small-btn" + (spec[2] ? " " + spec[2] : "");
+      var armed = spec[0] === "delete" &&
+        Date.now() < (callHistDeleteArm[entry.room] || 0);
+      if(armed) btn.classList.add("armed");
+      btn.textContent = t(armed ? "callHistDeleteConfirm" : spec[1]);
+      btn.setAttribute("data-hist-action", spec[0]);
+      btn.setAttribute("data-hist-room", entry.room);
+      actions.appendChild(btn);
+    });
+    item.appendChild(actions);
+    listEl.appendChild(item);
+  });
+}
+/* One tap on a history entry = host that exact room again.
+   Only one room can be active: the previous active room pauses
+   into history (plain Bangla toast + the note above the list). */
+function callConnectHistoryEntry(entry, messageKey){
+  var st = callState;
+  if(!entry || !callRoomValid(entry.room)) return;
+  if(st.phase === "connected"){
+    toast(t("callHistoryConnectedWarn"), 6500);
+    return;
+  }
+  if(st.role === "host" && st.room === entry.room &&
+     (st.phase === "waiting" || st.phase === "connecting")){
+    switchView("call");
+    callEnsureHostLive();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  var saved = callLoadHost();
+  var previousRoom = (st.role === "host" && st.room) ? st.room
+    : (saved ? saved.room : "");
+  var switching = previousRoom && previousRoom !== entry.room;
+  if(st.phase === "waiting" || st.phase === "connecting" ||
+     st.phase === "join"){
+    if(st.role === "host")
+      callBroadcastData({type:"room-ended"});
+    else if(st.role === "guest")
+      callBroadcastData({type:"leave"});
+    callTeardown();
+  }
+  callRestoreHost(
+    {room:entry.room, mode:entry.mode, createdAt:entry.createdAt},
+    true,
+    messageKey || (switching ? "callHistorySwitched"
+                             : "callHistoryConnecting"));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function callDeleteHistoryEntry(room){
+  var st = callState;
+  var isActive = (st.role === "host" && st.room === room) ||
+    (callLoadHost() && callLoadHost().room === room);
+  callHistoryRemove(room);
+  if(isActive){
+    /* Deleting the active link ends the room for everyone. */
+    callBroadcastData({type:"room-ended"});
+    setTimeout(function(){
+      callCleanup("callDeleted", "home", {deleteHistory:true});
+    }, 250);
+  } else {
+    toast(t("callHistDeleted"), 5000);
+    renderCall();
+  }
+}
+
 $("callModeVideo").addEventListener("click", function(){
   callState.createMode = "video"; renderCall();
 });
@@ -4827,39 +6274,185 @@ $("callModeAudio").addEventListener("click", function(){
   callState.createMode = "audio"; renderCall();
 });
 $("callCreateBtn").addEventListener("click", function(){
+  if(!callRequireName({type:"create"})) return;
   callState.room = callMakeRoomId();
   callBegin("host", callState.createMode);
 });
 $("callJoinVideoBtn").addEventListener("click", function(){
+  if(!callRequireName({type:"join", mode:"video"})) return;
   callBegin("guest", "video");
 });
 $("callJoinAudioBtn").addEventListener("click", function(){
+  if(!callRequireName({type:"join", mode:"audio"})) return;
   callBegin("guest", "audio");
+});
+$("callGuestRetryBtn").addEventListener("click", function(){
+  var mode = callState.lastGuestMode || "video";
+  if(!callRequireName({type:"join", mode:mode})) return;
+  callBegin("guest", mode);
+});
+$("callMakeOwnBtn").addEventListener("click", function(){
+  var saved = callLoadHost();
+  if(saved){ callRestoreHost(saved, true, "callRestored"); return; }
+  callState.phase = "home"; callState.role = null;
+  callState.room = ""; callState.errorKey = "";
+  callSetRoomInUrl("");
+  switchView("call");
+  renderCall();
 });
 $("callJoinGoBtn").addEventListener("click", function(){
   var room = callParseRoom($("callJoinInput").value);
   if(!room){
-    callState.errorKey = "callBadLink"; renderCall(); return;
+    callState.errorKey = "callBadLink"; renderCall();
+    toast(t("callBadLink"), 6000);
+    return;
   }
-  try{
-    var q = new URLSearchParams(location.search);
-    q.set("room", room); q.set("view", "call");
-    history.replaceState(null, "", "?" + q.toString());
-  }catch(e){}
-  callEnterGuest(room);
+  /* Name first, then join. Pasting your OWN generated link:
+     host Waiting screen with a clear Bangla message — never
+     guest join. callEnterGuest checks history/active room.
+     Paste keeps the audio/video choice (no auto-join). */
+  var hn = $("callJoinInput").value.match(/[?&]hn=([^&\s]+)/);
+  if(hn){
+    try{ callState.invitedBy = decodeURIComponent(hn[1]).slice(0, 40); }
+    catch(e){}
+  }
+  if(!callRequireName({type:"paste", room:room})) return;
+  callEnterGuest(room, false);
 });
 $("callJoinInput").addEventListener("keydown", function(e){
   if(e.key === "Enter") $("callJoinGoBtn").click();
 });
-$("callCopyBtn").addEventListener("click", callCopyLink);
-$("callCopyCtlBtn").addEventListener("click", callCopyLink);
-$("callShareBtn").addEventListener("click", function(){
-  var link = callLinkFor(callState.room);
-  if(navigator.share){
-    navigator.share({title:t("callTitle"),
-                     text:t("callShareText"), url:link})
-      .catch(function(){});
-  } else callCopyLink();
+$("callCopyBtn").addEventListener("click", function(){ callCopyLink(); });
+$("callCopyCtlBtn").addEventListener("click", function(){ callCopyLink(); });
+$("callShareBtn").addEventListener("click", function(){ callShareLink(); });
+$("callResumeBtn").addEventListener("click", function(){
+  callResumeHost();
+});
+$("callDeleteBtn").addEventListener("click", function(){
+  if(Date.now() < callDeleteArmUntil){
+    callDeleteArmUntil = 0;
+    clearTimeout(callDeleteArmTimer);
+    callBroadcastData({type:"room-ended"});
+    setTimeout(function(){
+      callCleanup("callDeleted", "home", {deleteHistory:true});
+    }, 250);
+    return;
+  }
+  callDeleteArmUntil = Date.now() + 5000;
+  renderCall();
+  clearTimeout(callDeleteArmTimer);
+  callDeleteArmTimer = setTimeout(function(){
+    callDeleteArmUntil = 0; renderCall();
+  }, 5100);
+});
+$("callNewLinkBtn").addEventListener("click", function(){
+  /* Pause this room into history, back to Generate — old link
+     is NOT deleted and can be reconnected from history. */
+  callBroadcastData({type:"room-ended"});
+  callTeardown();
+  var st = callState;
+  st.phase = "home"; st.role = null; st.room = ""; st.createdAt = 0;
+  st.starting = false; st.cameraOn = false; st.muted = false;
+  st.needsResume = false; st.signaling = ""; st.errorKey = "";
+  st.hostConnected = false;
+  callClearHost();
+  callSetRoomInUrl("");
+  switchView("call");
+  renderCall();
+  toast(t("callHistoryPausedNew"), 6500);
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+$("callClearAllBtn").addEventListener("click", function(){
+  if(Date.now() < callClearAllArmUntil){
+    callClearAllArmUntil = 0;
+    clearTimeout(callClearAllArmTimer);
+    callHistorySave([]);
+    if(callState.role === "host" &&
+       (callState.phase === "waiting" ||
+        callState.phase === "connecting" ||
+        callState.phase === "connected")){
+      callBroadcastData({type:"room-ended"});
+      setTimeout(function(){
+        callCleanup("callClearAllDone", "home");
+      }, 250);
+    } else {
+      callClearHost();
+      toast(t("callClearAllDone"), 5500);
+      renderCall();
+    }
+    return;
+  }
+  callClearAllArmUntil = Date.now() + 5000;
+  renderCallHistory();
+  clearTimeout(callClearAllArmTimer);
+  callClearAllArmTimer = setTimeout(function(){
+    callClearAllArmUntil = 0; renderCallHistory();
+  }, 5100);
+});
+$("callHistoryList").addEventListener("click", function(e){
+  var actionBtn = e.target.closest("[data-hist-action]");
+  if(actionBtn){
+    var room = actionBtn.getAttribute("data-hist-room");
+    var action = actionBtn.getAttribute("data-hist-action");
+    if(action === "copy") callCopyLink(room);
+    else if(action === "share") callShareLink(room);
+    else if(action === "label-save"){
+      var input = document.querySelector(
+        '[data-hist-label="' + room + '"]');
+      var list = callHistoryLoad();
+      list.forEach(function(o){
+        if(o.room === room)
+          o.label = String(input ? input.value : "").trim().slice(0, 60);
+      });
+      callHistorySave(list);
+      if(input) input.blur();
+      toast(t("callLabelSaved"), 4000);
+      renderCallHistory();
+    } else if(action === "delete"){
+      if(Date.now() < (callHistDeleteArm[room] || 0)){
+        delete callHistDeleteArm[room];
+        callDeleteHistoryEntry(room);
+      } else {
+        callHistDeleteArm[room] = Date.now() + 5000;
+        renderCallHistory();
+        setTimeout(function(){
+          if(Date.now() >= (callHistDeleteArm[room] || 0)){
+            delete callHistDeleteArm[room];
+            renderCallHistory();
+          }
+        }, 5100);
+      }
+    }
+    return;
+  }
+  var main = e.target.closest("[data-hist-connect]");
+  if(main && !main.disabled){
+    var entry = callHistoryFind(main.getAttribute("data-hist-connect"));
+    if(entry && callRequireName({type:"connect", room:entry.room}))
+      callConnectHistoryEntry(entry);
+  }
+});
+$("callHistoryList").addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var input = e.target.closest("[data-hist-label]");
+  if(!input) return;
+  var room = input.getAttribute("data-hist-label");
+  var btn = document.querySelector(
+    '[data-hist-action="label-save"][data-hist-room="' + room + '"]');
+  if(btn) btn.click();
+});
+function callSyncNameInputs(value){
+  callSaveName(value);
+  $("callNameInput").value = callState.name;
+  $("callJoinNameInput").value = callState.name;
+  $("callStageNameInput").value = callState.name;
+  callBroadcastData({type:"name", name:callState.name});
+}
+$("callNameInput").addEventListener("change", function(){
+  callSyncNameInputs(this.value);
+});
+$("callJoinNameInput").addEventListener("change", function(){
+  callSyncNameInputs(this.value);
 });
 $("callMuteBtn").addEventListener("click", function(){
   if(!callLocalStream) return;
@@ -4867,6 +6460,7 @@ $("callMuteBtn").addEventListener("click", function(){
   callLocalStream.getAudioTracks().forEach(function(tr){
     tr.enabled = !callState.muted;
   });
+  callBroadcastData({type:"mute", muted:callState.muted});
   renderCall();
 });
 $("callCameraBtn").addEventListener("click", function(){
@@ -4885,8 +6479,7 @@ $("callSwitchBtn").addEventListener("click", function(){
     var track = stream.getVideoTracks()[0];
     if(!track) throw new Error("no-video");
     var old = callRealVideoTrack();
-    var sender = callVideoSender();
-    if(sender) sender.replaceTrack(track).catch(function(){});
+    callReplaceVideoTrackEverywhere(track);
     if(old){ callLocalStream.removeTrack(old); try{ old.stop(); }catch(e){} }
     callLocalStream.addTrack(track);
     st.facing = next;
@@ -4895,13 +6488,40 @@ $("callSwitchBtn").addEventListener("click", function(){
 });
 $("callHangupBtn").addEventListener("click", function(){
   var backTo = callState.role === "guest" ? "join" : "home";
-  callSendData({type:"hangup"});
-  /* Give the hangup message a moment to leave before closing. */
+  /* Host ending closes the room for everyone (link stays paused
+     in history); guest leaving only removes themselves. */
+  callBroadcastData({type:callState.role === "host"
+    ? "room-ended" : "leave"});
   setTimeout(function(){ callCleanup("callYouHungUp", backTo); }, 250);
 });
+/* Leaving to share the link must not kill the room: visibility
+   changes only save state; returning re-checks signaling/media
+   and reconnects with the SAME link if needed. */
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden"){
+    callSaveHost();
+  } else {
+    callEnsureHostLive();
+  }
+});
+window.addEventListener("pageshow", function(){
+  callEnsureHostLive();
+});
+window.addEventListener("online", function(){
+  callEnsureHostLive();
+});
 window.addEventListener("pagehide", function(){
-  try{ if(callMedia) callMedia.close(); }catch(e){}
+  callSaveHost();
+  if(callState.role === "host" &&
+     (callState.phase === "waiting" || callState.phase === "connecting"))
+    callState.needsResume = true;
+  Object.keys(callPeers).forEach(function(id){
+    var entry = callPeers[id];
+    try{ if(entry.media) entry.media.close(); }catch(e){}
+    try{ if(entry.data) entry.data.close(); }catch(e){}
+  });
   try{ if(callPeer) callPeer.destroy(); }catch(e){}
+  callPeer = null;
   if(callLocalStream) callLocalStream.getTracks().forEach(function(tr){
     try{ tr.stop(); }catch(e){}
   });
@@ -5171,6 +6791,9 @@ function applyLang(lang, updateUrl){
   $("menuDrawer").setAttribute("aria-label", t("menuTitle"));
   updateHeroForView();
   renderSpeedTexts();
+  $("callNameInput").placeholder = t("callNamePlaceholder");
+  $("callJoinNameInput").placeholder = t("callNamePlaceholder");
+  $("callStageNameInput").placeholder = t("callNamePlaceholder");
   renderCall();
   if(currentDownload){
     $("downloadBarText").textContent = downloadBarText(currentDownload);
@@ -5257,16 +6880,38 @@ $("installModal").addEventListener("click", function(e){
     if(q.get("lang") === "en") LANG = "en";
     var v = q.get("view");
     if(v === "speed" || v === "call" || v === "download") startView = v;
-    room = q.get("room") || "";
+    room = q.get("c") || q.get("room") || "";
+    if(q.get("hn")) callState.invitedBy = q.get("hn").slice(0, 40);
     shared = q.get("url") || q.get("text") || q.get("link") || "";
   }catch(e){}
   var url = firstUrl(shared);
-  var toWelcome = !room && !startView && !url;
-  suppressRestoreToast = toWelcome || !!room;
+  var savedHost = callLoadHost();
+  var toWelcome = !room && !startView && !url && !savedHost;
+  suppressRestoreToast = toWelcome || !!room || !!savedHost;
+  callState.name = callLoadName();
+  $("callNameInput").value = callState.name;
+  $("callJoinNameInput").value = callState.name;
   applyLang(LANG, false);
   if(room && callRoomValid(room)){
     restorePersisted();
-    callEnterGuest(room);
+    /* Own link -> host Waiting; friend's link -> guest, joining
+       as fast as possible if permission is already granted. */
+    callEnterGuest(room, true);
+    return;
+  }
+  if(savedHost){
+    /* A created room never silently disappears: reopening or
+       reloading restores the host Waiting screen with the SAME
+       link. An explicit download/speed/shared-url visit keeps it
+       parked in history/active state; opening ফ্রি কল resumes. */
+    restorePersisted();
+    if(toWelcome || startView === "call" || (!startView && !url)){
+      callRestoreHost(savedHost, true, "callRestored");
+    } else {
+      callRestoreHost(savedHost, false);
+      if(startView) switchView(startView);
+      if(url){ input.value = url; updateDetect(); search(); }
+    }
     return;
   }
   if(toWelcome){
