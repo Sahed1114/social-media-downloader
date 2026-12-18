@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sahed1114.github.io/NexLink/sitemap.xml
