@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="16">
+<meta name="app-version" content="17">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -513,8 +513,51 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 .call-big-btn:disabled{opacity:.6;cursor:wait}
 .call-big-btn.audio{background:linear-gradient(150deg,var(--brand),var(--brand-d));
   box-shadow:0 12px 28px rgba(5,150,105,.35)}
-.call-join-btns{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px}
-.call-join-btns .call-big-btn{margin-top:9px;font-size:17.5px;padding:0 8px}
+.call-join-btns{display:block;margin-top:6px}
+.call-join-btns .call-big-btn{margin-top:9px;padding:0 8px}
+/* WhatsApp call-link landing: host name, own preview, one big
+   Join button, audio-only smaller underneath. */
+.call-invited-avatar{width:64px;height:64px;margin:12px auto 0;border-radius:50%;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:32px;font-weight:800;
+  box-shadow:0 12px 28px rgba(124,58,237,.35)}
+.call-invited{text-align:center;font-size:21px;font-weight:800;line-height:1.45;
+  color:var(--ink);margin:13px auto 0;max-width:24em}
+.call-invited-sub{text-align:center;color:var(--muted);font-size:14.5px;
+  margin:7px auto 0;max-width:28em;line-height:1.6}
+.call-preview{position:relative;margin-top:17px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,#0b1226,#172554 60%,#1e3a5f);color:#fff;
+  height:min(36svh,430px);min-height:230px}
+.call-preview video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;transform:scaleX(-1)}
+.call-preview-ph{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;text-align:center;padding:22px}
+.call-preview-ph[hidden]{display:none}
+.call-preview-ph .cp-avatar{width:76px;height:76px;border-radius:50%;
+  background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.call-preview-ph .cp-avatar svg{width:38px;height:38px;stroke:#fff}
+.call-preview-ph .cp-main{font-weight:800;font-size:17.5px;line-height:1.5;max-width:21em}
+.call-preview-ph .cp-sub{color:#b9c8e8;font-size:14.5px;line-height:1.6;max-width:25em}
+.call-preview-chip{position:absolute;left:13px;bottom:13px;z-index:2;
+  background:rgba(3,7,18,.62);color:#fff;font-weight:700;font-size:14px;
+  padding:6px 12px;border-radius:999px}
+.call-join-main{min-height:66px;font-size:20.5px;width:100%;
+  background:linear-gradient(150deg,#00a884,#008069);
+  box-shadow:0 14px 32px rgba(0,168,132,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+.call-join-audio{width:100%;margin-top:11px;min-height:52px;border-radius:15px;
+  border:2px solid var(--line);background:transparent;color:var(--ink);
+  font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;gap:9px;font-family:inherit}
+.call-join-audio svg{width:21px;height:21px;stroke:currentColor}
+.call-join-audio:active{transform:scale(.985)}
+.call-join-audio:disabled{opacity:.6;cursor:wait}
+/* Direct call-link landing stays focused on the call itself:
+   no create-link heading, history or how-to under the Join button. */
+body.call-join-mode .hero .tagline,body.call-join-mode .hero .chips,
+body.call-join-mode .hero .version-badge,body.call-join-mode #callHead,
+body.call-join-mode #callSub,body.call-join-mode #callHistory,
+body.call-join-mode #callWarnBox,body.call-join-mode #callNoteBox,
+body.call-join-mode #callHowSection{display:none}
 .call-note{margin:16px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
 .call-note b{color:var(--ink)}
 .call-warn{
@@ -1431,7 +1474,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v16 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v17 · NexLink</span></div>
   </div>
 </header>
 
@@ -1570,8 +1613,8 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 
  <div id="viewCall" class="view-hidden">
   <div class="card call-tool">
-    <div class="call-head"><span class="step-no" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span> <span data-i18n="callTitle">ফ্রি কল — ইউনিক লিংক দিয়ে</span></div>
-    <p class="call-sub" data-i18n="callSub">একটা ইউনিক লিংক বানান — একই লিংক যাদের দেবেন, সবাই একই রুমে গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না।</p>
+    <div class="call-head" id="callHead"><span class="step-no" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span> <span data-i18n="callTitle">ফ্রি কল — ইউনিক লিংক দিয়ে</span></div>
+    <p class="call-sub" id="callSub" data-i18n="callSub">একটা ইউনিক লিংক বানান — একই লিংক যাদের দেবেন, সবাই একই রুমে গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না।</p>
 
     <div class="call-name-prompt" id="callNamePrompt" hidden role="alert">
       <h3 data-i18n="callNamePromptTitle">আগে আপনার নাম লিখুন</h3>
@@ -1612,31 +1655,43 @@ section.block>h2{font-size:27px;margin-bottom:18px}
         <div class="call-join-row">
           <div class="url-box">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-            <input id="callJoinInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/?c=Ab3x9K অথবা শুধু কোড: Ab3x9K">
+            <input id="callJoinInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/?view=call&c=Ab3x9K অথবা শুধু কোড: Ab3x9K">
           </div>
           <button type="button" class="call-join-go" id="callJoinGoBtn" data-i18n="callJoinGo">কলে যোগ দিন</button>
         </div>
       </div>
     </div>
 
-    <!-- Guest: opened a ?room= link, choose how to join -->
+    <!-- Guest: opened/pasted a call link in the browser — straight
+         to this WhatsApp-style join screen, never Welcome/menu. -->
     <div id="callJoin" class="view-hidden">
-      <p class="call-sub" id="callInvitedText" style="margin-top:14px;font-weight:700;color:var(--ink);font-size:16.5px" data-i18n="callInvited">আপনাকে ফ্রি গ্রুপ কলে ডাকা হয়েছে — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:</p>
+      <div class="call-invited-avatar" id="callInvitedAvatar" aria-hidden="true">?</div>
+      <p class="call-invited" id="callInvitedText" data-i18n="callInvited">আপনাকে ফ্রি কলে ডাকা হয়েছে</p>
+      <p class="call-invited-sub" data-i18n="callInvitedSub">একই লিংকে সবাই একই রুমে যোগ দেবে (সর্বোচ্চ ৬ জন)। নিচে আপনার নিজের ক্যামেরা দেখা যাচ্ছে — তৈরি হলে বড় বাটনটায় চাপুন।</p>
       <div class="call-name-row" id="callJoinNameRow" hidden>
         <label for="callJoinNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
         <input class="call-name-input" id="callJoinNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
       </div>
+      <div class="call-preview" id="callPreview">
+        <video id="callPreviewVideo" autoplay playsinline muted></video>
+        <div class="call-preview-ph" id="callPreviewPlaceholder">
+          <div class="cp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>
+          <div class="cp-main" id="callPreviewStatus"></div>
+          <div class="cp-sub" id="callPreviewSub"></div>
+        </div>
+        <span class="call-preview-chip" id="callPreviewChip"></span>
+      </div>
       <div class="call-join-btns">
-        <button type="button" class="call-big-btn" id="callJoinVideoBtn">
+        <button type="button" class="call-big-btn call-join-main" id="callJoinVideoBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-          <span data-i18n="callJoinVideo">ভিডিও কলে যোগ দিন</span>
+          <span data-i18n="callJoinVideo">কলে যোগ দিন</span>
         </button>
-        <button type="button" class="call-big-btn audio" id="callJoinAudioBtn">
+        <button type="button" class="call-join-audio" id="callJoinAudioBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
-          <span data-i18n="callJoinAudio">অডিও কলে যোগ দিন</span>
+          <span data-i18n="callJoinAudio">শুধু অডিওতে যোগ দিন</span>
         </button>
       </div>
-      <p class="call-note" data-i18n="callJoinNote">অডিও কলে ক্যামেরা লাগবে না, শুধু মাইকের অনুমতি চাইবে। ভিডিও কলে ক্যামেরা আর মাইক — দুটোরই অনুমতি চাইবে।</p>
+      <p class="call-note" data-i18n="callJoinNote">ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন। ক্যামেরা না চাইলে “শুধু অডিওতে যোগ দিন” চাপুন — তখন শুধু মাইক লাগবে।</p>
       <button type="button" class="call-big-btn call-retry-btn" id="callGuestRetryBtn" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
         <span data-i18n="callRetry">আবার চেষ্টা করুন</span>
@@ -1759,11 +1814,11 @@ section.block>h2{font-size:27px;margin-bottom:18px}
       </button>
       <div id="callHistoryList"></div>
     </div>
-    <div class="call-warn" data-i18n-html="callWarn"><b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একই লিংকে সর্বোচ্চ ৬ জন একই রুমে যোগ দিতে পারবে। ডিলিট করলে রুমটা সবার জন্য বন্ধ হয়ে যাবে। শেষ হলে “লিংক ডিলিট করুন” চেপে মুছে দিন, তাহলে ওই লিংকে আর কেউ ঢুকতে পারবে না।</div>
-    <p class="call-note" data-i18n-html="callNote"><b>ইন্টারনেট লাগবেই:</b> সবার ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি সবার ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।</p>
+    <div class="call-warn" id="callWarnBox" data-i18n-html="callWarn"><b>খেয়াল করুন:</b> লিংকটা যার কাছে থাকবে, সে-ই এই কলে যোগ দিতে পারবে। তাই লিংকটা শুধু যার সঙ্গে কথা বলবেন তাকেই দিন, সবার সামনে পোস্ট করবেন না। একই লিংকে সর্বোচ্চ ৬ জন একই রুমে যোগ দিতে পারবে। ডিলিট করলে রুমটা সবার জন্য বন্ধ হয়ে যাবে। শেষ হলে “লিংক ডিলিট করুন” চেপে মুছে দিন, তাহলে ওই লিংকে আর কেউ ঢুকতে পারবে না।</div>
+    <p class="call-note" id="callNoteBox" data-i18n-html="callNote"><b>ইন্টারনেট লাগবেই:</b> সবার ফোনেই মোবাইল ডেটা বা Wi-Fi চালু থাকতে হবে — ডেটা প্যাক ছাড়া বা ইন্টারনেট ছাড়া কল হবে না। কলটা ফ্রি, কোনো অ্যাকাউন্ট লাগবে না, তবে মোবাইল ডেটায় কথা বললে আপনার ডেটা খরচ হবে। সংযোগ তৈরির জন্য PeerJS-এর ফ্রি সার্ভিস (0.peerjs.com) ব্যবহার হয়; কথা আর ভিডিও সরাসরি সবার ফোনের মধ্যে যায় (peer-to-peer), এখানে কোনো রেকর্ডিং হয় না।</p>
   </div>
 
-  <section class="block">
+  <section class="block" id="callHowSection">
     <h2 data-i18n="callHowTitle">কীভাবে কল করবেন</h2>
     <div class="steps">
       <div class="card step"><div class="num" data-num="1">১</div><h3 data-i18n="callS1h">লিংক বানান</h3><p data-i18n="callS1p">ভিডিও না অডিও কল — বেছে নিয়ে “নতুন কল লিংক বানান” চাপুন। ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন।</p></div>
@@ -1858,7 +1913,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 16;
+var APP_VERSION = 17;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -1991,7 +2046,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v16 · NexLink",
+  versionBadge:"সংস্করণ v17 · NexLink",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -2058,10 +2113,15 @@ bn:{
   callCreating:"লিংক বানানো হচ্ছে…",
   callJoinLabel:"২) লিংক Paste করুন — কেউ কল লিংক দিলে এখানে পেস্ট করুন",
   callJoinGo:"কলে যোগ দিন",
-  callInvited:"আপনাকে ফ্রি গ্রুপ কলে ডাকা হয়েছে — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:",
-  callJoinVideo:"ভিডিও কলে যোগ দিন",
-  callJoinAudio:"অডিও কলে যোগ দিন",
-  callJoinNote:"অডিও কলে ক্যামেরা লাগবে না, শুধু মাইকের অনুমতি চাইবে। ভিডিও কলে ক্যামেরা আর মাইক — দুটোরই অনুমতি চাইবে।",
+  callInvited:"আপনাকে ফ্রি কলে ডাকা হয়েছে",
+  callInvitedSub:"একই লিংকে সবাই একই রুমে যোগ দেবে (সর্বোচ্চ ৬ জন)। নিচে আপনার নিজের ক্যামেরা দেখা যাচ্ছে — তৈরি হলে বড় বাটনটায় চাপুন।",
+  callJoinVideo:"কলে যোগ দিন",
+  callJoinAudio:"শুধু অডিওতে যোগ দিন",
+  callJoinNote:"ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন। ক্যামেরা না চাইলে “শুধু অডিওতে যোগ দিন” চাপুন — তখন শুধু মাইক লাগবে।",
+  callPreviewStarting:"আপনার ক্যামেরা চালু হচ্ছে…",
+  callPreviewStartingSub:"ক্যামেরা/মাইকের অনুমতি চাইলে Allow দিন — তাহলেই নিজের ছবি এখানে দেখতে পাবেন।",
+  callPreviewDenied:"ক্যামেরা চালু করা যায়নি",
+  callPreviewDeniedSub:"Allow না দিলে নিজের ছবি দেখা যাবে না। তবু নিচের “শুধু অডিওতে যোগ দিন” চেপে কথা বলতে পারবেন, অথবা বড় বাটনটা চেপে আবার অনুমতি দিতে পারবেন।",
   callYourLink:"আপনার কল লিংক — এই একই লিংক যাদের দেবেন, সবাই একই রুমে যোগ দেবে (সর্বোচ্চ ৬ জন):",
   callCopyLink:"লিংক কপি করুন",
   callShareLink:"লিংক পাঠান",
@@ -2121,7 +2181,7 @@ bn:{
   callNamePromptSub:"কলে বন্ধুরা এই নামটাই দেখবে। নামটা একবারই জিজ্ঞেস করা হবে — এই ফোন/ব্রাউজার মনে রাখবে, আর জিজ্ঞেস করবে না। নাম লিখে নিচের বাটনে চাপুন, অথবা অতিথি হিসেবে চালিয়ে যান।",
   callNameContinue:"নাম দিয়ে এগিয়ে যান",
   callContinueGuest:"অতিথি হিসেবে চালিয়ে যান",
-  callInvitedBy:"{name} আপনাকে কলে ডেকেছেন — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:",
+  callInvitedBy:"{name} আপনাকে কলে ডেকেছেন",
   callRoomCode:"রুম কোড",
   callCopyCode:"কোড কপি করুন",
   callCodeCopied:"রুম কোড কপি হয়েছে ✓ বন্ধুকে পাঠিয়ে দিন",
@@ -2329,7 +2389,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v16 · NexLink",
+  versionBadge:"Version v17 · NexLink",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -2396,10 +2456,15 @@ en:{
   callCreating:"Creating your link…",
   callJoinLabel:"2) Paste a link — paste a call link someone gave you",
   callJoinGo:"Join the call",
-  callInvited:"You have been invited to a free group call — everyone is in the same room (up to 6 people). Choose how to join:",
-  callJoinVideo:"Join with video",
+  callInvited:"You have been invited to a free call",
+  callInvitedSub:"Everyone with this link joins the same room (up to 6 people). Your own camera is below — tap the big button when you are ready.",
+  callJoinVideo:"Join call",
   callJoinAudio:"Join with audio only",
-  callJoinNote:"Audio joining needs no camera, only microphone permission. Video joining asks for camera and microphone permission.",
+  callJoinNote:"Tap Allow if camera/microphone permission is asked. If you do not want the camera, tap \u201cJoin with audio only\u201d — then only the microphone is needed.",
+  callPreviewStarting:"Starting your camera\u2026",
+  callPreviewStartingSub:"Tap Allow if camera/microphone permission is asked — then you will see yourself here.",
+  callPreviewDenied:"Your camera could not start",
+  callPreviewDeniedSub:"Without Allow you cannot see yourself. You can still tap \u201cJoin with audio only\u201d below to talk, or tap the big button to allow again.",
   callYourLink:"Your call link — everyone you give this same link to joins the same room (up to 6 people):",
   callCopyLink:"Copy link",
   callShareLink:"Send link",
@@ -2459,7 +2524,7 @@ en:{
   callNamePromptSub:"Friends in the call will see this name. You are asked only once — this phone/browser will remember it and never ask again. Write it and tap the button below, or continue as a guest.",
   callNameContinue:"Continue with this name",
   callContinueGuest:"Continue as guest",
-  callInvitedBy:"{name} invited you to a call — everyone is in the same room (up to 6 people). Choose how to join:",
+  callInvitedBy:"{name} invited you to a call",
   callRoomCode:"Room code",
   callCopyCode:"Copy code",
   callCodeCopied:"Room code copied ✓ Send it to your friend",
@@ -4608,7 +4673,13 @@ function updateHeroForView(){
   $("chips").style.display = key === "download" ? "" : "none";
 }
 function switchView(view){
-  currentView = (view === "speed" || view === "call") ? view : "download";
+  var nextView = (view === "speed" || view === "call") ? view : "download";
+  /* Camera preview only runs while the join screen is showing. */
+  if(nextView !== "call" && typeof callStopPreview === "function" &&
+     typeof callState !== "undefined" && callState &&
+     callState.phase === "join")
+    callStopPreview();
+  currentView = nextView;
   if(typeof exitWelcome === "function") exitWelcome();
   $("viewDownload").classList.toggle("view-hidden", currentView !== "download");
   $("viewSpeed").classList.toggle("view-hidden", currentView !== "speed");
@@ -4632,6 +4703,10 @@ function switchView(view){
      typeof callState !== "undefined" && callState &&
      callState.role === "host")
     callEnsureHostLive();
+  if(currentView === "call" && typeof callStartPreview === "function" &&
+     typeof callState !== "undefined" && callState &&
+     callState.role === "guest" && callState.phase === "join")
+    callStartPreview();
   closeMenu();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -4658,6 +4733,7 @@ function exitWelcome(){
   document.body.classList.remove("welcome-mode");
 }
 function showWelcome(){
+  if(typeof callStopPreview === "function") callStopPreview();
   welcomeMode = true;
   document.body.classList.add("welcome-mode");
   closeMenu();
@@ -5099,6 +5175,9 @@ var callNameEditing = false; /* menu-only name change is open */
 var callPinnedId = null; /* tapped tile shown big ("local" or peerId) */
 var callActiveSpeakerId = null; /* loudest remote, shown big in groups */
 var callAudioCtx = null, callSpeakerTimer = null;
+var callPreviewStream = null, callPreviewStarting = false;
+var callPreviewFailed = false, callPreviewGen = 0;
+var callPreviewPromise = null;
 var callSpeakerCandidate = "", callSpeakerHits = 0;
 
 function callRoomValid(room){
@@ -5117,16 +5196,42 @@ function callLinkFor(room){
      guest join screen can say who is calling — "Bashar আপনাকে
      কলে ডেকেছেন" — before they even join. */
   var hostName = callSavedName();
-  return "https://sahed1114.github.io/social-media-downloader/?c=" +
+  return "https://sahed1114.github.io/social-media-downloader/?view=call&c=" +
     room + (hostName ? "&hn=" + encodeURIComponent(hostName) : "") +
     (LANG === "en" ? "&lang=en" : "");
 }
 function callParseRoom(text){
   var s = String(text || "").trim();
-  var m = s.match(/[?&](?:room|c)=([A-Za-z0-9_-]{6,40})/);
+  var m = s.match(/[#?&](?:room|c)=([A-Za-z0-9_-]{6,40})/);
+  if(m) return m[1];
+  m = s.match(/#([A-Za-z0-9_-]{6,40})(?:[&?\s]|$)/);
   if(m) return m[1];
   if(/^[A-Za-z0-9_-]{6,40}$/.test(s)) return s;
   return "";
+}
+/* Room code in the address bar, every form a generated link can
+   arrive in: ?view=call&c=CODE, old ?c=CODE / ?room=CODE,
+   #c=CODE / #room=CODE, or a bare #CODE hash. A hash that is a
+   page anchor (e.g. #welcomeFeatures) is never a room. */
+function callRoomFromUrl(){
+  var out = {room:"", hn:""};
+  try{
+    var q = new URLSearchParams(location.search);
+    out.room = q.get("c") || q.get("room") || "";
+    out.hn = (q.get("hn") || "").slice(0, 40);
+    var hash = String(location.hash || "").replace(/^#/, "");
+    if(hash){
+      var hp = new URLSearchParams(hash);
+      if(!out.room) out.room = hp.get("c") || hp.get("room") || "";
+      if(!out.hn && hp.get("hn")) out.hn = hp.get("hn").slice(0, 40);
+      var bare = hash.split("&")[0];
+      if(!out.room && callRoomValid(bare) &&
+         !document.getElementById(bare))
+        out.room = bare;
+    }
+  }catch(e){}
+  if(!callRoomValid(out.room)) out.room = "";
+  return out;
 }
 function callPeerId(role){
   if(role === "host") return "smdcall-" + callState.room + "-host";
@@ -5292,8 +5397,12 @@ function callSetRoomInUrl(room){
   try{
     var q = new URLSearchParams(location.search);
     q.delete("room");
-    if(room){ q.set("c", room); q.set("view", "call"); }
-    else q.delete("c");
+    if(room){
+      q.set("c", room); q.set("view", "call");
+      if(callState.role === "host" && callSavedName())
+        q.set("hn", callSavedName());
+    }
+    else { q.delete("c"); q.delete("hn"); }
     var s = q.toString();
     history.replaceState(null, "", s ? "?" + s : location.pathname);
   }catch(e){}
@@ -5416,6 +5525,32 @@ function renderCall(){
   callRenderNameUI();
   $("callInvitedText").textContent = st.invitedBy
     ? t("callInvitedBy", {name:st.invitedBy}) : t("callInvited");
+  document.body.classList.toggle("call-join-mode", st.phase === "join");
+  var invAvatar = $("callInvitedAvatar");
+  invAvatar.style.display = st.invitedBy ? "" : "none";
+  invAvatar.textContent = st.invitedBy
+    ? st.invitedBy.charAt(0).toUpperCase() : "?";
+  var previewLive = !!(callPreviewStream &&
+    callPreviewStream.getVideoTracks().filter(function(tr){
+      return tr.readyState === "live";
+    }).length);
+  var previewVideo = $("callPreviewVideo");
+  if(previewLive && previewVideo.srcObject !== callPreviewStream){
+    previewVideo.srcObject = callPreviewStream;
+    var pp = previewVideo.play(); if(pp && pp.catch) pp.catch(function(){});
+  }
+  if(!previewLive && previewVideo.srcObject &&
+     previewVideo.srcObject !== callLocalStream)
+    previewVideo.srcObject = null;
+  $("callPreviewPlaceholder").hidden = previewLive;
+  $("callPreviewStatus").textContent =
+    t(callPreviewFailed ? "callPreviewDenied" : "callPreviewStarting");
+  $("callPreviewSub").textContent =
+    t(callPreviewFailed ? "callPreviewDeniedSub" : "callPreviewStartingSub");
+  var previewChip = $("callPreviewChip");
+  previewChip.style.display = previewLive ? "" : "none";
+  previewChip.textContent = (callSavedName() || t("callYou")) +
+    (callSavedName() ? " (" + t("callYou") + ")" : "");
   if(st.room) $("callRoomCode").textContent = st.room;
   var mv = $("callModeVideo"), ma = $("callModeAudio");
   mv.classList.toggle("active", st.createMode === "video");
@@ -5520,6 +5655,7 @@ function callStartTimer(){
    screen keeps the room so "আবার চেষ্টা করুন" can retry it. */
 function callTeardown(){
   callGen++; /* invalidate any pending media/peer callbacks */
+  callStopPreview();
   clearInterval(callTimerInt); callTimerInt = null;
   clearTimeout(callIceTimer); callIceTimer = null;
   clearTimeout(callReconnectTimer); callReconnectTimer = null;
@@ -5579,6 +5715,7 @@ function callCleanup(messageKey, backTo, opts){
   }
   callEnding = false;
   renderCall();
+  if(backTo === "join" && st.room) callStartPreview();
   if(messageKey) toast(t(messageKey), 6000);
 }
 /* ---- Group mesh participants ---- */
@@ -6307,7 +6444,20 @@ function callStartMedia(restore){
   st.starting = true;
   st.errorKey = "";
   renderCall();
-  callGetMedia(st.mode).then(function(stream){
+  /* Guest already previewing: reuse that exact camera/mic stream
+     for the call — no second Allow prompt, no flicker. If the
+     preview permission is still pending, wait for it first. */
+  var mediaPromise;
+  if(st.role === "guest" && callPreviewStarting && callPreviewPromise){
+    mediaPromise = callPreviewPromise.then(function(){
+      return callAdoptPreview(st.mode) || callGetMedia(st.mode);
+    });
+  } else if(st.role === "guest" && callAdoptPreview(st.mode)){
+    mediaPromise = Promise.resolve(callLocalStream);
+  } else {
+    mediaPromise = callGetMedia(st.mode);
+  }
+  mediaPromise.then(function(stream){
     if(gen !== callGen){
       stream.getTracks().forEach(function(tr){
         try{ tr.stop(); }catch(e){}
@@ -6465,7 +6615,12 @@ function callEnsureHostLive(){
     var p = local.play(); if(p && p.catch) p.catch(function(){});
   }
 }
-function callEnterGuest(room, autoJoin){
+/* Opening/pasting a generated link in the browser lands DIRECTLY
+   on this call screen, WhatsApp call-link style: host name, own
+   camera preview, one big "কলে যোগ দিন" button, audio-only
+   smaller underneath. Never Welcome, never the menu, never the
+   create-link home. Your own link is the host Waiting screen. */
+function callEnterGuest(room){
   if(!callRoomValid(room)) return false;
   /* Your own generated link (active or anywhere in history) on
      your own device is the host Waiting screen with a clear
@@ -6482,13 +6637,29 @@ function callEnterGuest(room, autoJoin){
       callEnsureHostLive();
       return true;
     }
+    callStopPreview();
     callRestoreHost(saved, true, "callOwnLink");
     return true;
   }
   var own = callHistoryFind(room);
   if(own){
+    callStopPreview();
     callConnectHistoryEntry(own, "callOwnLink");
     return true;
+  }
+  if(callState.phase === "connected" && callState.room &&
+     callState.room !== room){
+    toast(t("callHistoryConnectedWarn"), 6500);
+    return false;
+  }
+  if((callState.phase === "waiting" ||
+      callState.phase === "connecting") &&
+     callState.room && callState.room !== room){
+    /* Another room was live (e.g. own link waiting): pause it
+       into history, then open this friend's call. */
+    callBroadcastData({type:callState.role === "host"
+      ? "room-ended" : "leave"});
+    callTeardown();
   }
   callState.room = room;
   callState.role = "guest";
@@ -6497,32 +6668,133 @@ function callEnterGuest(room, autoJoin){
   callState.needsResume = false;
   callState.signaling = "";
   callState.hostConnected = false;
+  callState.starting = false;
   callSetRoomInUrl(room);
   switchView("call");
   renderCall();
-  if(autoJoin) callMaybeAutoJoin();
+  callStartPreview();
   return true;
 }
-/* Opening a friend's link connects as fast as possible: if
-   camera+mic permission is already granted, join with video
-   immediately; otherwise the big join buttons ask right away. */
-function callMaybeAutoJoin(){
-  if(callState.role !== "guest" || callState.phase !== "join") return;
-  if(!callCurrentNameInput()){
-    /* Name asked first even on an opened link. */
-    callRequireName({type:"join", mode:"video"});
+/* Own camera preview on the join screen: starts as soon as the
+   link opens (browser shows the Allow prompt), so the guest sees
+   themselves before tapping Join — exactly like a WhatsApp call
+   link. Denied camera never blocks the call: the placeholder
+   explains, and audio-only joining stays available. */
+function callStartPreview(){
+  var st = callState;
+  if(!st || st.role !== "guest" || st.phase !== "join") return;
+  if(callPreviewStarting) return;
+  if(callPreviewStream &&
+     callPreviewStream.getVideoTracks().filter(function(tr){
+       return tr.readyState === "live";
+     }).length){
+    renderCall();
     return;
   }
-  if(!navigator.permissions || !navigator.permissions.query) return;
-  Promise.all([
-    navigator.permissions.query({name:"camera"}),
-    navigator.permissions.query({name:"microphone"})
-  ]).then(function(results){
-    if(callState.role !== "guest" || callState.phase !== "join") return;
-    if(results[0].state === "granted" && results[1].state === "granted")
-      callBegin("guest", "video");
-  }).catch(function(){});
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    callPreviewFailed = true;
+    renderCall();
+    return;
+  }
+  callPreviewStarting = true;
+  callPreviewFailed = false;
+  var gen = ++callPreviewGen;
+  renderCall();
+  callPreviewPromise = navigator.mediaDevices.getUserMedia({
+    audio:{echoCancellation:true, noiseSuppression:true},
+    video:{facingMode:"user", width:{ideal:1280}, height:{ideal:720}}
+  }).then(function(stream){
+    if(gen !== callPreviewGen){
+      stream.getTracks().forEach(function(tr){
+        try{ tr.stop(); }catch(e){}
+      });
+      return;
+    }
+    callPreviewStarting = false;
+    /* Phase may already be "connecting" if Join was tapped while
+       the Allow prompt was up — keep the stream for adoption. */
+    if(callState.role !== "guest" ||
+       (callState.phase !== "join" && callState.phase !== "connecting")){
+      stream.getTracks().forEach(function(tr){
+        try{ tr.stop(); }catch(e){}
+      });
+      return;
+    }
+    callPreviewStream = stream;
+    renderCall();
+  }).catch(function(){
+    if(gen !== callPreviewGen) return;
+    callPreviewStarting = false;
+    callPreviewFailed = true;
+    renderCall();
+  });
 }
+function callStopPreview(){
+  callPreviewGen++;
+  callPreviewStarting = false;
+  callPreviewPromise = null;
+  if(callPreviewStream){
+    callPreviewStream.getTracks().forEach(function(tr){
+      try{ tr.stop(); }catch(e){}
+    });
+    callPreviewStream = null;
+  }
+  var v = $("callPreviewVideo");
+  if(v && v.srcObject && v.srcObject !== callLocalStream)
+    v.srcObject = null;
+}
+/* Hand the preview stream over to the call itself. Audio-only
+   joining stops the camera track and swaps in the placeholder,
+   keeping the already-allowed microphone. */
+function callAdoptPreview(mode){
+  if(!callPreviewStream) return null;
+  var stream = callPreviewStream;
+  callPreviewStream = null;
+  callPreviewStarting = false;
+  callPreviewPromise = null;
+  callPreviewGen++;
+  var v = $("callPreviewVideo");
+  if(v && v.srcObject === stream) v.srcObject = null;
+  var audioLive = stream.getAudioTracks().filter(function(tr){
+    return tr.readyState === "live";
+  }).length;
+  var videoLive = stream.getVideoTracks().filter(function(tr){
+    return tr.readyState === "live";
+  }).length;
+  if(!audioLive || (mode === "video" && !videoLive)){
+    stream.getTracks().forEach(function(tr){
+      try{ tr.stop(); }catch(e){}
+    });
+    return null;
+  }
+  if(mode !== "video"){
+    stream.getVideoTracks().forEach(function(tr){
+      stream.removeTrack(tr);
+      try{ tr.stop(); }catch(e){}
+    });
+    var ph = callPlaceholder();
+    if(ph) stream.addTrack(ph);
+  }
+  callLocalStream = stream;
+  return stream;
+}
+/* Pasting a link into the address bar of an already-open tab:
+   if only the hash changed the page does not reload, so react
+   here and open the call directly. */
+window.addEventListener("hashchange", function(){
+  var fromUrl = callRoomFromUrl();
+  if(!fromUrl.room) return;
+  if(callState.room === fromUrl.room &&
+     (callState.phase === "join" || callState.phase === "waiting" ||
+      callState.phase === "connecting" ||
+      callState.phase === "connected")){
+    switchView("call");
+    return;
+  }
+  if(fromUrl.hn) callState.invitedBy = fromUrl.hn;
+  exitWelcome();
+  callEnterGuest(fromUrl.room);
+});
 function callCopyLink(room){
   var link = callLinkFor(room || callState.room);
   function done(){ toast(t("callCopied"), 5000); }
@@ -6646,7 +6918,7 @@ function callRunPendingNameAction(){
   } else if(pending.type === "join"){
     callBegin("guest", pending.mode || "video");
   } else if(pending.type === "paste"){
-    callEnterGuest(pending.room, false);
+    callEnterGuest(pending.room);
   } else if(pending.type === "connect"){
     var entry = callHistoryFind(pending.room);
     if(entry) callConnectHistoryEntry(entry);
@@ -6918,6 +7190,7 @@ $("callGuestRetryBtn").addEventListener("click", function(){
   callBegin("guest", mode);
 });
 $("callMakeOwnBtn").addEventListener("click", function(){
+  callStopPreview();
   var saved = callLoadHost();
   if(saved){ callRestoreHost(saved, true, "callRestored"); return; }
   callState.phase = "home"; callState.role = null;
@@ -6933,17 +7206,18 @@ $("callJoinGoBtn").addEventListener("click", function(){
     toast(t("callBadLink"), 6000);
     return;
   }
-  /* Name first, then join. Pasting your OWN generated link:
-     host Waiting screen with a clear Bangla message — never
-     guest join. callEnterGuest checks history/active room.
-     Paste keeps the audio/video choice (no auto-join). */
-  var hn = $("callJoinInput").value.match(/[?&]hn=([^&\s]+)/);
+  /* Name first, then the same WhatsApp-style join screen with
+     preview as opening the link in the browser. Pasting your OWN
+     generated link: host Waiting screen — never guest join. */
+  var hn = $("callJoinInput").value.match(/[#?&]hn=([^&\s]+)/);
   if(hn){
     try{ callState.invitedBy = decodeURIComponent(hn[1]).slice(0, 40); }
     catch(e){}
   }
-  if(!callRequireName({type:"paste", room:room})) return;
-  callEnterGuest(room, false);
+  /* Straight to the join screen like opening the link in the
+     browser — if no name is saved yet, the name field is on
+     that screen and Join asks for it there. */
+  callEnterGuest(room);
 });
 $("callJoinInput").addEventListener("keydown", function(e){
   if(e.key === "Enter") $("callJoinGoBtn").click();
@@ -7541,8 +7815,10 @@ $("installModal").addEventListener("click", function(e){
 });
 
 /* Opening the page:
-   - ?room=ID (a call link) goes straight to the call screen as
-     guest — never the welcome page — and the saved download
+   - A call link in ANY form (?view=call&c=ID, old ?c=ID /
+     ?room=ID, #c=ID / #room=ID, bare #ID) goes straight to the
+     WhatsApp-style call join screen (own link: host Waiting) —
+     never the welcome page — and the saved download
      link/options are still restored untouched behind it.
    - ?view=download|speed|call or a shared ?url=… opens the app
      directly on that screen.
@@ -7556,8 +7832,9 @@ $("installModal").addEventListener("click", function(e){
     if(q.get("lang") === "en") LANG = "en";
     var v = q.get("view");
     if(v === "speed" || v === "call" || v === "download") startView = v;
-    room = q.get("c") || q.get("room") || "";
-    if(q.get("hn")) callState.invitedBy = q.get("hn").slice(0, 40);
+    var fromUrl = callRoomFromUrl();
+    room = fromUrl.room;
+    if(fromUrl.hn) callState.invitedBy = fromUrl.hn;
     shared = q.get("url") || q.get("text") || q.get("link") || "";
   }catch(e){}
   var url = firstUrl(shared);
@@ -7570,9 +7847,9 @@ $("installModal").addEventListener("click", function(e){
   applyLang(LANG, false);
   if(room && callRoomValid(room)){
     restorePersisted();
-    /* Own link -> host Waiting; friend's link -> guest, joining
-       as fast as possible if permission is already granted. */
-    callEnterGuest(room, true);
+    /* Own link -> host Waiting with camera on; friend's link ->
+       join screen with own preview + one big Join button. */
+    callEnterGuest(room);
     return;
   }
   if(savedHost){
