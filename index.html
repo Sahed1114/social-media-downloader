@@ -467,6 +467,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;font-size:27px;
   line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
+.speed-result .sr-value.failed{font-size:19px;color:var(--danger);padding:5px 0}
 .speed-result .sr-unit{color:var(--muted);font-size:13px;font-weight:600}
 .speed-result .sr-sub{color:var(--muted);font-size:12.5px;min-height:19px}
 .speed-note{margin:16px 0 0;color:var(--muted);font-size:14px;text-align:center;line-height:1.65}
@@ -1531,7 +1532,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v19 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v20 · NexLink</span></div>
   </div>
 </header>
 
@@ -1643,14 +1644,14 @@ section.block>h2{font-size:27px;margin-bottom:18px}
       <div class="speed-result" id="cardDownload">
         <div class="sr-label" data-i18n="labelDownload">ডাউনলোড</div>
         <div class="sr-value" id="resDownload">—</div>
-        <div class="sr-unit">Mbps</div>
-        <div class="sr-sub"></div>
+        <div class="sr-unit" id="resDownloadUnit">Mbps</div>
+        <div class="sr-sub" id="resDownloadSub"></div>
       </div>
       <div class="speed-result" id="cardUpload">
         <div class="sr-label" data-i18n="labelUpload">আপলোড</div>
         <div class="sr-value" id="resUpload">—</div>
-        <div class="sr-unit">Mbps</div>
-        <div class="sr-sub"></div>
+        <div class="sr-unit" id="resUploadUnit">Mbps</div>
+        <div class="sr-sub" id="resUploadSub"></div>
       </div>
       <div class="speed-result" id="cardPing">
         <div class="sr-label" data-i18n="labelPing">পিং</div>
@@ -1997,7 +1998,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 19;
+var APP_VERSION = 20;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -2130,7 +2131,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v19 · NexLink",
+  versionBadge:"সংস্করণ v20 · NexLink",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -2165,11 +2166,18 @@ bn:{
   phasePing:"পিং মাপা হচ্ছে…",
   phaseDownload:"ডাউনলোড গতি মাপা হচ্ছে…",
   phaseUpload:"আপলোড গতি মাপা হচ্ছে…",
+  phaseDownloadRetry:"ডাউনলোড আবার মাপা হচ্ছে…",
+  phaseUploadRetry:"আপলোড আবার মাপা হচ্ছে…",
   phaseDone:"টেস্ট শেষ",
   phaseCancelled:"টেস্ট বাতিল করা হয়েছে",
   speedStatusReady:"টেস্টে প্রায় ২০–২৫ সেকেন্ড লাগবে (দূরের সার্ভারে একটু বেশি)। ভালো ফল পেতে টেস্টের সময় অন্য ডাউনলোড বন্ধ রাখুন।",
   speedStatusRunning:"লাইভ গতি দেখুন — থামাতে চাইলে লাল বাতিল বাটনে চাপ দিন।",
   speedSummary:"হয়ে গেছে ✓ ডাউনলোড {d} Mbps · আপলোড {u} Mbps · পিং {p} ms",
+  speedSummaryUploadFailed:"হয়ে গেছে ✓ ডাউনলোড {d} Mbps · আপলোড মাপা যায়নি · পিং {p} ms — আবার টেস্ট করে দেখতে পারেন।",
+  speedSummaryDownloadFailed:"হয়ে গেছে ✓ ডাউনলোড মাপা যায়নি · আপলোড {u} Mbps · পিং {p} ms — আবার টেস্ট করে দেখতে পারেন।",
+  speedSummaryBothFailed:"ডাউনলোড ও আপলোড মাপা যায়নি · পিং {p} ms — নেট দেখে আবার টেস্ট করুন।",
+  speedNotMeasured:"মাপা যায়নি",
+  speedFailedNote:"দুবার চেষ্টা করেও হয়নি",
   speedCancelledStatus:"স্পিড টেস্ট বাতিল করা হয়েছে। আবার শুরু করতে বাটনে চাপ দিন।",
   labelDownload:"ডাউনলোড",
   labelUpload:"আপলোড",
@@ -2492,7 +2500,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v19 · NexLink",
+  versionBadge:"Version v20 · NexLink",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -2527,11 +2535,18 @@ en:{
   phasePing:"Measuring ping…",
   phaseDownload:"Measuring download speed…",
   phaseUpload:"Measuring upload speed…",
+  phaseDownloadRetry:"Measuring download again…",
+  phaseUploadRetry:"Measuring upload again…",
   phaseDone:"Test finished",
   phaseCancelled:"Test cancelled",
   speedStatusReady:"The test takes about 20–25 seconds (a bit longer on distant servers). For the best result, pause other downloads while it runs.",
   speedStatusRunning:"Watch the live speed — tap the red Cancel button to stop.",
   speedSummary:"Done ✓ Download {d} Mbps · Upload {u} Mbps · Ping {p} ms",
+  speedSummaryUploadFailed:"Done ✓ Download {d} Mbps · Upload could not be measured · Ping {p} ms — please test again.",
+  speedSummaryDownloadFailed:"Done ✓ Download could not be measured · Upload {u} Mbps · Ping {p} ms — please test again.",
+  speedSummaryBothFailed:"Download and upload could not be measured · Ping {p} ms — check your connection and test again.",
+  speedNotMeasured:"Not measured",
+  speedFailedNote:"Tried twice, still failed",
   speedCancelledStatus:"Speed test cancelled. Tap the button to start again.",
   labelDownload:"Download",
   labelUpload:"Upload",
@@ -4909,7 +4924,7 @@ document.addEventListener("keydown", function(e){
   if(e.key === "Escape") closeMenu();
 });
 
-/* ---------------- Real-time speed test (v19) ----------------
+/* ---------------- Real-time speed test (v20) ----------------
    Server picker: Auto = Cloudflare's nearest edge
    (speed.cloudflare.com, CORS "*"). Distant servers are public
    speed-test backends verified live from the builder on
@@ -4932,7 +4947,16 @@ document.addEventListener("keydown", function(e){
    the final figure, phase length adapts to ping (8s nearby,
    up to 10s distant); loaded ping (bufferbloat) is sampled
    during the download phase. The Start button becomes the
-   Cancel button while a test runs. */
+   Cancel button while a test runs.
+   v20 honesty fix (live v19 Auto test showed upload 0.00):
+   if a phase transfers ~0 bytes, stalls after warmup, or all
+   streams error, it retries once with smaller payloads, fewer
+   streams and a longer window; if it still fails the card
+   shows "মাপা যায়নি" — never a fake 0.00 — and the other
+   results stay. Warmup exclusion can no longer zero-out a
+   phase whose bytes were all counted early (buffered upload
+   progress): the final figure then falls back to total bytes
+   over total time. */
 var SPEED_SERVERS = [
   {id:"auto", kind:"cloudflare", base:"https://speed.cloudflare.com",
    city:{bn:"অটো (কাছের সার্ভার)", en:"Auto (nearest server)"},
@@ -4981,6 +5005,7 @@ function loadSpeedServerId(){
 var speedState = {
   running:false, phase:"ready", /* ready|ping|download|upload|done|cancelled */
   download:null, upload:null, ping:null, jitter:null, loadedPing:null,
+  downloadFailed:false, uploadFailed:false, retrying:false,
   server:"", errorKey:"", token:null, gaugeMbps:0,
   serverId:loadSpeedServerId(), phaseMs:8000
 };
@@ -5030,11 +5055,14 @@ function buildServerPicker(){
     grid.appendChild(btn);
   });
 }
-function speedUrls(srv){
+function speedUrls(srv, downBytes){
   var bust = "r=" + Date.now() + "-" + Math.random().toString(36).slice(2);
   if(srv.kind === "cloudflare") return {
     ping:srv.base + "/__down?bytes=0&" + bust,
-    down:srv.base + "/__down?bytes=25000000&" + bust,
+    down:srv.base + "/__down?bytes=" + (downBytes || 25000000) + "&" + bust,
+    /* __up takes a plain POST body (verified live: 200 for
+       text/plain, no preflight because it is a CORS-simple
+       content type). */
     up:srv.base + "/__up?" + bust
   };
   if(srv.kind === "libre") return {
@@ -5059,7 +5087,7 @@ function setGauge(mbps){
   var frac = Math.min(1, Math.log10(1 + Math.max(0, mbps)) / Math.log10(1001));
   $("gaugeArc").style.strokeDashoffset = String(345.6 * (1 - frac));
   $("gaugeArc").classList.toggle("upload", speedState.phase === "upload");
-  $("speedValue").textContent = fmtMbps(mbps);
+  $("speedValue").textContent = mbps > 0 ? fmtMbps(mbps) : "0";
 }
 function renderSpeedTexts(){
   var st = speedState;
@@ -5068,10 +5096,16 @@ function renderSpeedTexts(){
     ready:"phaseReady", ping:"phasePing", download:"phaseDownload",
     upload:"phaseUpload", done:"phaseDone", cancelled:"phaseCancelled"
   }[st.phase] || "phaseReady";
+  if(st.retrying && st.phase === "download") phaseKey = "phaseDownloadRetry";
+  if(st.retrying && st.phase === "upload") phaseKey = "phaseUploadRetry";
   $("speedPhase").textContent = t(phaseKey);
   var status;
   if(st.phase === "done"){
-    status = t("speedSummary", {
+    var summaryKey = st.downloadFailed && st.uploadFailed
+      ? "speedSummaryBothFailed"
+      : st.uploadFailed ? "speedSummaryUploadFailed"
+      : st.downloadFailed ? "speedSummaryDownloadFailed" : "speedSummary";
+    status = t(summaryKey, {
       d:fmtMbps(st.download), u:fmtMbps(st.upload),
       p:st.ping == null ? "—" : Math.round(st.ping)
     });
@@ -5094,8 +5128,19 @@ function renderSpeedTexts(){
     ? (st.token && st.token.cancelled ? t("cancellingBtn") : t("cancelBtn"))
     : t(st.phase === "done" || st.phase === "cancelled" || st.errorKey
         ? "speedAgain" : "speedStart");
-  $("resDownload").textContent = fmtMbps(st.download);
-  $("resUpload").textContent = fmtMbps(st.upload);
+  /* A failed phase says "মাপা যায়নি", never 0.00. */
+  $("resDownload").textContent = st.downloadFailed
+    ? t("speedNotMeasured") : fmtMbps(st.download);
+  $("resDownload").classList.toggle("failed", !!st.downloadFailed);
+  $("resDownloadUnit").textContent = st.downloadFailed ? "" : "Mbps";
+  $("resDownloadSub").textContent = st.downloadFailed
+    ? t("speedFailedNote") : "";
+  $("resUpload").textContent = st.uploadFailed
+    ? t("speedNotMeasured") : fmtMbps(st.upload);
+  $("resUpload").classList.toggle("failed", !!st.uploadFailed);
+  $("resUploadUnit").textContent = st.uploadFailed ? "" : "Mbps";
+  $("resUploadSub").textContent = st.uploadFailed
+    ? t("speedFailedNote") : "";
   $("resPing").textContent = st.ping == null ? "—" : String(Math.round(st.ping));
   if(st.jitter != null && st.loadedPing != null){
     $("resJitter").textContent = t("jitterLoadedLabel", {
@@ -5118,7 +5163,8 @@ function renderSpeedTexts(){
   $("speedServerLine").textContent = serverText
     ? t("speedServer", {name:serverText}) : "";
   if(!st.running && st.phase !== "done") setGauge(0);
-  if(!st.running && st.phase === "done") setGauge(st.download || 0);
+  if(!st.running && st.phase === "done")
+    setGauge(st.download != null ? st.download : (st.upload || 0));
 }
 function speedCancelled(){
   return !!(speedState.token && speedState.token.cancelled);
@@ -5191,17 +5237,36 @@ function makeSampler(counter, startedAt, phaseMs, warmupMs, onLive){
       Math.min(100, elapsed / phaseMs * 100) + "%";
   }, 200);
   return {
+    /* Final figure + the raw counts behind it, so callers can
+       tell a real measurement from a stalled/empty phase.
+       Warmup exclusion must never zero-out a phase: upload
+       progress can count most bytes early (browser/socket
+       buffering) and then stall, leaving ~0 bytes after the
+       warmup mark even though plenty was transferred. In that
+       case — or when the post-warmup rate is a small fraction
+       of the overall average — fall back to total bytes over
+       total time, which is the honest average for the phase. */
     stop:function(){
       clearInterval(timer);
       var elapsed = Date.now() - startedAt;
       history.push({t:elapsed, bytes:counter.bytes});
+      var totalBytes = counter.bytes - history[0].bytes;
+      var totalMbps = elapsed > 0
+        ? totalBytes * 8 / (elapsed / 1000) / 1e6 : 0;
       var ref = null;
       for(var i = 0; i < history.length; i++){
         if(history[i].t >= warmupMs){ ref = history[i]; break; }
       }
-      if(!ref || elapsed - ref.t < 1500) ref = history[0];
-      var dt = (elapsed - ref.t) / 1000;
-      return dt > 0 ? (counter.bytes - ref.bytes) * 8 / dt / 1e6 : 0;
+      var postBytes = 0, postMbps = 0;
+      if(ref && elapsed - ref.t >= 1500){
+        postBytes = counter.bytes - ref.bytes;
+        postMbps = postBytes * 8 / ((elapsed - ref.t) / 1000) / 1e6;
+      }
+      var mbps = postMbps;
+      if(!(mbps > 0) || (totalMbps > 0 && mbps < totalMbps * 0.25))
+        mbps = totalMbps;
+      return {mbps:mbps, totalBytes:totalBytes, postBytes:postBytes,
+              elapsedMs:elapsed};
     }
   };
 }
@@ -5265,106 +5330,172 @@ async function speedLoadedPing(token, phaseMs){
     await sleepMs(900);
   }
 }
-async function speedDownloadPhase(token){
-  speedState.phase = "download";
-  renderSpeedTexts();
+/* A phase result is only a real measurement if enough bytes
+   actually moved. Anything else — ~0 bytes, a stall after the
+   warmup mark, or every stream erroring with nothing counted
+   after warmup — earns one retry with smaller payloads, fewer
+   streams and a longer window before we admit defeat. */
+function speedAttemptValid(r, minBytes){
+  return !!r && r.totalBytes >= minBytes && r.mbps >= 0.01;
+}
+function speedAttemptNeedsRetry(r, minBytes){
+  if(!speedAttemptValid(r, minBytes)) return true;
+  if(r.postBytes <= 0) return true; /* stalled after warmup */
+  if(r.errors > 0 && r.completed === 0 && r.postBytes <= 0) return true;
+  return false;
+}
+async function speedDownloadAttempt(token, opts){
   token.controllers = [];
   var srv = currentSpeedServer();
-  var phaseMs = speedState.phaseMs;
-  var warmupMs = (speedState.ping || 0) >= 150 ? 2000 : 1500;
   var counter = {bytes:0};
   var startedAt = Date.now();
-  var sampler = makeSampler(counter, startedAt, phaseMs, warmupMs,
+  var stats = {completed:0, errors:0};
+  var sampler = makeSampler(counter, startedAt, opts.phaseMs, opts.warmupMs,
     function(mbps){
       setGauge(mbps);
-      speedState.download = mbps;
-      $("resDownload").textContent = fmtMbps(mbps);
+      if(mbps > 0){
+        speedState.download = mbps;
+        $("resDownload").textContent = fmtMbps(mbps);
+      }
     });
-  var streamError = null;
   async function stream(delayMs){
     if(delayMs) await sleepMs(delayMs);
-    while(!speedCancelled() && Date.now() - startedAt < phaseMs){
+    while(!speedCancelled() && Date.now() - startedAt < opts.phaseMs){
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       if(ctrl) token.controllers.push(ctrl);
       try{
-        var resp = await fetch(speedUrls(srv).down,
+        var resp = await fetch(speedUrls(srv, opts.downBytes).down,
           {cache:"no-store", credentials:"omit",
            signal: ctrl ? ctrl.signal : undefined});
         if(!resp.ok) throw new Error("http " + resp.status);
         if(!(resp.body && resp.body.getReader)){
           var buf = await resp.arrayBuffer();
           counter.bytes += buf.byteLength;
+          stats.completed++;
           continue;
         }
         var reader = resp.body.getReader();
-        while(!speedCancelled() && Date.now() - startedAt < phaseMs){
+        var finished = false;
+        while(!speedCancelled() &&
+              Date.now() - startedAt < opts.phaseMs){
           var step = await reader.read();
-          if(step.done) break;
+          if(step.done){ finished = true; break; }
           counter.bytes += step.value.length;
         }
+        if(finished) stats.completed++;
         try{ reader.cancel(); }catch(e){}
       }catch(err){
         if(speedCancelled()) return;
-        if(Date.now() - startedAt >= phaseMs) return;
-        streamError = err;
+        if(Date.now() - startedAt >= opts.phaseMs) return;
+        stats.errors++;
         await sleepMs(400);
       }
     }
   }
   var streams = [];
-  for(var i = 0; i < 6; i++) streams.push(stream(i * 150));
-  var loaded = speedLoadedPing(token, phaseMs);
-  await waitSpeedPhase(phaseMs);
+  for(var i = 0; i < opts.streams; i++) streams.push(stream(i * 150));
+  var loaded = speedLoadedPing(token, opts.phaseMs);
+  /* Bail out early if nothing at all is arriving and every
+     stream keeps erroring — no point waiting out the phase. */
+  while(!speedCancelled() && Date.now() - startedAt < opts.phaseMs){
+    if(Date.now() - startedAt > 4000 && counter.bytes === 0 &&
+       stats.errors >= opts.streams * 2) break;
+    await sleepMs(100);
+  }
   token.controllers.slice().forEach(function(ctrl){
     try{ ctrl.abort(); }catch(e){}
   });
   await Promise.all(streams);
   await loaded;
-  var mbps = sampler.stop();
+  var result = sampler.stop();
+  result.completed = stats.completed;
+  result.errors = stats.errors;
+  return result;
+}
+async function speedDownloadPhase(token){
+  speedState.phase = "download";
+  speedState.retrying = false;
+  speedState.downloadFailed = false;
+  renderSpeedTexts();
+  var phaseMs = speedState.phaseMs;
+  var warmupMs = (speedState.ping || 0) >= 150 ? 2000 : 1500;
+  var first = await speedDownloadAttempt(token,
+    {streams:6, phaseMs:phaseMs, warmupMs:warmupMs, downBytes:25000000});
   if(speedCancelled()) throw cancelledError();
-  if(counter.bytes < 20000){
-    if(streamError && currentSpeedServer().id !== "auto")
-      throw speedServerError();
-    var e = new Error("speed-download");
-    e.key = streamError ? "speedError" : "speedErrorDownload";
-    throw e;
+  var chosen = first;
+  if(speedAttemptNeedsRetry(first, 20000)){
+    speedState.retrying = true;
+    speedState.download = null;
+    renderSpeedTexts();
+    var second = await speedDownloadAttempt(token,
+      {streams:3, phaseMs:phaseMs + 3000, warmupMs:1000,
+       downBytes:5000000});
+    speedState.retrying = false;
+    if(speedCancelled()) throw cancelledError();
+    chosen = speedAttemptValid(second, 20000) ? second
+      : (speedAttemptValid(first, 20000) ? first : second);
   }
-  speedState.download = mbps;
-  setGauge(mbps);
+  if(speedAttemptValid(chosen, 20000)){
+    speedState.download = chosen.mbps;
+    speedState.downloadFailed = false;
+    setGauge(chosen.mbps);
+  } else {
+    /* Honest failure: "মাপা যায়নি", never 0.00 — and the
+       upload phase still runs so the user gets what we can
+       measure. */
+    speedState.download = null;
+    speedState.downloadFailed = true;
+    setGauge(0);
+  }
   renderSpeedTexts();
 }
-var speedUploadBlob = null;
-async function speedUploadPhase(token){
-  speedState.phase = "upload";
-  renderSpeedTexts();
+var speedUploadBlobs = {};
+function getSpeedUploadBlob(size){
+  if(speedUploadBlobs[size]) return speedUploadBlobs[size];
+  /* Non-zero repeating pattern in 64 KB parts, so the payload
+     cannot be shrunk by any compression in between. */
+  var chunk = new Uint8Array(64 * 1024);
+  for(var i = 0; i < chunk.length; i++) chunk[i] = (i % 251) + 1;
+  var parts = [];
+  for(var n = 0; n < size; n += chunk.length) parts.push(chunk);
+  /* text/plain keeps the POST CORS-simple (no preflight) —
+     Cloudflare __up and the LibreSpeed/Ookla backends all
+     accept a plain POST body. */
+  speedUploadBlobs[size] = new Blob(parts, {type:"text/plain"});
+  return speedUploadBlobs[size];
+}
+async function speedUploadAttempt(token, opts){
   token.xhrs = [];
   token.controllers = [];
-  if(!speedUploadBlob){
-    speedUploadBlob = new Blob([new Uint8Array(10 * 1024 * 1024)],
-      {type:"text/plain"});
-  }
   var srv = currentSpeedServer();
-  var phaseMs = speedState.phaseMs;
-  var warmupMs = (speedState.ping || 0) >= 150 ? 2500 : 2000;
+  var blob = getSpeedUploadBlob(opts.payloadBytes);
   var counter = {bytes:0};
   var startedAt = Date.now();
-  var sampler = makeSampler(counter, startedAt, phaseMs, warmupMs,
+  var stats = {completed:0, errors:0};
+  var sampler = makeSampler(counter, startedAt, opts.phaseMs, opts.warmupMs,
     function(mbps){
       setGauge(mbps);
-      speedState.upload = mbps;
-      $("resUpload").textContent = fmtMbps(mbps);
+      if(mbps > 0){
+        speedState.upload = mbps;
+        $("resUpload").textContent = fmtMbps(mbps);
+      }
     });
-  var streamError = null, phaseOver = false;
+  var phaseOver = false;
   function stream(delayMs){
     return (async function(){
       if(delayMs) await sleepMs(delayMs);
       while(!speedCancelled() && !phaseOver &&
-            Date.now() - startedAt < phaseMs){
-        await new Promise(function(resolve){
+            Date.now() - startedAt < opts.phaseMs){
+        var failed = await new Promise(function(resolve){
           var xhr = new XMLHttpRequest();
           token.xhrs.push(xhr);
           var lastLoaded = 0;
           xhr.open("POST", speedUrls(srv).up, true);
+          xhr.setRequestHeader("Content-Type", "text/plain");
+          xhr.timeout = opts.timeoutMs;
+          /* Count bytes as the browser hands them to the
+             network; on completion, top up any tail the last
+             progress event did not report. */
           xhr.upload.onprogress = function(ev){
             if(ev.loaded > lastLoaded){
               counter.bytes += ev.loaded - lastLoaded;
@@ -5372,42 +5503,88 @@ async function speedUploadPhase(token){
             }
           };
           xhr.onload = function(){
-            if(xhr.status < 200 || xhr.status >= 300)
-              streamError = new Error("http " + xhr.status);
-            resolve();
+            if(xhr.status >= 200 && xhr.status < 300){
+              stats.completed++;
+              if(lastLoaded < opts.payloadBytes){
+                counter.bytes += opts.payloadBytes - lastLoaded;
+                lastLoaded = opts.payloadBytes;
+              }
+              resolve(false);
+            } else {
+              if(!speedCancelled() && !phaseOver) stats.errors++;
+              resolve(true);
+            }
           };
           xhr.onerror = function(){
-            if(!speedCancelled() && !phaseOver)
-              streamError = new Error("upload-failed");
-            resolve();
+            if(!speedCancelled() && !phaseOver) stats.errors++;
+            resolve(true);
           };
-          xhr.onabort = function(){ resolve(); };
-          try{ xhr.send(speedUploadBlob); }
-          catch(e){ streamError = e; resolve(); }
+          xhr.ontimeout = function(){
+            if(!speedCancelled() && !phaseOver) stats.errors++;
+            resolve(true);
+          };
+          xhr.onabort = function(){ resolve(false); };
+          try{ xhr.send(blob); }
+          catch(e){ stats.errors++; resolve(true); }
         });
-        if(streamError && counter.bytes === 0) await sleepMs(400);
+        if(failed && !speedCancelled() && !phaseOver)
+          await sleepMs(400);
       }
     })();
   }
   var streams = [];
-  for(var i = 0; i < 4; i++) streams.push(stream(i * 150));
-  await waitSpeedPhase(phaseMs);
+  for(var i = 0; i < opts.streams; i++) streams.push(stream(i * 150));
+  while(!speedCancelled() && Date.now() - startedAt < opts.phaseMs){
+    if(Date.now() - startedAt > 4000 && counter.bytes === 0 &&
+       stats.errors >= opts.streams * 2) break;
+    await sleepMs(100);
+  }
   phaseOver = true;
   token.xhrs.slice().forEach(function(xhr){
     try{ xhr.abort(); }catch(e){}
   });
   await Promise.all(streams);
-  var mbps = sampler.stop();
+  var result = sampler.stop();
+  result.completed = stats.completed;
+  result.errors = stats.errors;
+  return result;
+}
+async function speedUploadPhase(token){
+  speedState.phase = "upload";
+  speedState.retrying = false;
+  speedState.uploadFailed = false;
+  renderSpeedTexts();
+  var phaseMs = speedState.phaseMs;
+  var warmupMs = (speedState.ping || 0) >= 150 ? 2500 : 2000;
+  var first = await speedUploadAttempt(token,
+    {streams:4, phaseMs:phaseMs, warmupMs:warmupMs,
+     payloadBytes:10 * 1024 * 1024, timeoutMs:phaseMs + 5000});
   if(speedCancelled()) throw cancelledError();
-  if(counter.bytes < 10000){
-    if(streamError && currentSpeedServer().id !== "auto")
-      throw speedServerError();
-    var e = new Error("speed-upload");
-    e.key = "speedErrorUpload";
-    throw e;
+  var chosen = first;
+  if(speedAttemptNeedsRetry(first, 10000)){
+    /* Smaller payloads, fewer streams, longer window — the
+       combination that gets a slow or flaky uplink measured
+       instead of reported as 0.00. */
+    speedState.retrying = true;
+    speedState.upload = null;
+    renderSpeedTexts();
+    var second = await speedUploadAttempt(token,
+      {streams:2, phaseMs:phaseMs + 3000, warmupMs:1000,
+       payloadBytes:1024 * 1024, timeoutMs:phaseMs + 10000});
+    speedState.retrying = false;
+    if(speedCancelled()) throw cancelledError();
+    chosen = speedAttemptValid(second, 10000) ? second
+      : (speedAttemptValid(first, 10000) ? first : second);
   }
-  speedState.upload = mbps;
-  setGauge(mbps);
+  if(speedAttemptValid(chosen, 10000)){
+    speedState.upload = chosen.mbps;
+    speedState.uploadFailed = false;
+    setGauge(chosen.mbps);
+  } else {
+    speedState.upload = null;
+    speedState.uploadFailed = true;
+    setGauge(0);
+  }
   renderSpeedTexts();
 }
 async function runSpeedTest(){
@@ -5416,6 +5593,9 @@ async function runSpeedTest(){
   speedState.errorKey = "";
   speedState.download = null;
   speedState.upload = null;
+  speedState.downloadFailed = false;
+  speedState.uploadFailed = false;
+  speedState.retrying = false;
   speedState.ping = null;
   speedState.jitter = null;
   speedState.loadedPing = null;
@@ -5439,6 +5619,7 @@ async function runSpeedTest(){
     }
   }
   speedState.running = false;
+  speedState.retrying = false;
   speedState.token = null;
   $("phaseProgressFill").style.width =
     speedState.phase === "done" ? "100%" : "0";
