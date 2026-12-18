@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="18">
+<meta name="app-version" content="19">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -471,6 +471,35 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 .speed-result .sr-sub{color:var(--muted);font-size:12.5px;min-height:19px}
 .speed-note{margin:16px 0 0;color:var(--muted);font-size:14px;text-align:center;line-height:1.65}
 .speed-server{margin:4px 0 0;color:var(--muted);font-size:14px;text-align:center;font-weight:600}
+.server-picker{margin-top:18px}
+.server-picker-label{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.server-picker-label svg{width:20px;height:20px;stroke:var(--brand);flex:0 0 20px}
+.server-picker-sub{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.server-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.server-opt{
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:14px;padding:11px 10px;min-height:66px;text-align:left;
+  display:flex;flex-direction:column;justify-content:center;gap:1px;position:relative;
+}
+.server-opt .so-city{font-weight:800;font-size:15.5px;line-height:1.35;padding-right:20px}
+.server-opt .so-sub{color:var(--muted);font-size:12.5px;line-height:1.45}
+.server-opt .so-check{
+  position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;
+  background:var(--brand);color:#fff;display:none;place-items:center;
+  font-size:12px;font-weight:800;line-height:1;
+}
+.server-opt.active{border-color:var(--brand);background:var(--brand-soft)}
+.server-opt.active .so-check{display:grid}
+.server-opt:active{transform:scale(.98)}
+.server-opt:disabled{opacity:.55;cursor:not-allowed}
+.speed-explain{
+  display:none;margin:15px 0 0;padding:13px 15px;border-radius:14px;
+  background:var(--brand-soft);color:var(--ink);font-weight:600;font-size:15px;
+  line-height:1.65;text-align:center;
+}
+.speed-explain.show{display:block}
+@media (max-width:640px){.server-grid{gap:7px}.server-opt{padding:10px 8px;min-height:70px}.server-opt .so-city{font-size:14px}.server-opt .so-sub{font-size:11.5px}}
+@media (max-width:340px){.server-grid{gap:6px}.server-opt{padding:9px 7px;min-height:66px}.server-opt .so-city{font-size:13px}}
 .speed-how{padding:20px 22px}
 .speed-how p{margin:0 0 13px;color:var(--muted)}
 .speed-how p:last-child{margin-bottom:0}
@@ -1502,7 +1531,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v18 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v19 · NexLink</span></div>
   </div>
 </header>
 
@@ -1588,6 +1617,11 @@ section.block>h2{font-size:27px;margin-bottom:18px}
   <div class="card speed-tool">
     <div class="speed-head"><span class="step-no" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span> <span data-i18n="speedTitle">ইন্টারনেট স্পিড টেস্ট</span></div>
     <p class="speed-sub" data-i18n="speedSub">ডাউনলোড গতি, আপলোড গতি আর পিং — টেস্ট চলার সময়ই লাইভ দেখা যাবে।</p>
+    <div class="server-picker">
+      <div class="server-picker-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="serverPickerLabel">সার্ভার বেছে নিন</span></div>
+      <p class="server-picker-sub" data-i18n="serverPickerSub">কাছের সার্ভারে সবচেয়ে বেশি স্পিড দেখায়। দূরের সার্ভার বেছে নিলে বোঝা যাবে বিদেশের সাইট/সার্ভার থেকে আসলে কত স্পিড পাচ্ছেন।</p>
+      <div class="server-grid" id="serverGrid" role="radiogroup" aria-label="Speed test server"></div>
+    </div>
     <div class="gauge-wrap">
       <svg class="gauge" viewBox="0 0 260 150" aria-hidden="true">
         <path class="arc-bg" d="M20 140 A110 110 0 0 1 240 140"></path>
@@ -1625,7 +1659,8 @@ section.block>h2{font-size:27px;margin-bottom:18px}
         <div class="sr-sub" id="resJitter"></div>
       </div>
     </div>
-    <p class="speed-note" data-i18n="speedNote">এই টেস্টে Cloudflare-এর স্পিড সার্ভারের (speed.cloudflare.com) সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্ট চলার সময় কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।</p>
+    <p class="speed-explain" id="speedExplain" data-i18n="speedExplain">কাছের সার্ভারে স্পিড বেশি দেখায়, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়।</p>
+    <p class="speed-note" data-i18n="speedNote">অটোতে Cloudflare-এর কাছের সার্ভার, আর দূরের অপশনগুলোতে ওই দেশের পাবলিক স্পিড-টেস্ট সার্ভারের সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্টে কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।</p>
     <p class="speed-server" id="speedServerLine"></p>
   </div>
 
@@ -1635,6 +1670,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
       <p data-i18n-html="speedHowDownload"><b>ডাউনলোড গতি</b> — ভিডিও দেখা, ফাইল নামানো কত ফাস্ট হবে। বেশি Mbps মানে তাড়াতাড়ি ডাউনলোড।</p>
       <p data-i18n-html="speedHowUpload"><b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।</p>
       <p data-i18n-html="speedHowPing"><b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।</p>
+      <p data-i18n-html="speedHowServer"><b>কাছের বনাম দূরের সার্ভার</b> — কাছের সার্ভারে স্পিড বেশি দেখায়, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়। দূরের সার্ভারে পিং বেশি হওয়াটাই স্বাভাবিক — দূরত্ব যত বেশি, সাড়া পেতে তত বেশি সময় লাগে।</p>
     </div>
   </section>
  </div><!-- /viewSpeed -->
@@ -1961,7 +1997,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 18;
+var APP_VERSION = 19;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -2094,7 +2130,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v18 · NexLink",
+  versionBadge:"সংস্করণ v19 · NexLink",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -2131,7 +2167,7 @@ bn:{
   phaseUpload:"আপলোড গতি মাপা হচ্ছে…",
   phaseDone:"টেস্ট শেষ",
   phaseCancelled:"টেস্ট বাতিল করা হয়েছে",
-  speedStatusReady:"টেস্টে প্রায় ১৫ সেকেন্ড লাগবে। ভালো ফল পেতে টেস্টের সময় অন্য ডাউনলোড বন্ধ রাখুন।",
+  speedStatusReady:"টেস্টে প্রায় ২০–২৫ সেকেন্ড লাগবে (দূরের সার্ভারে একটু বেশি)। ভালো ফল পেতে টেস্টের সময় অন্য ডাউনলোড বন্ধ রাখুন।",
   speedStatusRunning:"লাইভ গতি দেখুন — থামাতে চাইলে লাল বাতিল বাটনে চাপ দিন।",
   speedSummary:"হয়ে গেছে ✓ ডাউনলোড {d} Mbps · আপলোড {u} Mbps · পিং {p} ms",
   speedCancelledStatus:"স্পিড টেস্ট বাতিল করা হয়েছে। আবার শুরু করতে বাটনে চাপ দিন।",
@@ -2139,15 +2175,22 @@ bn:{
   labelUpload:"আপলোড",
   labelPing:"পিং",
   jitterLabel:"জিটার {n} ms",
-  speedNote:"এই টেস্টে Cloudflare-এর স্পিড সার্ভারের (speed.cloudflare.com) সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্ট চলার সময় কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।",
+  speedNote:"অটোতে Cloudflare-এর কাছের সার্ভার, আর দূরের অপশনগুলোতে ওই দেশের পাবলিক স্পিড-টেস্ট সার্ভারের সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্টে কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।",
   speedServer:"সার্ভার: {name}",
   speedError:"স্পিড টেস্টের সার্ভারে সংযোগ করা যায়নি। নেট চালু আছে কিনা দেখে আবার চেষ্টা করুন।",
+  speedErrorServer:"{server} সার্ভারে সংযোগ করা যায়নি — সার্ভারটা এখন সাড়া দিচ্ছে না। উপরে “অটো (কাছের সার্ভার)” বেছে নিয়ে আবার টেস্ট করুন, অথবা অন্য একটা দূরের সার্ভার চেষ্টা করুন।",
+  serverPickerLabel:"সার্ভার বেছে নিন",
+  serverPickerSub:"কাছের সার্ভারে সবচেয়ে বেশি স্পিড দেখায়। দূরের সার্ভার বেছে নিলে বোঝা যাবে বিদেশের সাইট/সার্ভার থেকে আসলে কত স্পিড পাচ্ছেন।",
+  speedExplain:"কাছের সার্ভারে স্পিড বেশি দেখায়, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়।",
+  loadedPingLabel:"লোডে পিং {n} ms",
+  jitterLoadedLabel:"জিটার {j} ms · লোডে পিং {n} ms",
   speedErrorDownload:"ডাউনলোড গতি মাপা যায়নি — নেট খুব ধীর বা মাঝপথে কেটে গেছে। আবার চেষ্টা করুন।",
   speedErrorUpload:"আপলোড গতি মাপা যায়নি — নেট খুব ধীর বা মাঝপথে কেটে গেছে। ডাউনলোডের ফলটা উপরে আছে, চাইলে আবার টেস্ট করুন।",
   speedHowTitle:"কোনটার মানে কী",
   speedHowDownload:"<b>ডাউনলোড গতি</b> — ভিডিও দেখা, ফাইল নামানো কত ফাস্ট হবে। বেশি Mbps মানে তাড়াতাড়ি ডাউনলোড।",
   speedHowUpload:"<b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।",
   speedHowPing:"<b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।",
+  speedHowServer:"<b>কাছের বনাম দূরের সার্ভার</b> — কাছের সার্ভারে স্পিড বেশি দেখায়, দূরের সার্ভারে আসল দূরত্বের স্পিড বোঝা যায়। দূরের সার্ভারে পিং বেশি হওয়াটাই স্বাভাবিক — দূরত্ব যত বেশি, সাড়া পেতে তত বেশি সময় লাগে।",
   callH1:"ফ্রি কল",
   callTagline:"ইউনিক লিংক Generate করুন — একই লিংক যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না — সবারই ইন্টারনেট (ডেটা বা Wi-Fi) চালু থাকতে হবে।",
   callTitle:"ফ্রি কল — ইউনিক লিংক দিয়ে",
@@ -2449,7 +2492,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v18 · NexLink",
+  versionBadge:"Version v19 · NexLink",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -2486,7 +2529,7 @@ en:{
   phaseUpload:"Measuring upload speed…",
   phaseDone:"Test finished",
   phaseCancelled:"Test cancelled",
-  speedStatusReady:"The test takes about 15 seconds. For the best result, pause other downloads while it runs.",
+  speedStatusReady:"The test takes about 20–25 seconds (a bit longer on distant servers). For the best result, pause other downloads while it runs.",
   speedStatusRunning:"Watch the live speed — tap the red Cancel button to stop.",
   speedSummary:"Done ✓ Download {d} Mbps · Upload {u} Mbps · Ping {p} ms",
   speedCancelledStatus:"Speed test cancelled. Tap the button to start again.",
@@ -2494,15 +2537,22 @@ en:{
   labelUpload:"Upload",
   labelPing:"Ping",
   jitterLabel:"Jitter {n} ms",
-  speedNote:"This test connects to Cloudflare's speed server (speed.cloudflare.com) to measure your speed. It can use some MB of data while running — keep that in mind on mobile data.",
+  speedNote:"Auto uses Cloudflare's nearest server; the distant options connect to a public speed-test server in that country. The test can use some MB of data — keep that in mind on mobile data.",
   speedServer:"Server: {name}",
   speedError:"Could not connect to the speed test server. Check your connection and try again.",
+  speedErrorServer:"Could not connect to the {server} server — it is not responding right now. Pick \u201cAuto (nearest server)\u201d above and test again, or try another distant server.",
+  serverPickerLabel:"Choose a server",
+  serverPickerSub:"The nearest server shows the highest speed. Pick a distant server to see the speed you really get from sites/servers abroad.",
+  speedExplain:"A nearby server shows higher speed; a distant server shows the real speed over that distance.",
+  loadedPingLabel:"Loaded ping {n} ms",
+  jitterLoadedLabel:"Jitter {j} ms · loaded ping {n} ms",
   speedErrorDownload:"Download speed could not be measured — the network is very slow or dropped midway. Try again.",
   speedErrorUpload:"Upload speed could not be measured — the network is very slow or dropped midway. Your download result is above; test again if you like.",
   speedHowTitle:"What each one means",
   speedHowDownload:"<b>Download speed</b> — how fast videos play and files download. More Mbps means faster downloads.",
   speedHowUpload:"<b>Upload speed</b> — how fast you can post photos/videos and send files.",
   speedHowPing:"<b>Ping</b> — how quickly the server responds. Lower ms is better; low ping matters for games and video calls.",
+  speedHowServer:"<b>Nearby vs distant server</b> — a nearby server shows higher speed; a distant server shows the real speed over that distance. Higher ping on a distant server is normal — the farther away it is, the longer replies take.",
   callH1:"Free Call",
   callTagline:"Generate a unique link — everyone you give the same link to joins the same free group audio/video room (up to 6 people). No account needed — everyone just needs internet (mobile data or Wi-Fi) switched on.",
   callTitle:"Free call — with a unique link",
@@ -4859,25 +4909,145 @@ document.addEventListener("keydown", function(e){
   if(e.key === "Escape") closeMenu();
 });
 
-/* ---------------- Real-time speed test ----------------
-   Measured against Cloudflare's public speed server
-   (speed.cloudflare.com, CORS "*"), named in the UI note:
-   - Ping: repeated tiny __down requests, median round-trip.
-   - Download: 4 parallel __down streams, bytes counted as they
-     arrive, live Mbps from a rolling window.
-   - Upload: 3 parallel __up POSTs via XMLHttpRequest, whose
-     upload progress events report bytes actually sent, so the
-     upload number is live too (fetch cannot report that).
-   Each phase runs ~7 seconds; the first second (connection
-   ramp-up) is excluded from the final figure. The Start button
-   becomes the Cancel button while a test runs. */
-var SPEED_HOST = "https://speed.cloudflare.com";
-var SPEED_PHASE_MS = 7000;
+/* ---------------- Real-time speed test (v19) ----------------
+   Server picker: Auto = Cloudflare's nearest edge
+   (speed.cloudflare.com, CORS "*"). Distant servers are public
+   speed-test backends verified live from the builder on
+   2026-12-18 (ping + download + upload all returned 200 with
+   CORS headers for a foreign Origin):
+   - Singapore / Mumbai / Tokyo: Ookla-hosted public servers
+     (latency.txt, random4000x4000.jpg, upload.php; they reflect
+     the request Origin in Access-Control-Allow-Origin).
+   - Frankfurt / Amsterdam / London / New York / Los Angeles:
+     LibreSpeed public backends (Clouvider) — garbage.php /
+     empty.php with ?cors=true, which returns
+     Access-Control-Allow-Origin: *.
+   Singapore/India/Japan LibreSpeed backends found in public
+   lists were dead or 403, so they are NOT offered. If a chosen
+   server does not answer, the UI says so and suggests Auto —
+   numbers are never faked.
+   Measurement: ping = median of 9 usable samples (first is
+   warmup) + jitter; download/upload = parallel streams
+   (6 down / 4 up, staggered), warmup/slow-start excluded from
+   the final figure, phase length adapts to ping (8s nearby,
+   up to 10s distant); loaded ping (bufferbloat) is sampled
+   during the download phase. The Start button becomes the
+   Cancel button while a test runs. */
+var SPEED_SERVERS = [
+  {id:"auto", kind:"cloudflare", base:"https://speed.cloudflare.com",
+   city:{bn:"অটো (কাছের সার্ভার)", en:"Auto (nearest server)"},
+   sub:{bn:"Cloudflare · সবচেয়ে কাছের", en:"Cloudflare · nearest to you"}},
+  {id:"singapore", kind:"ookla",
+   base:"https://speedtest2.pacificinternet.com.prod.hosts.ooklaserver.net:8080",
+   city:{bn:"সিঙ্গাপুর", en:"Singapore"},
+   sub:{bn:"সিঙ্গাপুর · ≈২,৯০০ কিমি", en:"Singapore · ≈2,900 km"}},
+  {id:"mumbai", kind:"ookla",
+   base:"https://speedtest.logonbroadband.in.prod.hosts.ooklaserver.net:8080",
+   city:{bn:"মুম্বাই", en:"Mumbai"},
+   sub:{bn:"ভারত · ≈১,৫০০ কিমি", en:"India · ≈1,500 km"}},
+  {id:"tokyo", kind:"ookla", base:"https://speed.udx.icscoe.jp:8080",
+   city:{bn:"টোকিও", en:"Tokyo"},
+   sub:{bn:"জাপান · ≈৪,৬০০ কিমি", en:"Japan · ≈4,600 km"}},
+  {id:"frankfurt", kind:"libre",
+   base:"https://fra.speedtest.clouvider.net/backend",
+   city:{bn:"ফ্রাঙ্কফুর্ট", en:"Frankfurt"},
+   sub:{bn:"জার্মানি · ≈৭,২০০ কিমি", en:"Germany · ≈7,200 km"}},
+  {id:"amsterdam", kind:"libre",
+   base:"https://ams.speedtest.clouvider.net/backend",
+   city:{bn:"আমস্টারডাম", en:"Amsterdam"},
+   sub:{bn:"নেদারল্যান্ডস · ≈৭,৩০০ কিমি", en:"Netherlands · ≈7,300 km"}},
+  {id:"london", kind:"libre",
+   base:"https://lon.speedtest.clouvider.net/backend",
+   city:{bn:"লন্ডন", en:"London"},
+   sub:{bn:"যুক্তরাজ্য · ≈৭,৯০০ কিমি", en:"United Kingdom · ≈7,900 km"}},
+  {id:"newyork", kind:"libre",
+   base:"https://nyc.speedtest.clouvider.net/backend",
+   city:{bn:"নিউ ইয়র্ক", en:"New York"},
+   sub:{bn:"আমেরিকা (পূর্ব) · ≈১২,৫০০ কিমি", en:"USA East · ≈12,500 km"}},
+  {id:"losangeles", kind:"libre",
+   base:"https://la.speedtest.clouvider.net/backend",
+   city:{bn:"লস অ্যাঞ্জেলেস", en:"Los Angeles"},
+   sub:{bn:"আমেরিকা (পশ্চিম) · ≈১৩,৩০০ কিমি", en:"USA West · ≈13,300 km"}}
+];
+var SPEED_SERVER_KEY = "nexlink-speed-server-v1";
+function loadSpeedServerId(){
+  try{
+    var id = localStorage.getItem(SPEED_SERVER_KEY);
+    for(var i = 0; i < SPEED_SERVERS.length; i++)
+      if(SPEED_SERVERS[i].id === id) return id;
+  }catch(e){}
+  return "auto";
+}
 var speedState = {
   running:false, phase:"ready", /* ready|ping|download|upload|done|cancelled */
-  download:null, upload:null, ping:null, jitter:null,
-  server:"", errorKey:"", token:null, gaugeMbps:0
+  download:null, upload:null, ping:null, jitter:null, loadedPing:null,
+  server:"", errorKey:"", token:null, gaugeMbps:0,
+  serverId:loadSpeedServerId(), phaseMs:8000
 };
+function currentSpeedServer(){
+  for(var i = 0; i < SPEED_SERVERS.length; i++)
+    if(SPEED_SERVERS[i].id === speedState.serverId) return SPEED_SERVERS[i];
+  return SPEED_SERVERS[0];
+}
+function speedServerLabel(srv){
+  return srv.city[LANG] + " · " + srv.sub[LANG];
+}
+function buildServerPicker(){
+  var grid = $("serverGrid");
+  if(!grid) return;
+  grid.innerHTML = "";
+  SPEED_SERVERS.forEach(function(srv){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "server-opt" + (srv.id === speedState.serverId ? " active" : "");
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", srv.id === speedState.serverId ? "true" : "false");
+    btn.disabled = speedState.running;
+    btn.dataset.serverId = srv.id;
+    var city = document.createElement("span");
+    city.className = "so-city";
+    city.textContent = srv.city[LANG];
+    var sub = document.createElement("span");
+    sub.className = "so-sub";
+    sub.textContent = srv.sub[LANG];
+    var check = document.createElement("span");
+    check.className = "so-check";
+    check.setAttribute("aria-hidden", "true");
+    check.textContent = "✓";
+    btn.appendChild(city);
+    btn.appendChild(sub);
+    btn.appendChild(check);
+    btn.addEventListener("click", function(){
+      if(speedState.running) return;
+      speedState.serverId = srv.id;
+      try{ localStorage.setItem(SPEED_SERVER_KEY, srv.id); }catch(e){}
+      speedState.errorKey = "";
+      if(speedState.phase === "done" || speedState.phase === "cancelled")
+        speedState.phase = "ready";
+      speedState.server = "";
+      renderSpeedTexts();
+    });
+    grid.appendChild(btn);
+  });
+}
+function speedUrls(srv){
+  var bust = "r=" + Date.now() + "-" + Math.random().toString(36).slice(2);
+  if(srv.kind === "cloudflare") return {
+    ping:srv.base + "/__down?bytes=0&" + bust,
+    down:srv.base + "/__down?bytes=25000000&" + bust,
+    up:srv.base + "/__up?" + bust
+  };
+  if(srv.kind === "libre") return {
+    ping:srv.base + "/empty.php?cors=true&" + bust,
+    down:srv.base + "/garbage.php?cors=true&ckSize=100&" + bust,
+    up:srv.base + "/empty.php?cors=true&" + bust
+  };
+  return { /* ookla */
+    ping:srv.base + "/speedtest/latency.txt?" + bust,
+    down:srv.base + "/speedtest/random4000x4000.jpg?" + bust,
+    up:srv.base + "/speedtest/upload.php?" + bust
+  };
+}
 function fmtMbps(v){
   if(v == null || !isFinite(v)) return "—";
   if(v >= 100) return String(Math.round(v));
@@ -4893,6 +5063,7 @@ function setGauge(mbps){
 }
 function renderSpeedTexts(){
   var st = speedState;
+  buildServerPicker();
   var phaseKey = {
     ready:"phaseReady", ping:"phasePing", download:"phaseDownload",
     upload:"phaseUpload", done:"phaseDone", cancelled:"phaseCancelled"
@@ -4913,7 +5084,8 @@ function renderSpeedTexts(){
   }
   $("speedStatus").textContent = status;
   var err = $("speedError");
-  err.textContent = st.errorKey ? t(st.errorKey) : "";
+  err.textContent = st.errorKey
+    ? t(st.errorKey, {server:currentSpeedServer().city[LANG]}) : "";
   err.classList.toggle("show", !!st.errorKey);
   var btn = $("speedStartBtn"), label = $("speedStartLabel");
   btn.classList.toggle("danger", st.running);
@@ -4925,13 +5097,26 @@ function renderSpeedTexts(){
   $("resDownload").textContent = fmtMbps(st.download);
   $("resUpload").textContent = fmtMbps(st.upload);
   $("resPing").textContent = st.ping == null ? "—" : String(Math.round(st.ping));
-  $("resJitter").textContent = st.jitter == null
-    ? "" : t("jitterLabel", {n:Math.round(st.jitter)});
+  if(st.jitter != null && st.loadedPing != null){
+    $("resJitter").textContent = t("jitterLoadedLabel", {
+      j:Math.round(st.jitter), n:Math.round(st.loadedPing)});
+  } else if(st.jitter != null){
+    $("resJitter").textContent = t("jitterLabel", {n:Math.round(st.jitter)});
+  } else if(st.loadedPing != null){
+    $("resJitter").textContent = t("loadedPingLabel",
+      {n:Math.round(st.loadedPing)});
+  } else {
+    $("resJitter").textContent = "";
+  }
   $("cardDownload").classList.toggle("active", st.phase === "download");
   $("cardUpload").classList.toggle("active", st.phase === "upload");
   $("cardPing").classList.toggle("active", st.phase === "ping");
-  $("speedServerLine").textContent = st.server
-    ? t("speedServer", {name:st.server}) : "";
+  $("speedExplain").classList.toggle("show", st.phase === "done");
+  var srv = currentSpeedServer();
+  var serverText = st.server || (st.phase === "done" || st.running
+    ? speedServerLabel(srv) : "");
+  $("speedServerLine").textContent = serverText
+    ? t("speedServer", {name:serverText}) : "";
   if(!st.running && st.phase !== "done") setGauge(0);
   if(!st.running && st.phase === "done") setGauge(st.download || 0);
 }
@@ -4950,8 +5135,43 @@ function cancelSpeedTest(){
   });
   renderSpeedTexts();
 }
-/* Rolling-window live speed + final figure from byte samples. */
-function makeSampler(counter, startedAt, onLive){
+function speedServerError(){
+  var e = new Error("speed-server");
+  e.key = currentSpeedServer().id === "auto"
+    ? "speedError" : "speedErrorServer";
+  return e;
+}
+/* One small ping request; resolves to round-trip ms. */
+async function speedPingOnce(token, srv, timeoutMs){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  if(ctrl) token.controllers.push(ctrl);
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs) : null;
+  var t0 = performance.now();
+  try{
+    var resp = await fetch(speedUrls(srv).ping,
+      {cache:"no-store", credentials:"omit",
+       signal: ctrl ? ctrl.signal : undefined});
+    if(timer) clearTimeout(timer);
+    if(!resp.ok) throw new Error("http " + resp.status);
+    if(srv.kind === "cloudflare"){
+      var city = resp.headers.get("cf-meta-city");
+      var colo = resp.headers.get("cf-meta-colo");
+      var country = resp.headers.get("cf-meta-country");
+      var parts = [city, colo, country].filter(function(x){ return !!x; });
+      if(parts.length)
+        speedState.server = speedServerLabel(srv) + " — " + parts.join(" · ");
+    }
+    try{ if(resp.body) resp.body.cancel(); }catch(e){}
+    return performance.now() - t0;
+  }catch(err){
+    if(timer) clearTimeout(timer);
+    throw err;
+  }
+}
+/* Rolling-window live speed + final figure from byte samples.
+   The warmup window (connection setup + TCP slow-start, longer
+   on distant servers) is excluded from the final figure. */
+function makeSampler(counter, startedAt, phaseMs, warmupMs, onLive){
   var history = [{t:0, bytes:counter.bytes}];
   var shown = 0;
   var timer = setInterval(function(){
@@ -4968,20 +5188,19 @@ function makeSampler(counter, startedAt, onLive){
       onLive(shown, elapsed);
     }
     $("phaseProgressFill").style.width =
-      Math.min(100, elapsed / SPEED_PHASE_MS * 100) + "%";
+      Math.min(100, elapsed / phaseMs * 100) + "%";
   }, 200);
   return {
     stop:function(){
       clearInterval(timer);
       var elapsed = Date.now() - startedAt;
       history.push({t:elapsed, bytes:counter.bytes});
-      /* Exclude the first second of ramp-up from the result. */
-      var ref = history[0];
+      var ref = null;
       for(var i = 0; i < history.length; i++){
-        if(history[i].t >= 1000){ ref = history[i]; break; }
+        if(history[i].t >= warmupMs){ ref = history[i]; break; }
       }
+      if(!ref || elapsed - ref.t < 1500) ref = history[0];
       var dt = (elapsed - ref.t) / 1000;
-      if(dt < 0.5) dt = elapsed / 1000, ref = history[0];
       return dt > 0 ? (counter.bytes - ref.bytes) * 8 / dt / 1e6 : 0;
     }
   };
@@ -4989,33 +5208,16 @@ function makeSampler(counter, startedAt, onLive){
 async function speedPingPhase(token){
   speedState.phase = "ping";
   renderSpeedTexts();
-  var samples = [], failures = 0;
-  for(var i = 0; i < 6; i++){
+  var srv = currentSpeedServer();
+  var samples = [], failures = 0, total = 10;
+  for(var i = 0; i < total; i++){
     if(speedCancelled()) throw cancelledError();
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    if(ctrl) token.controllers.push(ctrl);
-    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
-    var t0 = performance.now();
     try{
-      var resp = await fetch(SPEED_HOST + "/__down?bytes=0&r=" + Date.now() + "-" + i,
-        {cache:"no-store", credentials:"omit",
-         signal: ctrl ? ctrl.signal : undefined});
-      if(timer) clearTimeout(timer);
-      if(!resp.ok) throw new Error("http " + resp.status);
-      var city = resp.headers.get("cf-meta-city");
-      var colo = resp.headers.get("cf-meta-colo");
-      var country = resp.headers.get("cf-meta-country");
-      var parts = [city, colo, country].filter(function(x){ return !!x; });
-      if(parts.length) speedState.server = parts.join(" · ");
-      try{ if(resp.body) resp.body.cancel(); }catch(e){}
-      samples.push(performance.now() - t0);
+      samples.push(await speedPingOnce(token, srv, 8000));
     }catch(err){
-      if(timer) clearTimeout(timer);
       if(speedCancelled()) throw cancelledError();
       failures++;
-      if(failures >= 3 && !samples.length){
-        var e = new Error("speed-ping"); e.key = "speedError"; throw e;
-      }
+      if(failures >= 3 && !samples.length) throw speedServerError();
     }
     var usable = samples.length > 1 ? samples.slice(1) : samples;
     if(usable.length){
@@ -5029,37 +5231,63 @@ async function speedPingPhase(token){
       }
       renderSpeedTexts();
     }
-    $("phaseProgressFill").style.width = ((i + 1) / 6 * 100) + "%";
-    if(i < 5) await sleepMs(120);
+    $("phaseProgressFill").style.width = ((i + 1) / total * 100) + "%";
+    if(i < total - 1) await sleepMs(110);
   }
-  if(!samples.length){
-    var e2 = new Error("speed-ping"); e2.key = "speedError"; throw e2;
-  }
+  if(!samples.length) throw speedServerError();
+  /* Distant/high-latency servers get a longer phase and a
+     longer warmup so slow-start does not drag the result. */
+  var ping = speedState.ping || 0;
+  speedState.phaseMs = ping < 80 ? 8000 : (ping < 180 ? 9000 : 10000);
 }
 async function waitSpeedPhase(ms){
   var end = Date.now() + ms;
   while(Date.now() < end && !speedCancelled())
     await sleepMs(Math.min(100, end - Date.now()));
 }
+/* Loaded ping (bufferbloat): small pings while the download
+   streams saturate the link. Best-effort — failures just leave
+   the figure out, they never fail the test. */
+async function speedLoadedPing(token, phaseMs){
+  var srv = currentSpeedServer();
+  var samples = [];
+  var startedAt = Date.now();
+  await sleepMs(1200);
+  while(!speedCancelled() && Date.now() - startedAt < phaseMs - 600){
+    try{
+      samples.push(await speedPingOnce(token, srv, 5000));
+      var sorted = samples.slice().sort(function(a, b){ return a - b; });
+      speedState.loadedPing = sorted[Math.floor(sorted.length / 2)];
+      renderSpeedTexts();
+    }catch(e){
+      if(speedCancelled()) return;
+    }
+    await sleepMs(900);
+  }
+}
 async function speedDownloadPhase(token){
   speedState.phase = "download";
   renderSpeedTexts();
   token.controllers = [];
+  var srv = currentSpeedServer();
+  var phaseMs = speedState.phaseMs;
+  var warmupMs = (speedState.ping || 0) >= 150 ? 2000 : 1500;
   var counter = {bytes:0};
   var startedAt = Date.now();
-  var sampler = makeSampler(counter, startedAt, function(mbps){
-    setGauge(mbps);
-    speedState.download = mbps;
-    $("resDownload").textContent = fmtMbps(mbps);
-  });
+  var sampler = makeSampler(counter, startedAt, phaseMs, warmupMs,
+    function(mbps){
+      setGauge(mbps);
+      speedState.download = mbps;
+      $("resDownload").textContent = fmtMbps(mbps);
+    });
   var streamError = null;
-  async function stream(){
-    while(!speedCancelled() && Date.now() - startedAt < SPEED_PHASE_MS){
+  async function stream(delayMs){
+    if(delayMs) await sleepMs(delayMs);
+    while(!speedCancelled() && Date.now() - startedAt < phaseMs){
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       if(ctrl) token.controllers.push(ctrl);
       try{
-        var resp = await fetch(
-          SPEED_HOST + "/__down?bytes=25000000&r=" + Date.now() + "-" + Math.random(),
+        var resp = await fetch(speedUrls(srv).down,
           {cache:"no-store", credentials:"omit",
            signal: ctrl ? ctrl.signal : undefined});
         if(!resp.ok) throw new Error("http " + resp.status);
@@ -5069,7 +5297,7 @@ async function speedDownloadPhase(token){
           continue;
         }
         var reader = resp.body.getReader();
-        while(!speedCancelled() && Date.now() - startedAt < SPEED_PHASE_MS){
+        while(!speedCancelled() && Date.now() - startedAt < phaseMs){
           var step = await reader.read();
           if(step.done) break;
           counter.bytes += step.value.length;
@@ -5077,21 +5305,26 @@ async function speedDownloadPhase(token){
         try{ reader.cancel(); }catch(e){}
       }catch(err){
         if(speedCancelled()) return;
-        if(Date.now() - startedAt >= SPEED_PHASE_MS) return;
+        if(Date.now() - startedAt >= phaseMs) return;
         streamError = err;
         await sleepMs(400);
       }
     }
   }
-  var streams = [stream(), stream(), stream(), stream()];
-  await waitSpeedPhase(SPEED_PHASE_MS);
+  var streams = [];
+  for(var i = 0; i < 6; i++) streams.push(stream(i * 150));
+  var loaded = speedLoadedPing(token, phaseMs);
+  await waitSpeedPhase(phaseMs);
   token.controllers.slice().forEach(function(ctrl){
     try{ ctrl.abort(); }catch(e){}
   });
   await Promise.all(streams);
+  await loaded;
   var mbps = sampler.stop();
   if(speedCancelled()) throw cancelledError();
   if(counter.bytes < 20000){
+    if(streamError && currentSpeedServer().id !== "auto")
+      throw speedServerError();
     var e = new Error("speed-download");
     e.key = streamError ? "speedError" : "speedErrorDownload";
     throw e;
@@ -5105,27 +5338,33 @@ async function speedUploadPhase(token){
   speedState.phase = "upload";
   renderSpeedTexts();
   token.xhrs = [];
+  token.controllers = [];
   if(!speedUploadBlob){
     speedUploadBlob = new Blob([new Uint8Array(10 * 1024 * 1024)],
       {type:"text/plain"});
   }
+  var srv = currentSpeedServer();
+  var phaseMs = speedState.phaseMs;
+  var warmupMs = (speedState.ping || 0) >= 150 ? 2500 : 2000;
   var counter = {bytes:0};
   var startedAt = Date.now();
-  var sampler = makeSampler(counter, startedAt, function(mbps){
-    setGauge(mbps);
-    speedState.upload = mbps;
-    $("resUpload").textContent = fmtMbps(mbps);
-  });
+  var sampler = makeSampler(counter, startedAt, phaseMs, warmupMs,
+    function(mbps){
+      setGauge(mbps);
+      speedState.upload = mbps;
+      $("resUpload").textContent = fmtMbps(mbps);
+    });
   var streamError = null, phaseOver = false;
-  function stream(){
+  function stream(delayMs){
     return (async function(){
+      if(delayMs) await sleepMs(delayMs);
       while(!speedCancelled() && !phaseOver &&
-            Date.now() - startedAt < SPEED_PHASE_MS){
+            Date.now() - startedAt < phaseMs){
         await new Promise(function(resolve){
           var xhr = new XMLHttpRequest();
           token.xhrs.push(xhr);
           var lastLoaded = 0;
-          xhr.open("POST", SPEED_HOST + "/__up?r=" + Date.now() + "-" + Math.random(), true);
+          xhr.open("POST", speedUrls(srv).up, true);
           xhr.upload.onprogress = function(ev){
             if(ev.loaded > lastLoaded){
               counter.bytes += ev.loaded - lastLoaded;
@@ -5150,8 +5389,9 @@ async function speedUploadPhase(token){
       }
     })();
   }
-  var streams = [stream(), stream(), stream()];
-  await waitSpeedPhase(SPEED_PHASE_MS);
+  var streams = [];
+  for(var i = 0; i < 4; i++) streams.push(stream(i * 150));
+  await waitSpeedPhase(phaseMs);
   phaseOver = true;
   token.xhrs.slice().forEach(function(xhr){
     try{ xhr.abort(); }catch(e){}
@@ -5160,6 +5400,8 @@ async function speedUploadPhase(token){
   var mbps = sampler.stop();
   if(speedCancelled()) throw cancelledError();
   if(counter.bytes < 10000){
+    if(streamError && currentSpeedServer().id !== "auto")
+      throw speedServerError();
     var e = new Error("speed-upload");
     e.key = "speedErrorUpload";
     throw e;
@@ -5176,6 +5418,9 @@ async function runSpeedTest(){
   speedState.upload = null;
   speedState.ping = null;
   speedState.jitter = null;
+  speedState.loadedPing = null;
+  speedState.server = "";
+  speedState.phaseMs = 8000;
   speedState.token = {cancelled:false, controllers:[], xhrs:[]};
   $("phaseProgressFill").style.width = "0";
   setGauge(0);
