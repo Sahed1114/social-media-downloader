@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="14">
+<meta name="app-version" content="16">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="description" content="NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12v26m0 0 11-11M32 38 21 27M16 46h32v6H16z' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23065f46%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23059669%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2310b981%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22og%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ea580c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fbbf24%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.88%22%20cy%3D%22.02%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f97316%22%20stop-opacity%3D%22.6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f97316%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23glow%29%22%2F%3E%3Cpath%20d%3D%22M20%2047V17l12%2015%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%229.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2032L44%2047V17%22%20fill%3D%22none%22%20stroke%3D%22url%28%23og%29%22%20stroke-width%3D%229.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <title>NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে</title>
 <meta property="og:title" content="NexLink">
 <meta property="og:description" content="ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে">
@@ -706,6 +706,32 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 .call-stage-name[hidden]{display:none}
 .call-stage-name .sn-field{flex:1 1 190px;min-width:0}
 .call-stage-name label{font-weight:700;font-size:14.5px;display:block;margin-bottom:7px}
+.call-name-row[hidden]{display:none}
+/* Saved call name lives only in the menu, never on the call page */
+.menu-name{margin-top:6px;padding:13px 14px;border:1.5px dashed var(--line);border-radius:14px}
+.menu-name[hidden]{display:none}
+.menu-name-line{font-size:14.5px;color:var(--muted);overflow-wrap:anywhere}
+.menu-name-line strong{color:var(--ink)}
+.menu-name-change{
+  margin-top:9px;min-height:40px;padding:6px 13px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:transparent;color:var(--muted);
+  font-weight:700;font-size:13.5px;
+}
+.menu-name-edit{margin-top:11px}
+.menu-name-edit[hidden]{display:none}
+.menu-name-edit input{
+  width:100%;min-height:48px;border:2px solid var(--line);border-radius:13px;
+  background:var(--card2);color:var(--ink);padding:0 13px;font-size:16px;outline:0;
+}
+.menu-name-edit input:focus{border-color:#7c3aed}
+.menu-name-actions{display:flex;gap:8px;margin-top:8px}
+.menu-name-actions button{
+  flex:1;min-height:46px;border-radius:11px;cursor:pointer;
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);
+  font-weight:800;font-size:14.5px;
+}
+#menuNameSaveBtn{border-color:#7c3aed;color:#7c3aed}
+@media (prefers-color-scheme:dark){#menuNameSaveBtn{color:#c4b5fd}}
 /* Call link history */
 .call-history{margin-top:24px;padding-top:19px;border-top:1.5px dashed var(--line)}
 .call-history-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -825,6 +851,139 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   .call-join-row{flex-direction:column}
   .call-join-go{width:100%}
 }
+
+
+/* ---------- Call stage: WhatsApp/Messenger layout (v16) ----------
+   The other person (or the active speaker / tapped tile) fills
+   the stage with their name on it; your own camera is a small
+   picture-in-picture in the top corner with your name; in a
+   group the rest sit in a strip above the controls. Waiting
+   alone, your own preview is big with the Waiting overlay.
+   Controls float over the bottom of the stage, clear of names. */
+.call-stage{
+  position:relative;width:100%;height:min(76svh,680px);min-height:500px;
+  max-height:none;aspect-ratio:auto;padding:0;border-radius:20px;
+  overflow:hidden;background:#0b1220;
+}
+.call-topbar{
+  position:absolute;top:0;left:0;right:0;z-index:8;
+  padding:13px 15px 28px;
+  background:linear-gradient(180deg,rgba(4,10,24,.8),transparent);
+}
+.call-grid{position:absolute;inset:0;display:block;padding:0}
+.call-tile{
+  position:absolute;aspect-ratio:auto;min-height:0;border-radius:0;
+  background:#16233d;cursor:pointer;
+}
+.call-tile.main{inset:0;z-index:1}
+.call-tile.pip{
+  top:64px;right:12px;width:104px;aspect-ratio:3/4;z-index:6;
+  border-radius:16px;border:2px solid rgba(255,255,255,.65);
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+}
+.call-tile.strip{
+  bottom:114px;aspect-ratio:3/4;z-index:5;max-width:110px;
+  border-radius:14px;border:2px solid rgba(255,255,255,.45);
+  box-shadow:0 10px 26px rgba(0,0,0,.5);
+}
+.call-tile.pip.speaking,.call-tile.strip.speaking{border-color:#34d399}
+.call-tile.main .tile-namebar{
+  left:12px;right:auto;top:64px;bottom:auto;max-width:min(60%,340px);
+  padding:7px 14px;border-radius:999px;font-size:16px;
+  background:rgba(4,10,24,.62);backdrop-filter:blur(6px);
+}
+.call-tile.pip .tile-namebar,.call-tile.strip .tile-namebar{
+  padding:18px 9px 7px;font-size:13px;
+}
+.call-tile.main .tile-avatar .ta-circle{
+  width:104px;height:104px;font-size:44px;
+}
+.call-tile.pip .tile-avatar .ta-circle{width:44px;height:44px;font-size:19px}
+.call-tile.strip .tile-avatar .ta-circle{width:48px;height:48px;font-size:20px}
+.call-tile.pip .tile-avatar .ta-note,
+.call-tile.strip .tile-avatar .ta-note{display:none}
+.call-placeholder{
+  position:absolute;left:14px;right:14px;bottom:116px;top:auto;z-index:7;
+  padding:16px 18px;border-radius:18px;
+  background:rgba(4,10,24,.68);backdrop-filter:blur(8px);
+}
+.call-placeholder .call-avatar{width:54px;height:54px}
+.call-placeholder .call-avatar svg{width:27px;height:27px}
+.call-placeholder .cp-text{font-size:19px}
+.call-controls{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:9;
+  width:min(96%,480px);margin:0;padding:10px 12px;border-radius:26px;
+  background:rgba(4,10,24,.64);backdrop-filter:blur(10px);
+  display:flex;justify-content:space-between;gap:6px;flex-wrap:nowrap;
+}
+.call-ctl{color:#fff;min-width:0;flex:1 1 0;font-size:12px;gap:5px}
+.call-ctl .ctl-circle{
+  width:56px;height:56px;margin:0 auto;color:#fff;
+  background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);
+}
+.call-ctl.off .ctl-circle{background:#fff;color:#111827;border-color:#fff}
+/* Participant name list under the stage */
+.call-participants{
+  margin-top:14px;border:1.5px solid var(--line);background:var(--card2);
+  border-radius:16px;padding:13px 14px;
+}
+.call-participants[hidden]{display:none}
+.cp-title{font-weight:800;font-size:15.5px;margin-bottom:9px}
+.cp-list{display:flex;flex-wrap:wrap;gap:8px}
+.cp-chip{
+  display:inline-flex;align-items:center;gap:8px;max-width:100%;
+  background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+  padding:5px 13px 5px 6px;font-weight:700;font-size:14.5px;
+}
+.cp-initial{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;
+  background:linear-gradient(150deg,#7c3aed,#2563eb);
+}
+.cp-chip.me .cp-initial{background:linear-gradient(150deg,var(--brand),var(--brand-d))}
+.cp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.cp-tag{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.cp-tag.muted{color:var(--danger)}
+.cp-hint{margin-top:9px;color:var(--muted);font-size:13.5px}
+.cp-hint[hidden]{display:none}
+@media (max-width:640px){
+  .call-stage{height:min(78svh,640px);min-height:480px}
+  .call-tile.pip{width:92px;top:60px;right:10px}
+  .call-tile.main .tile-namebar{top:60px;left:10px;font-size:15px}
+  .call-ctl .ctl-circle{width:52px;height:52px}
+  .call-ctl{font-size:11px}
+  .call-placeholder{bottom:110px;padding:13px 14px}
+  .call-tile.strip{bottom:108px}
+}
+@media (max-height:520px){
+  .call-stage{height:94svh;min-height:340px}
+  .call-tile.pip{width:76px;top:56px}
+  .call-tile.main .tile-namebar{top:56px}
+  .call-tile.strip{bottom:104px;max-width:80px}
+  .call-placeholder{bottom:104px;padding:10px 14px}
+  .call-placeholder .call-avatar{display:none}
+}
+
+
+/* NexLink logo tiles: the SVG carries its own emerald tile */
+.logo,.welcome-logo{background:none}
+.logo{box-shadow:0 10px 26px rgba(5,150,105,.45)}
+.welcome-logo{box-shadow:0 24px 50px rgba(5,150,105,.5)}
+.logo svg,.welcome-logo svg{width:100%;height:100%;display:block}
+.drawer-logo{width:42px;height:42px;flex:0 0 42px;display:block}
+.drawer-logo svg{width:100%;height:100%;display:block}
+.drawer-head h2{flex:1}
+.menu-logo-dl{
+  width:100%;display:flex;align-items:center;gap:13px;text-align:left;
+  border:1.5px dashed var(--line);background:transparent;color:var(--ink);
+  border-radius:14px;padding:11px 13px;margin-top:12px;min-height:64px;
+  cursor:pointer;
+}
+.menu-logo-dl:active{transform:scale(.985)}
+.menu-logo-img{width:42px;height:42px;flex:0 0 42px;display:block}
+.menu-logo-img svg{width:100%;height:100%;display:block}
+.menu-logo-dl .mi-title{display:block;font-weight:800;font-size:15.5px}
+.menu-logo-dl .mi-sub{display:block;color:var(--muted);font-size:13px}
 
 /* ---------- Welcome page ---------- */
 #welcome{display:none}
@@ -1148,9 +1307,44 @@ section.block>h2{font-size:27px;margin-bottom:18px}
   .feature-title{font-size:19px}
   .feature-desc{font-size:14.5px}
 }
+
+/* NexLink logo fills its tile (final override) */
+.logo,.welcome-logo{background:none}
+.welcome-logo{border-radius:24px;box-shadow:0 24px 50px rgba(5,150,105,.5)}
+.logo svg,.welcome-logo svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
+
+<!-- NexLink logo: geometric "N" formed by two interlocking link
+     halves (white + orange) on a premium emerald tile. Defined
+     once as a symbol, used in the welcome hero, header and menu;
+     the same artwork is the favicon / app icon. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="nlBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#065f46"/>
+      <stop offset=".55" stop-color="#059669"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="nlOg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ea580c"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="nlGlow" cx=".88" cy=".02" r=".8">
+      <stop offset="0" stop-color="#f97316" stop-opacity=".6"/>
+      <stop offset=".55" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="nexlinkLogo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="url(#nlBg)"/>
+      <rect width="64" height="64" rx="15" fill="url(#nlGlow)"/>
+      <path d="M20 47V17l12 15" fill="none" stroke="#ffffff"
+        stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 32L44 47V17" fill="none" stroke="url(#nlOg)"
+        stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
 
 <div id="welcome">
   <div class="welcome-hero">
@@ -1165,7 +1359,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
       </div>
     </div>
     <div class="wrap welcome-center">
-      <div class="welcome-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></div>
+      <div class="welcome-logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nexlinkLogo"/></svg></div>
       <h1 data-i18n="h1">NexLink</h1>
       <p class="welcome-tagline" data-i18n="welcomeTagline">ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে</p>
       <button type="button" class="start-explore" id="startExploreBtn">
@@ -1232,14 +1426,12 @@ section.block>h2{font-size:27px;margin-bottom:18px}
       <button type="button" class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="menuDrawer">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
       </button>
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
-      </div>
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nexlinkLogo"/></svg></div>
       <h1 id="heroTitle" data-i18n="h1">NexLink</h1>
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v14 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v16 · NexLink</span></div>
   </div>
 </header>
 
@@ -1394,7 +1586,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 
     <!-- Home: create a link / join with a received link -->
     <div id="callHome">
-      <div class="call-name-row">
+      <div class="call-name-row" id="callHomeNameRow" hidden>
         <label for="callNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
         <input class="call-name-input" id="callNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
       </div>
@@ -1430,7 +1622,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
     <!-- Guest: opened a ?room= link, choose how to join -->
     <div id="callJoin" class="view-hidden">
       <p class="call-sub" id="callInvitedText" style="margin-top:14px;font-weight:700;color:var(--ink);font-size:16.5px" data-i18n="callInvited">আপনাকে ফ্রি গ্রুপ কলে ডাকা হয়েছে — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:</p>
-      <div class="call-name-row">
+      <div class="call-name-row" id="callJoinNameRow" hidden>
         <label for="callJoinNameInput" data-i18n="callNameLabel">আপনার নাম — কলে সবাই এই নাম দেখবে</label>
         <input class="call-name-input" id="callJoinNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন">
       </div>
@@ -1484,6 +1676,33 @@ section.block>h2{font-size:27px;margin-bottom:18px}
           <div class="cp-text" id="callPlaceholderText"></div>
           <div class="cp-sub" id="callPlaceholderSub"></div>
         </div>
+      <div class="call-controls">
+        <button type="button" class="call-ctl" id="callMuteBtn" aria-pressed="false">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
+          <span id="callMuteLabel">মিউট</span>
+        </button>
+        <button type="button" class="call-ctl" id="callCameraBtn" aria-pressed="true">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+          <span id="callCameraLabel">ক্যামেরা বন্ধ</span>
+        </button>
+        <button type="button" class="call-ctl" id="callSwitchBtn">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
+          <span data-i18n="callSwitchCam">ক্যামেরা বদলান</span>
+        </button>
+        <button type="button" class="call-ctl" id="callCopyCtlBtn">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+          <span data-i18n="callCopyShort">লিংক কপি</span>
+        </button>
+        <button type="button" class="call-ctl hangup" id="callHangupBtn">
+          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+          <span id="callHangupLabel">কল কাটুন</span>
+        </button>
+      </div>
+      </div>
+      <div class="call-participants" id="callParticipants" hidden>
+        <div class="cp-title" id="callParticipantsTitle"></div>
+        <div class="cp-list" id="callParticipantsList"></div>
+        <div class="cp-hint" id="callPinHint" hidden></div>
       </div>
 
       <button type="button" class="call-big-btn call-resume-btn" id="callResumeBtn" hidden>
@@ -1518,28 +1737,6 @@ section.block>h2{font-size:27px;margin-bottom:18px}
         </button>
       </div>
 
-      <div class="call-controls">
-        <button type="button" class="call-ctl" id="callMuteBtn" aria-pressed="false">
-          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
-          <span id="callMuteLabel">মিউট</span>
-        </button>
-        <button type="button" class="call-ctl" id="callCameraBtn" aria-pressed="true">
-          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
-          <span id="callCameraLabel">ক্যামেরা বন্ধ</span>
-        </button>
-        <button type="button" class="call-ctl" id="callSwitchBtn">
-          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
-          <span data-i18n="callSwitchCam">ক্যামেরা বদলান</span>
-        </button>
-        <button type="button" class="call-ctl" id="callCopyCtlBtn">
-          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-          <span data-i18n="callCopyShort">লিংক কপি</span>
-        </button>
-        <button type="button" class="call-ctl hangup" id="callHangupBtn">
-          <span class="ctl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
-          <span id="callHangupLabel">কল কাটুন</span>
-        </button>
-      </div>
     </div>
 
       <div class="call-stage-name" id="callStageName" hidden>
@@ -1586,6 +1783,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <nav class="drawer" id="menuDrawer" aria-label="মেনু">
   <div class="drawer-head">
+    <span class="drawer-logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nexlinkLogo"/></svg></span>
     <h2 data-i18n="menuTitle">NexLink</h2>
     <button type="button" class="drawer-close" id="drawerClose" aria-label="মেনু বন্ধ করুন">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -1622,6 +1820,24 @@ section.block>h2{font-size:27px;margin-bottom:18px}
     </span>
     <span class="mi-check" aria-hidden="true">✓</span>
   </button>
+  <div class="menu-name" id="menuNameBox" hidden>
+    <div class="menu-name-line"><span data-i18n="callSavedNameLabel">কলে আপনার নাম</span>: <strong id="menuSavedName"></strong></div>
+    <button type="button" class="menu-name-change" id="menuNameChangeBtn" data-i18n="callChangeName">নাম বদলান</button>
+    <div class="menu-name-edit" id="menuNameEdit" hidden>
+      <input id="menuNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন" aria-label="আপনার নাম লিখুন">
+      <div class="menu-name-actions">
+        <button type="button" id="menuNameSaveBtn" data-i18n="callLabelSave">নাম সেভ করুন</button>
+        <button type="button" id="menuNameCancelBtn" data-i18n="callNameCancel">বাতিল</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="menu-logo-dl" id="logoDownloadBtn">
+    <span class="menu-logo-img" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nexlinkLogo"/></svg></span>
+    <span class="mi-text">
+      <span class="mi-title" data-i18n="logoDownload">NexLink লোগো ডাউনলোড করুন</span>
+      <span class="mi-sub" data-i18n="logoDownloadSub">PNG ছবি · 512×512</span>
+    </span>
+  </button>
 </nav>
 
 <div class="download-bar" id="downloadBar" role="status">
@@ -1642,7 +1858,7 @@ section.block>h2{font-size:27px;margin-bottom:18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 14;
+var APP_VERSION = 16;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -1775,7 +1991,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v14 · NexLink",
+  versionBadge:"সংস্করণ v16 · NexLink",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
@@ -1830,7 +2046,7 @@ bn:{
   speedHowUpload:"<b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।",
   speedHowPing:"<b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।",
   callH1:"ফ্রি কল",
-  callTagline:"আগে আপনার নাম লিখুন, তারপর ইউনিক লিংক Generate করুন — একই লিংক যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না — সবারই ইন্টারনেট (ডেটা বা Wi-Fi) চালু থাকতে হবে।",
+  callTagline:"ইউনিক লিংক Generate করুন — একই লিংক যাদের দেবেন, সবাই একই রুমে ফ্রি গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না — সবারই ইন্টারনেট (ডেটা বা Wi-Fi) চালু থাকতে হবে।",
   callTitle:"ফ্রি কল — ইউনিক লিংক দিয়ে",
   callSub:"একটা ইউনিক লিংক বানান — একই লিংক যাদের দেবেন, সবাই একই রুমে গ্রুপ অডিও/ভিডিও কলে যোগ দেবে (সর্বোচ্চ ৬ জন)। কোনো অ্যাকাউন্ট লাগবে না।",
   callVideo:"ভিডিও কল",
@@ -1902,7 +2118,7 @@ bn:{
   callHistoryPausedNew:"আগের লিংকটা থেমে গেছে, ইতিহাসে আছে — পরে আবার চালু করা যাবে। এখন নতুন লিংক বানান।",
   callHistoryConnectedWarn:"কল চলছে — আগে কল কেটে তারপর অন্য লিংক চালু করুন। একবারে একটা লিংকই চালু থাকতে পারে, বাকিগুলো ইতিহাসে থাকবে।",
   callNamePromptTitle:"আগে আপনার নাম লিখুন",
-  callNamePromptSub:"কলে বন্ধুরা এই নামটাই দেখবে। নাম লিখে নিচের বাটনে চাপুন, অথবা অতিথি হিসেবে চালিয়ে যান।",
+  callNamePromptSub:"কলে বন্ধুরা এই নামটাই দেখবে। নামটা একবারই জিজ্ঞেস করা হবে — এই ফোন/ব্রাউজার মনে রাখবে, আর জিজ্ঞেস করবে না। নাম লিখে নিচের বাটনে চাপুন, অথবা অতিথি হিসেবে চালিয়ে যান।",
   callNameContinue:"নাম দিয়ে এগিয়ে যান",
   callContinueGuest:"অতিথি হিসেবে চালিয়ে যান",
   callInvitedBy:"{name} আপনাকে কলে ডেকেছেন — একই রুমে সবাই থাকবে (সর্বোচ্চ ৬ জন)। কীভাবে যোগ দেবেন বেছে নিন:",
@@ -1912,11 +2128,16 @@ bn:{
   callCodeNote:"বন্ধু চাইলে পুরো লিংকের বদলে শুধু এই ছোট কোডটা পেস্ট করেও কলে যোগ দিতে পারবে।",
   callNameLabel:"আপনার নাম — কলে সবাই এই নাম দেখবে",
   callNamePlaceholder:"আপনার নাম লিখুন",
+  callSavedNameLabel:"কলে আপনার নাম",
+  callChangeName:"নাম বদলান",
+  callNameCancel:"বাতিল",
   callYou:"আপনি",
   callHostLabel:"হোস্ট",
   callGuestLabel:"অতিথি",
   callMutedBadge:"মিউট",
   callParticipantCount:"{n} জন",
+  callParticipantsTitle:"কলে যারা আছেন",
+  callPinHint:"কাউকে বড় করে দেখতে তার ভিডিওতে চাপুন — আবার চাপলে আগের মতো হয়ে যাবে।",
   callRoomFull:"এই রুমটা ভর্তি হয়ে গেছে — এক রুমে সর্বোচ্চ ৬ জন থাকতে পারে। কেউ বের হলে আবার চেষ্টা করুন।",
   callRoomEnded:"রুমটা বন্ধ হয়ে গেছে — যিনি লিংক বানিয়েছিলেন তিনি কল শেষ করেছেন বা লিংক ডিলিট করেছেন। তিনি আবার চালু করলে এই লিংকেই আবার চেষ্টা করুন।",
   callSomeoneJoined:"{name} কলে যোগ দিয়েছেন ✓",
@@ -1976,6 +2197,9 @@ bn:{
   featDeviceTitle:"সব ডিভাইসে মানানসই",
   featDeviceDesc:"ছোট ফোন, বড় ফোন, ট্যাব বা কম্পিউটার — যেই ডিভাইসেই খুলুন, সব বাটন আর লেখা ঠিকমতো দেখাবে, কিছু কাটা বা এলোমেলো হবে না।",
   featDeviceBtn:"Start Explore",
+  logoDownload:"NexLink লোগো ডাউনলোড করুন",
+  logoDownloadSub:"PNG ছবি · 512×512",
+  logoDownloaded:"লোগো ডাউনলোড হয়েছে ✓",
   menuHome:"হোম — ওয়েলকাম পেজ",
   menuHomeSub:"ওয়েলকাম পেজে ফিরুন",
   welcomeFooter:"NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।"
@@ -2105,7 +2329,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v14 · NexLink",
+  versionBadge:"Version v16 · NexLink",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   updateWaitToast:"A download is running — update after it finishes; no refresh now",
@@ -2160,7 +2384,7 @@ en:{
   speedHowUpload:"<b>Upload speed</b> — how fast you can post photos/videos and send files.",
   speedHowPing:"<b>Ping</b> — how quickly the server responds. Lower ms is better; low ping matters for games and video calls.",
   callH1:"Free Call",
-  callTagline:"Write your name first, then generate a unique link — everyone you give the same link to joins the same free group audio/video room (up to 6 people). No account needed — everyone just needs internet (mobile data or Wi-Fi) switched on.",
+  callTagline:"Generate a unique link — everyone you give the same link to joins the same free group audio/video room (up to 6 people). No account needed — everyone just needs internet (mobile data or Wi-Fi) switched on.",
   callTitle:"Free call — with a unique link",
   callSub:"Create a unique link — everyone you give the same link to joins the same group audio/video room (up to 6 people). No account needed.",
   callVideo:"Video call",
@@ -2232,7 +2456,7 @@ en:{
   callHistoryPausedNew:"The previous link has paused and stays in history — you can reactivate it later. Create a new link now.",
   callHistoryConnectedWarn:"A call is in progress — hang up first, then activate another link. Only one link can be active at a time; the rest stay in history.",
   callNamePromptTitle:"First, write your name",
-  callNamePromptSub:"Friends in the call will see this name. Write it and tap the button below, or continue as a guest.",
+  callNamePromptSub:"Friends in the call will see this name. You are asked only once — this phone/browser will remember it and never ask again. Write it and tap the button below, or continue as a guest.",
   callNameContinue:"Continue with this name",
   callContinueGuest:"Continue as guest",
   callInvitedBy:"{name} invited you to a call — everyone is in the same room (up to 6 people). Choose how to join:",
@@ -2242,11 +2466,16 @@ en:{
   callCodeNote:"Friends can also join by pasting just this short code instead of the full link.",
   callNameLabel:"Your name — everyone in the call will see it",
   callNamePlaceholder:"Write your name",
+  callSavedNameLabel:"Your call name",
+  callChangeName:"Change name",
+  callNameCancel:"Cancel",
   callYou:"You",
   callHostLabel:"Host",
   callGuestLabel:"Guest",
   callMutedBadge:"Muted",
   callParticipantCount:"{n} people",
+  callParticipantsTitle:"In this call",
+  callPinHint:"Tap someone's video to see them big — tap again to go back.",
   callRoomFull:"This room is full — a room can hold at most 6 people. Try again when someone leaves.",
   callRoomEnded:"The room has closed — whoever created the link ended the call or deleted the link. If they activate it again, try this same link again.",
   callSomeoneJoined:"{name} joined the call ✓",
@@ -2306,6 +2535,9 @@ en:{
   featDeviceTitle:"Fits every device",
   featDeviceDesc:"Small phone, big phone, tablet or computer — whichever device you open it on, every button and line of text fits properly, nothing cut off or jumbled.",
   featDeviceBtn:"Start Explore",
+  logoDownload:"Download the NexLink logo",
+  logoDownloadSub:"PNG image · 512×512",
+  logoDownloaded:"Logo downloaded ✓",
   menuHome:"Home — welcome page",
   menuHomeSub:"Back to the welcome page",
   welcomeFooter:"NexLink — download, speed test and free calls — all in one link. Download only for your own personal use, and respect the content creator's rights."
@@ -4351,6 +4583,7 @@ function renderCobaltResult(url, platform, data, meta, renderOpts){
    bar stays visible on every screen. */
 var currentView = "download";
 function openMenu(){
+  if(typeof callRenderNameUI === "function") callRenderNameUI();
   $("menuDrawer").classList.add("show");
   $("drawerOverlay").classList.add("show");
   $("menuBtn").setAttribute("aria-expanded", "true");
@@ -4862,6 +5095,11 @@ var callPeers = {};
 var callHistDeleteArm = {}; /* room -> arm-until timestamp */
 var callClearAllArmUntil = 0, callClearAllArmTimer = null;
 var callPendingNameAction = null; /* {type:create|join|paste|connect,...} */
+var callNameEditing = false; /* menu-only name change is open */
+var callPinnedId = null; /* tapped tile shown big ("local" or peerId) */
+var callActiveSpeakerId = null; /* loudest remote, shown big in groups */
+var callAudioCtx = null, callSpeakerTimer = null;
+var callSpeakerCandidate = "", callSpeakerHits = 0;
 
 function callRoomValid(room){
   return /^[A-Za-z0-9_-]{6,40}$/.test(String(room || ""));
@@ -4875,8 +5113,13 @@ function callMakeRoomId(){
   return out;
 }
 function callLinkFor(room){
+  /* The host's saved device name rides in the link (hn=) so the
+     guest join screen can say who is calling — "Bashar আপনাকে
+     কলে ডেকেছেন" — before they even join. */
+  var hostName = callSavedName();
   return "https://sahed1114.github.io/social-media-downloader/?c=" +
-    room + (LANG === "en" ? "&lang=en" : "");
+    room + (hostName ? "&hn=" + encodeURIComponent(hostName) : "") +
+    (LANG === "en" ? "&lang=en" : "");
 }
 function callParseRoom(text){
   var s = String(text || "").trim();
@@ -4988,8 +5231,50 @@ function callLoadName(){
   catch(e){ return ""; }
 }
 function callSaveName(name){
-  callState.name = String(name || "").trim().slice(0, 40);
-  try{ localStorage.setItem(CALL_NAME_KEY, callState.name); }catch(e){}
+  var clean = String(name || "").trim().slice(0, 40);
+  if(!clean) return; /* never erase a saved name by accident */
+  callState.name = clean;
+  /* Per device/browser: this phone remembers its own name
+     (Bashar's phone -> Bashar, Bayezid's phone -> Bayezid),
+     asked once and then never again on this device. */
+  try{ localStorage.setItem(CALL_NAME_KEY, clean); }catch(e){}
+  callRenderNameUI();
+}
+function callSavedName(){
+  return String(callState.name || callLoadName() || "").trim().slice(0, 40);
+}
+/* Name is asked ONCE, the first time on this device/browser.
+   After that the name input disappears from the call page
+   completely (home, join and in-call) and generate/join/
+   reload/return never prompt again. The only way to change
+   it is the tiny "নাম বদলান" option at the bottom of the
+   menu. While the user is still typing that first name the
+   field stays put; it vanishes on blur / on proceeding. */
+function callRenderNameUI(){
+  var saved = callSavedName();
+  if(saved) callState.name = saved;
+  var active = document.activeElement;
+  var typingFirst = !!(active && (active.id === "callNameInput" ||
+    active.id === "callJoinNameInput" ||
+    active.id === "callStageNameInput"));
+  var ask = !saved || typingFirst;
+  var homeRow = $("callHomeNameRow"), joinRow = $("callJoinNameRow");
+  if(homeRow) homeRow.hidden = !ask;
+  if(joinRow) joinRow.hidden = !ask;
+  var st = callState;
+  var inStage = st.phase === "connecting" || st.phase === "waiting" ||
+                st.phase === "connected";
+  $("callStageName").hidden = !(inStage && ask);
+  if(saved && !typingFirst) $("callNamePrompt").hidden = true;
+  var box = $("menuNameBox");
+  if(box){
+    box.hidden = !saved;
+    if(saved) $("menuSavedName").textContent = saved;
+    if(!saved) callNameEditing = false;
+    $("menuNameEdit").hidden = !callNameEditing;
+    var mi = $("menuNameInput");
+    if(mi && document.activeElement !== mi) mi.value = saved;
+  }
 }
 function callDisplayName(name, isHost){
   var n = String(name || "").trim();
@@ -5073,7 +5358,7 @@ function callSendData(msg){ callBroadcastData(msg); }
 function callMyInfo(){
   var st = callState;
   return {
-    id:callMyPeerId(), name:st.name, mode:st.mode,
+    id:callMyPeerId(), name:callSavedName(), mode:st.mode,
     cameraOn:st.cameraOn, muted:st.muted,
     isHost:st.role === "host"
   };
@@ -5121,14 +5406,14 @@ function renderCall(){
   $("callNewLinkBtn").hidden =
     !(st.role === "host" && st.phase !== "connected" && inStage);
   renderCallHistory();
-  /* Name is editable anytime: home, join and in-call fields all
-     stay in sync with the saved name. */
+  /* Saved name stays in sync behind the scenes; once saved,
+     no name field shows on the call page (menu-only change). */
   ["callNameInput", "callJoinNameInput", "callStageNameInput"]
     .forEach(function(id){
       var el = $(id);
       if(el && document.activeElement !== el) el.value = st.name || "";
     });
-  $("callStageName").hidden = !inStage;
+  callRenderNameUI();
   $("callInvitedText").textContent = st.invitedBy
     ? t("callInvitedBy", {name:st.invitedBy}) : t("callInvited");
   if(st.room) $("callRoomCode").textContent = st.room;
@@ -5137,6 +5422,7 @@ function renderCall(){
   ma.classList.toggle("active", st.createMode === "audio");
   mv.setAttribute("aria-pressed", st.createMode === "video" ? "true" : "false");
   ma.setAttribute("aria-pressed", st.createMode === "audio" ? "true" : "false");
+  callRenderParticipants();
   if(!inStage) return;
   var statusKey = st.needsResume ? "callPaused"
     : (st.signaling === "reconnecting" && st.phase !== "connected")
@@ -5243,12 +5529,17 @@ function callTeardown(){
   Object.keys(callPeers).forEach(function(id){
     var entry = callPeers[id];
     clearTimeout(entry.iceTimer);
+    clearTimeout(entry.announceTimer);
+    try{ if(entry.audioSource) entry.audioSource.disconnect(); }catch(e){}
     try{ if(entry.media) entry.media.close(); }catch(e){}
     try{ if(entry.data) entry.data.close(); }catch(e){}
     if(entry.tile && entry.tile.parentNode)
       entry.tile.parentNode.removeChild(entry.tile);
   });
   callPeers = {};
+  callPinnedId = null; callActiveSpeakerId = null;
+  callSpeakerCandidate = ""; callSpeakerHits = 0;
+  clearInterval(callSpeakerTimer); callSpeakerTimer = null;
   callMedia = null; callData = null;
   try{ if(callPeer) callPeer.destroy(); }catch(e){}
   callPeer = null;
@@ -5300,7 +5591,9 @@ function callEnsurePeer(id, info){
       isHost:false, media:null, data:null, stream:null, tile:null,
       videoEl:null, avatarEl:null, initialEl:null, noteEl:null,
       nameEl:null, muteEl:null, joinedAt:Date.now(), iceTimer:null,
-      announced:false
+      announced:false, announcedName:"", present:false,
+      announceTimer:null, analyser:null, audioSource:null,
+      speaking:false
     };
   }
   if(info){
@@ -5310,6 +5603,7 @@ function callEnsurePeer(id, info){
     if(info.muted != null) entry.muted = !!info.muted;
     if(info.isHost != null) entry.isHost = !!info.isHost;
   }
+  if(info && info.name) callPeerNameUpdated(entry);
   if(callState.role === "guest" && entry.isHost && entry.name &&
      !callState.hostNameAnnounced){
     callState.hostNameAnnounced = true;
@@ -5318,14 +5612,205 @@ function callEnsurePeer(id, info){
   }
   return entry;
 }
+/* ---- Who is calling: join/leave announcements by name ----
+   A participant is announced once, by their saved device name,
+   the moment they are really in the room (hello / peer-joined /
+   media stream — whichever comes first). If their name has not
+   arrived yet we wait a moment for it instead of announcing a
+   nameless "অতিথি"; if the name only turns up afterwards, the
+   announcement is repeated with the real name. People who were
+   already in the room when I joined are not announced as
+   "joined" to me — they are in the participant list and on
+   their tiles — but their leaving is announced by name. */
+function callAnnounceJoined(entry){
+  if(!entry || entry.announced || callEnding) return;
+  entry.announced = true;
+  entry.announcedName = callDisplayName(entry.name, entry.isHost);
+  toast(t("callSomeoneJoined", {name:entry.announcedName}), 5000);
+}
+function callMarkPresent(entry){
+  if(!entry) return;
+  if(entry.present){
+    if(!entry.announced && entry.name) callAnnounceJoined(entry);
+    return;
+  }
+  entry.present = true;
+  if(entry.announced) return; /* was already here before me */
+  if(entry.name){ callAnnounceJoined(entry); return; }
+  clearTimeout(entry.announceTimer);
+  entry.announceTimer = setTimeout(function(){
+    if(callPeers[entry.id] === entry) callAnnounceJoined(entry);
+  }, 2500);
+}
+function callPeerNameUpdated(entry){
+  if(!entry || !entry.name) return;
+  if(entry.present && !entry.announced){
+    clearTimeout(entry.announceTimer);
+    callAnnounceJoined(entry);
+  } else if(entry.announced && entry.present){
+    var fallback = t(entry.isHost ? "callHostLabel" : "callGuestLabel");
+    if(entry.announcedName === fallback && entry.name !== fallback){
+      entry.announcedName = entry.name;
+      toast(t("callSomeoneJoined", {name:entry.name}), 5000);
+    }
+  }
+}
+/* ---- Active speaker: loudest remote goes big in a group ---- */
+function callSetupSpeaker(entry, stream){
+  try{
+    if(!stream || !stream.getAudioTracks ||
+       !stream.getAudioTracks().length) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!callAudioCtx) callAudioCtx = new AC();
+    if(callAudioCtx.state === "suspended" && callAudioCtx.resume)
+      callAudioCtx.resume().catch(function(){});
+    if(entry.audioSource)
+      try{ entry.audioSource.disconnect(); }catch(e){}
+    entry.audioSource = callAudioCtx.createMediaStreamSource(stream);
+    entry.analyser = callAudioCtx.createAnalyser();
+    entry.analyser.fftSize = 512;
+    entry.audioSource.connect(entry.analyser);
+  }catch(e){ entry.analyser = null; }
+  if(!callSpeakerTimer)
+    callSpeakerTimer = setInterval(callCheckSpeakers, 800);
+}
+function callCheckSpeakers(){
+  var ids = Object.keys(callPeers);
+  if(!ids.length || callEnding){
+    clearInterval(callSpeakerTimer); callSpeakerTimer = null;
+    return;
+  }
+  var best = "", bestLevel = 0.025;
+  ids.forEach(function(id){
+    var e = callPeers[id], level = 0;
+    if(e.analyser && !e.muted){
+      try{
+        var data = new Uint8Array(e.analyser.fftSize);
+        e.analyser.getByteTimeDomainData(data);
+        var sum = 0;
+        for(var i = 0; i < data.length; i++){
+          var v = (data[i] - 128) / 128;
+          sum += v * v;
+        }
+        level = Math.sqrt(sum / data.length);
+      }catch(err){ level = 0; }
+    }
+    e.speaking = level > 0.03;
+    if(e.tile) e.tile.classList.toggle("speaking", e.speaking);
+    if(level > bestLevel){ bestLevel = level; best = id; }
+  });
+  /* Switch the big tile only on sustained speech, and never
+     override a tile the user tapped to pin. */
+  if(best && best !== callActiveSpeakerId && !callPinnedId &&
+     ids.length >= 2){
+    if(callSpeakerCandidate === best){
+      callSpeakerHits++;
+      if(callSpeakerHits >= 2){
+        callActiveSpeakerId = best;
+        callSpeakerCandidate = ""; callSpeakerHits = 0;
+        renderCall();
+      }
+    } else {
+      callSpeakerCandidate = best; callSpeakerHits = 1;
+    }
+  }
+}
+function callPinTile(id){
+  callPinnedId = (callPinnedId === id) ? null : id;
+  renderCall();
+}
+function callMainTileId(ids){
+  if(callPinnedId === "local" && ids.length) return "local";
+  if(callPinnedId && callPeers[callPinnedId]) return callPinnedId;
+  if(!ids.length) return "local"; /* waiting alone: own preview big */
+  if(callActiveSpeakerId && callPeers[callActiveSpeakerId])
+    return callActiveSpeakerId;
+  return ids[0];
+}
+/* Participant list: everyone's saved name, under the stage. */
+function callRenderParticipants(){
+  var box = $("callParticipants");
+  if(!box) return;
+  var st = callState;
+  var inStage = st.phase === "connecting" || st.phase === "waiting" ||
+                st.phase === "connected";
+  box.hidden = !inStage;
+  if(!inStage) return;
+  $("callParticipantsTitle").textContent =
+    t("callParticipantsTitle") + " · " +
+    t("callParticipantCount", {n:callParticipantCount()});
+  var list = $("callParticipantsList");
+  list.innerHTML = "";
+  function chip(name, isMe, isHost, muted){
+    var el = document.createElement("span");
+    el.className = "cp-chip" + (isMe ? " me" : "");
+    var initial = document.createElement("span");
+    initial.className = "cp-initial";
+    initial.textContent = name.charAt(0) || "?";
+    var nameEl = document.createElement("span");
+    nameEl.className = "cp-name";
+    nameEl.textContent = name;
+    el.appendChild(initial); el.appendChild(nameEl);
+    var tags = [];
+    if(isMe) tags.push(t("callYou"));
+    if(isHost) tags.push(t("callHostLabel"));
+    if(tags.length){
+      var tag = document.createElement("span");
+      tag.className = "cp-tag";
+      tag.textContent = tags.join(" · ");
+      el.appendChild(tag);
+    }
+    if(muted){
+      var m = document.createElement("span");
+      m.className = "cp-tag muted";
+      m.textContent = t("callMutedBadge");
+      el.appendChild(m);
+    }
+    list.appendChild(el);
+  }
+  chip(callDisplayName(st.name, st.role === "host"),
+       true, st.role === "host", st.muted);
+  Object.keys(callPeers).sort(function(a, b){
+    return callPeers[a].joinedAt - callPeers[b].joinedAt;
+  }).forEach(function(id){
+    var e = callPeers[id];
+    chip(callDisplayName(e.name, e.isHost), false, e.isHost, e.muted);
+  });
+  var hint = $("callPinHint");
+  hint.hidden = Object.keys(callPeers).length < 2;
+  hint.textContent = t("callPinHint");
+}
 function callSyncTiles(){
   var grid = $("callGrid");
   if(!grid) return;
   var ids = Object.keys(callPeers).sort(function(a, b){
     return callPeers[a].joinedAt - callPeers[b].joinedAt;
   });
-  var n = Math.min(CALL_MAX_PEOPLE, 1 + ids.length);
-  grid.className = "call-grid n" + n;
+  grid.className = "call-grid";
+  /* WhatsApp/Messenger layout: main tile fills the stage, own
+     camera is the small PiP in the top corner, everyone else
+     sits in a strip above the controls. Tapping a tile pins
+     it big (tapping the PiP swaps in a 1-to-1 call). */
+  var mainId = callMainTileId(ids);
+  var pipId = mainId === "local"
+    ? (ids.length === 1 ? ids[0] : null)
+    : "local";
+  var stripIds = ids.filter(function(id){
+    return id !== mainId && id !== pipId;
+  });
+  var localTile = $("callLocalTile");
+  if(localTile){
+    localTile.className = "call-tile " +
+      (mainId === "local" ? "main" : "pip");
+    localTile.style.left = ""; localTile.style.width = "";
+    if(!localTile.dataset.pinBound){
+      localTile.dataset.pinBound = "1";
+      localTile.addEventListener("click", function(){
+        callPinTile("local");
+      });
+    }
+  }
   ids.forEach(function(id){
     var entry = callPeers[id];
     if(!entry.tile){
@@ -5353,7 +5838,24 @@ function callSyncTiles(){
       entry.tile = tile; entry.videoEl = video;
       entry.avatarEl = avatar; entry.initialEl = circle;
       entry.noteEl = note; entry.nameEl = nameEl; entry.muteEl = muteEl;
+      (function(peerId){
+        tile.addEventListener("click", function(){
+          callPinTile(peerId);
+        });
+      })(id);
       grid.appendChild(tile);
+    }
+    var role = id === mainId ? "main" : id === pipId ? "pip" : "strip";
+    entry.tile.className = "call-tile " + role +
+      (entry.speaking ? " speaking" : "");
+    if(role === "strip"){
+      var i = stripIds.indexOf(id), n = stripIds.length;
+      entry.tile.style.left =
+        "calc(12px + " + i + " * ((100% - 24px) / " + n + "))";
+      entry.tile.style.width =
+        "calc((100% - 24px) / " + n + " - 8px)";
+    } else {
+      entry.tile.style.left = ""; entry.tile.style.width = "";
     }
     var display = callDisplayName(entry.name, entry.isHost);
     entry.nameEl.textContent = display +
@@ -5394,6 +5896,10 @@ function callRemovePeer(id, silent){
   var wasHost = entry.isHost;
   var display = callDisplayName(entry.name, entry.isHost);
   clearTimeout(entry.iceTimer);
+  clearTimeout(entry.announceTimer);
+  try{ if(entry.audioSource) entry.audioSource.disconnect(); }catch(e){}
+  if(callPinnedId === id) callPinnedId = null;
+  if(callActiveSpeakerId === id) callActiveSpeakerId = null;
   try{ if(entry.media) entry.media.close(); }catch(e){}
   try{ if(entry.data) entry.data.close(); }catch(e){}
   if(entry.tile && entry.tile.parentNode)
@@ -5430,11 +5936,8 @@ function callAttachMedia(call, isOutgoing){
     entry.stream = stream;
     clearTimeout(callGuestTimer); callGuestTimer = null;
     if(callState.role === "guest") callState.hostConnected = true;
-    if(!entry.announced){
-      entry.announced = true;
-      toast(t("callSomeoneJoined", {
-        name:callDisplayName(entry.name, entry.isHost)}), 4500);
-    }
+    callMarkPresent(entry);
+    callSetupSpeaker(entry, stream);
     callRefreshPhase();
   });
   call.on("close", function(){
@@ -5493,6 +5996,11 @@ function callJoinMesh(roster){
     if(!info || !info.id || info.id === callMyPeerId()) return;
     var entry = callEnsurePeer(info.id, info);
     if(!entry) return;
+    /* Already in the room before me: named on tile + list, and
+       their leaving will be announced — but no "joined" toast. */
+    entry.present = true;
+    entry.announced = true;
+    entry.announcedName = callDisplayName(entry.name, entry.isHost);
     if(!entry.data && callPeer && !callPeer.destroyed){
       var conn = callPeer.connect(info.id, {reliable:true,
         metadata:callMyInfo()});
@@ -5556,14 +6064,16 @@ function callAttachData(conn, isOutgoing){
           id:peerId, name:joined.name, mode:joined.mode,
           cameraOn:joined.cameraOn, muted:joined.muted,
           isHost:false}}, peerId);
+        callMarkPresent(joined);
         callRefreshPhase();
       } else {
+        callMarkPresent(entry);
         renderCall();
       }
     } else if(msg.type === "roster"){
       if(st.role === "guest") callJoinMesh(msg.peers);
     } else if(msg.type === "peer-joined" && msg.info){
-      callEnsurePeer(msg.info.id, msg.info);
+      callMarkPresent(callEnsurePeer(msg.info.id, msg.info));
       renderCall();
     } else if(msg.type === "peer-left" && msg.id){
       if(msg.id !== callMyPeerId()) callRemovePeer(msg.id);
@@ -5586,6 +6096,7 @@ function callAttachData(conn, isOutgoing){
       renderCall();
     } else if(msg.type === "name"){
       entry.name = String(msg.name || "").slice(0, 40);
+      callPeerNameUpdated(entry);
       renderCall();
     }
   });
@@ -5710,7 +6221,13 @@ function callCreatePeer(){
          call the host; the roster then meshes us with everyone
          else already in the room. */
       var hostId = callHostPeerId(st.room);
-      callEnsurePeer(hostId, {isHost:true});
+      var hostEntry = callEnsurePeer(hostId, {isHost:true});
+      if(hostEntry){
+        hostEntry.present = true;
+        hostEntry.announced = true;
+        hostEntry.announcedName =
+          callDisplayName(hostEntry.name, true);
+      }
       var conn = peer.connect(hostId, {reliable:true,
                                        metadata:callMyInfo()});
       if(conn) callAttachData(conn, true);
@@ -6083,7 +6600,8 @@ function callSetCamera(on){
 /* ---- Name first ----
    Generate/join only after a name: if none is saved, ask
    "আপনার নাম লিখুন" first, with a continue-as-অতিথি option.
-   The saved name is prefilled next time and editable anytime. */
+   Once saved on this device it is never asked again and the
+   name field disappears; change it only from the menu. */
 function callCurrentNameInput(){
   var ids = ["callNameInput", "callJoinNameInput", "callStageNameInput"];
   for(var i = 0; i < ids.length; i++){
@@ -6093,6 +6611,15 @@ function callCurrentNameInput(){
   return callState.name || callLoadName() || "";
 }
 function callRequireName(pending){
+  var saved = callSavedName();
+  if(saved){
+    /* Already asked once on this device — never ask again. */
+    callState.name = saved;
+    $("callNamePrompt").hidden = true;
+    callPendingNameAction = null;
+    callRenderNameUI();
+    return true;
+  }
   var name = callCurrentNameInput();
   if(name){
     callSaveName(name);
@@ -6150,6 +6677,31 @@ $("callStageNameSave").addEventListener("click", function(){
   callBroadcastData({type:"name", name:callState.name});
   toast(t("callLabelSaved"), 4000);
   renderCall();
+});
+$("menuNameChangeBtn").addEventListener("click", function(){
+  callNameEditing = true;
+  $("menuNameInput").value = callSavedName();
+  callRenderNameUI();
+  $("menuNameInput").focus();
+  try{ $("menuNameInput").select(); }catch(e){}
+});
+$("menuNameCancelBtn").addEventListener("click", function(){
+  callNameEditing = false;
+  callRenderNameUI();
+});
+$("menuNameSaveBtn").addEventListener("click", function(){
+  var name = $("menuNameInput").value.trim().slice(0, 40);
+  if(!name){ $("menuNameInput").focus(); return; }
+  callNameEditing = false;
+  callSaveName(name);
+  ["callNameInput", "callJoinNameInput", "callStageNameInput"]
+    .forEach(function(id){ $(id).value = callState.name; });
+  callBroadcastData({type:"name", name:callState.name});
+  toast(t("callLabelSaved"), 4000);
+  renderCall();
+});
+$("menuNameInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") $("menuNameSaveBtn").click();
 });
 $("callCopyCodeBtn").addEventListener("click", function(){
   var code = callState.room;
@@ -6230,7 +6782,7 @@ function renderCallHistory(){
     meta.className = "hist-meta";
     meta.textContent = t("callHistoryMade",
       {when:callHistoryWhen(entry.createdAt)}) + " · " +
-      callLinkFor(entry.room);
+      callLinkFor(entry.room).replace(/&hn=[^&]*/, "");
     var connect = document.createElement("div");
     connect.className = "hist-connect";
     connect.innerHTML =
@@ -6516,18 +7068,34 @@ $("callHistoryList").addEventListener("keydown", function(e){
   if(btn) btn.click();
 });
 function callSyncNameInputs(value){
+  if(!String(value || "").trim()){
+    ["callNameInput", "callJoinNameInput", "callStageNameInput"]
+      .forEach(function(id){ $(id).value = callSavedName(); });
+    callRenderNameUI();
+    return;
+  }
   callSaveName(value);
   $("callNameInput").value = callState.name;
   $("callJoinNameInput").value = callState.name;
   $("callStageNameInput").value = callState.name;
   callBroadcastData({type:"name", name:callState.name});
 }
-$("callNameInput").addEventListener("change", function(){
-  callSyncNameInputs(this.value);
-});
-$("callJoinNameInput").addEventListener("change", function(){
-  callSyncNameInputs(this.value);
-});
+["callNameInput", "callJoinNameInput", "callStageNameInput"]
+  .forEach(function(id){
+    var el = $(id);
+    /* Save the moment it is typed, so even a reload right
+       after entering the name remembers it. The field only
+       disappears once they leave it / proceed. */
+    el.addEventListener("input", function(){
+      if(this.value.trim()) callSaveName(this.value);
+    });
+    el.addEventListener("change", function(){
+      callSyncNameInputs(this.value);
+    });
+    el.addEventListener("blur", function(){
+      setTimeout(function(){ renderCall(); }, 0);
+    });
+  });
 $("callMuteBtn").addEventListener("click", function(){
   if(!callLocalStream) return;
   callState.muted = !callState.muted;
@@ -6868,6 +7436,8 @@ function applyLang(lang, updateUrl){
   $("callNameInput").placeholder = t("callNamePlaceholder");
   $("callJoinNameInput").placeholder = t("callNamePlaceholder");
   $("callStageNameInput").placeholder = t("callNamePlaceholder");
+  $("menuNameInput").placeholder = t("callNamePlaceholder");
+  $("menuNameInput").setAttribute("aria-label", t("callNamePlaceholder"));
   renderCall();
   if(currentDownload){
     $("downloadBarText").textContent = downloadBarText(currentDownload);
@@ -6911,7 +7481,7 @@ window.addEventListener("appinstalled", function(){
       name:"NexLink", short_name:"NexLink",
       start_url:".", scope:".", display:"standalone",
       background_color:"#062e2b", theme_color:"#065f46",
-      icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23059669'/%3E%3Cpath d='M256 96v208m0 0 88-88M256 304l-88-88M128 368h256v48H128z' stroke='white' stroke-width='48' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      icons:[{src:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23065f46%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23059669%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2310b981%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22og%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ea580c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fbbf24%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.88%22%20cy%3D%22.02%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f97316%22%20stop-opacity%3D%22.6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f97316%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23glow%29%22%2F%3E%3Cpath%20d%3D%22M20%2047V17l12%2015%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%229.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2032L44%2047V17%22%20fill%3D%22none%22%20stroke%3D%22url%28%23og%29%22%20stroke-width%3D%229.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
               sizes:"any", type:"image/svg+xml", purpose:"any"}]
     };
     var link = document.createElement("link");
@@ -6921,6 +7491,38 @@ window.addEventListener("appinstalled", function(){
     document.head.appendChild(link);
   }catch(e){}
 })();
+
+/* NexLink logo as a downloadable PNG (512x512), rendered from
+   the same vector artwork used in the header/welcome/menu. */
+var NEXLINK_LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#065f46"/><stop offset=".55" stop-color="#059669"/><stop offset="1" stop-color="#10b981"/></linearGradient><linearGradient id="og" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><radialGradient id="glow" cx=".88" cy=".02" r=".8"><stop offset="0" stop-color="#f97316" stop-opacity=".6"/><stop offset=".55" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#glow)"/><path d="M20 47V17l12 15" fill="none" stroke="#ffffff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 32L44 47V17" fill="none" stroke="url(#og)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$("logoDownloadBtn").addEventListener("click", function(){
+  try{
+    var url = URL.createObjectURL(
+      new Blob([NEXLINK_LOGO_SVG], {type:"image/svg+xml"}));
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var canvas = document.createElement("canvas");
+        canvas.width = 512; canvas.height = 512;
+        canvas.getContext("2d").drawImage(img, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function(blob){
+          if(!blob) return;
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "nexlink-logo.png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+          toast(t("logoDownloaded"), 4500);
+        }, "image/png");
+      }catch(e){ URL.revokeObjectURL(url); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); };
+    img.src = url;
+  }catch(e){}
+});
 $("installBtn").addEventListener("click", function(){
   if(deferredInstall){
     deferredInstall["prompt"]();
