@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="6">
+<meta name="app-version" content="7">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -366,7 +366,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     </div>
     <p class="tagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v6 · YouTube ডাউনলোড ঠিক করা</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v7 · YouTube দ্রুত ডাউনলোড</span></div>
   </div>
 </header>
 
@@ -436,7 +436,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     <details class="card"><summary data-i18n="faq1q">প্রাইভেট পোস্ট কি নামানো যাবে?</summary>
       <p data-i18n-html="faq1a">না। শুধু পাবলিক পোস্ট নামানো যায় — যেটা লগইন ছাড়াই সবাই দেখতে পারে। প্রাইভেট অ্যাকাউন্ট, বন্ধুদের জন্য করা পোস্ট বা লগইন লাগে এমন কনটেন্ট এখানে আসবে না।</p></details>
     <details class="card"><summary data-i18n="faq2q">ডাউনলোড ফেইল হলে কী করব?</summary>
-      <p data-i18n-html="faq2a">আগে আরেকবার ডাউনলোড বাটনে চাপুন — প্রতিবার নতুন করে লিংক এনে ডাউনলোড করা হয়, তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।</p></details>
+      <p data-i18n-html="faq2a">আগে আরেকবার ডাউনলোড বাটনে চাপুন — YouTube-এর ক্ষেত্রে ডাউনলোডটা যেখানে থেমেছিল সেখান থেকেই আবার শুরু হবে, গোড়া থেকে নয়; অন্য প্ল্যাটফর্মে নতুন করে লিংক এনে ডাউনলোড করা হয়। তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।</p></details>
     <details class="card"><summary data-i18n="faq3q">এই পেজটা ফোনে অ্যাপের মতো রাখব কীভাবে?</summary>
       <p data-i18n-html="faq3a">Chrome-এ এই পেজ খুলে <b>⋮ মেনু → “Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। তাহলে হোম স্ক্রিনে আইকন আসবে, এক চাপেই খুলবে — ঠিক অ্যাপের মতো। লিংকটা বুকমার্ক করেও রাখতে পারেন।</p></details>
     <details class="card"><summary data-i18n="faq4q">কোয়ালিটি কম আসছে কেন?</summary>
@@ -462,7 +462,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 
 <script>
 "use strict";
-var APP_VERSION = 6;
+var APP_VERSION = 7;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -501,7 +501,7 @@ bn:{
   faq1q:"প্রাইভেট পোস্ট কি নামানো যাবে?",
   faq1a:"না। শুধু পাবলিক পোস্ট নামানো যায় — যেটা লগইন ছাড়াই সবাই দেখতে পারে। প্রাইভেট অ্যাকাউন্ট, বন্ধুদের জন্য করা পোস্ট বা লগইন লাগে এমন কনটেন্ট এখানে আসবে না।",
   faq2q:"ডাউনলোড ফেইল হলে কী করব?",
-  faq2a:"আগে আরেকবার ডাউনলোড বাটনে চাপুন — প্রতিবার নতুন করে লিংক এনে ডাউনলোড করা হয়, তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।",
+  faq2a:"আগে আরেকবার ডাউনলোড বাটনে চাপুন — YouTube-এর ক্ষেত্রে ডাউনলোডটা যেখানে থেমেছিল সেখান থেকেই আবার শুরু হবে, গোড়া থেকে নয়; অন্য প্ল্যাটফর্মে নতুন করে লিংক এনে ডাউনলোড করা হয়। তাই আগেরবার আটকালেও পরেরবার সাধারণত হয়ে যায়। তবু আটকালে অপশনের নিচে একটা <b>“নতুন ট্যাবে ফাইল খুলুন”</b> বাটন আসবে: ওটাতে চাপ দিয়ে ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে লং-প্রেস করে <b>“Download image”</b> বেছে নিন। ডাউনলোড চলার সময় পেজটা বন্ধ করবেন না, আর বড় ফাইলে কম কোয়ালিটি (480p/360p) বেছে নিলে তাড়াতাড়ি নামবে।",
   faq3q:"এই পেজটা ফোনে অ্যাপের মতো রাখব কীভাবে?",
   faq3a:"Chrome-এ এই পেজ খুলে <b>⋮ মেনু → “Add to Home screen”</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। তাহলে হোম স্ক্রিনে আইকন আসবে, এক চাপেই খুলবে — ঠিক অ্যাপের মতো। লিংকটা বুকমার্ক করেও রাখতে পারেন।",
   faq4q:"কোয়ালিটি কম আসছে কেন?",
@@ -537,7 +537,7 @@ bn:{
   viewsLabel:"{n} বার দেখা হয়েছে",
   readyTitle:"ডাউনলোডের জন্য প্রস্তুত",
   resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
-  ytNote:"মূল ভিডিওতে যে কোয়ালিটি আছে তার বেশি পাওয়া যাবে না — যেমন 720p ভিডিওতে 1080p বেছে নিলে 720p-ই নামবে। বাটনে চাপ দিলে শব্দসহ ফাইলটা নামানো হবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। বড়/লম্বা ভিডিওতে 360p বা 480p তাড়াতাড়ি ও নিরাপদে নামে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  ytNote:"বাটনে চাপ দিলেই শব্দসহ ডাউনলোড শুরু হবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। নেট মাঝপথে কেটে গেলেও ডাউনলোডটা যেখানে থেমেছিল সেখান থেকেই আবার শুরু হবে, গোড়া থেকে নয়। 360p সবচেয়ে তাড়াতাড়ি নামে; বড়/লম্বা ভিডিওতে 360p বা 480p-ই নিরাপদ। ডাউনলোড শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন। মূল ভিডিওতে যে কোয়ালিটি নেই, সেটা বেছে নিলে কাছাকাছি কোয়ালিটিই নামবে।",
   bestQualityMp4:"সেরা কোয়ালিটি · MP4",
   mp4Video:"MP4 ভিডিও",
   mp4Small:"MP4 ভিডিও · ছোট ফাইল",
@@ -585,7 +585,7 @@ bn:{
   installedToast:"অ্যাপ ইনস্টল হয়ে গেছে ✓ হোম স্ক্রিন থেকে খুলুন",
   pasteHelp:"পেস্ট বাটনটা ব্রাউজার আটকে দিয়েছে। বাক্সে লং-প্রেস করে “Paste” চাপুন — লিংক বসে গেলেই নিজে থেকে খোঁজা শুরু হবে।",
   preparing:"প্রস্তুত করা হচ্ছে… প্রথমবার একটু সময় লাগতে পারে",
-  merging:"ভিডিও আর শব্দ জোড়া দেওয়া হচ্ছে… পেজটা বন্ধ করবেন না",
+  merging:"শেষ ধাপ চলছে… এক মুহূর্ত",
   audioM4a:"অডিও (M4A)",
   withSound:"শব্দসহ MP4",
   approxSize:"আনুমানিক {size}",
@@ -594,12 +594,12 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v6 · YouTube ডাউনলোড ঠিক করা",
+  versionBadge:"সংস্করণ v7 · YouTube দ্রুত ডাউনলোড",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   retryBtn:"আবার চেষ্টা করুন",
   ytFailTitle:"এইবার ডাউনলোডটা হয়নি",
-  ytFailText:"নেট বা সার্ভারের কারণে মাঝপথে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে নতুন করে শব্দসহ ডাউনলোড শুরু হবে। নেট ধীর হলে <b>360p</b> বেছে নিন — ওটা সবচেয়ে তাড়াতাড়ি নামে।",
+  ytFailText:"নেট বা সার্ভারের কারণে মাঝপথে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে যেখানে থেমেছিল সেখান থেকেই ডাউনলোড আবার শুরু হবে — গোড়া থেকে নয়। নেট ধীর হলে <b>360p</b> বেছে নিন — ওটা সবচেয়ে তাড়াতাড়ি নামে।",
   ytOpenSilent:"শব্দ ছাড়া ফাইল খুলুন",
   ytAudioFailText:"নেট বা সার্ভারের কারণে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে নতুন করে অডিও ডাউনলোড শুরু হবে।",
   sizeUnknown:"শব্দসহ MP4"
@@ -635,7 +635,7 @@ en:{
   faq1q:"Can I download a private post?",
   faq1a:"No. Only public posts can be downloaded — ones anyone can see without logging in. Private accounts, friends-only posts, or anything that needs a login will not work here.",
   faq2q:"What if the download fails?",
-  faq2a:"First tap the download button again — a fresh link is fetched every time, so even if it got stuck once it usually works the next time. If it still gets stuck, an <b>“Open file in new tab”</b> button appears below the options: tap it, and for a video tap the <b>⋮ (three-dot) menu → Download</b> once it plays; for a photo, long-press and choose <b>“Download image”</b>. Do not close the page while downloading, and for big files a lower quality (480p/360p) downloads faster.",
+  faq2a:"First tap the download button again — for YouTube the download resumes from where it stopped, not from the beginning; for other platforms a fresh link is fetched every time. So even if it got stuck once it usually works the next time. If it still gets stuck, an <b>“Open file in new tab”</b> button appears below the options: tap it, and for a video tap the <b>⋮ (three-dot) menu → Download</b> once it plays; for a photo, long-press and choose <b>“Download image”</b>. Do not close the page while downloading, and for big files a lower quality (480p/360p) downloads faster.",
   faq3q:"How do I keep this page on my phone like an app?",
   faq3a:"Open this page in Chrome and tap the <b>⋮ menu → “Add to Home screen”</b>. An icon will appear on your home screen and open with one tap — just like an app. You can also bookmark the link.",
   faq4q:"Why is the quality lower than expected?",
@@ -671,7 +671,7 @@ en:{
   viewsLabel:"{n} views",
   readyTitle:"Ready to download",
   resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. Do not close the page until it finishes.",
-  ytNote:"You cannot get more quality than the original video has — for example, choosing 1080p on a 720p video downloads 720p. Tapping a button downloads the file with sound — the button shows how much has arrived. For big/long videos 360p or 480p downloads faster and more safely. Do not close the page until it finishes.",
+  ytNote:"Tap a button and the download with sound starts right away — the button shows how much has arrived. If the network drops midway, the download resumes from where it stopped, not from the beginning. 360p downloads fastest; for big/long videos 360p or 480p is safest. Keep this page open until the download finishes. Choosing a quality the original video does not have downloads the closest available quality.",
   bestQualityMp4:"Best quality · MP4",
   mp4Video:"MP4 video",
   mp4Small:"MP4 video · small file",
@@ -719,7 +719,7 @@ en:{
   installedToast:"App installed ✓ Open it from your home screen",
   pasteHelp:"The browser blocked the Paste button. Long-press the box and tap “Paste” — searching starts by itself once the link is in.",
   preparing:"Preparing… the first time can take a little while",
-  merging:"Joining video and sound… do not close this page",
+  merging:"Finishing up… one moment",
   audioM4a:"Audio (M4A)",
   withSound:"MP4 with sound",
   approxSize:"about {size}",
@@ -728,12 +728,12 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v6 · YouTube download fixed",
+  versionBadge:"Version v7 · Faster YouTube download",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   retryBtn:"Try again",
   ytFailTitle:"The download did not finish this time",
-  ytFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> to restart the download with sound. On a slow network pick <b>360p</b> — it downloads fastest.",
+  ytFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> and the download resumes from where it stopped — not from the beginning. On a slow network pick <b>360p</b> — it downloads fastest.",
   ytOpenSilent:"Open file without sound",
   ytAudioFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> to restart the audio download.",
   sizeUnknown:"MP4 with sound"
@@ -1287,225 +1287,411 @@ function imagePreview(src, portrait){
 }
 
 
-/* ---------------- YouTube companion streams + in-browser mux ----------------
-   Verified 2026-12-18 with the user's two failing links: every cobalt
-   tunnel for YouTube currently returns HTTP 200 with Content-Length 0
-   (0 bytes), so cobalt alone cannot download YouTube right now. The
-   public Invidious instance below proxies googlevideo streams through
-   its companion (latest_version?local=true) with CORS "*", real bytes
-   and Range support, but video and audio are separate adaptive
-   streams, so they are joined in the browser with ffmpeg.wasm
-   (stream copy, no re-encode). Downloads are ranged in 4 MB chunks
-   with per-chunk retries because the companion connection sometimes
-   drops mid-file. */
+/* ---------------- YouTube: fast companion download + light mux ----------------
+   Verified 2026-12-18 with the user's two failing links (Shorts
+   EKTMr5cKqd0 and long video oBs0NTqTVpw):
+   - Every cobalt instance's YouTube tunnel returns HTTP 200 with
+     Content-Length 0 (also with alwaysProxy), and no public
+     Invidious/Piped instance serves a progressive muxed itag 18/22
+     ("No itag found"), so a one-file direct download is not on offer.
+   - The Invidious companion below proxies googlevideo adaptive
+     streams with CORS "*" and Range support.
+   v6 then downloaded 4 MB ranged chunks one after another (a fresh
+   companion redirect per chunk, no progress inside a chunk, no
+   timeout) while ffmpeg.wasm (~9 MB) downloaded in parallel and
+   competed for the same slow connection, and muxing copied the
+   whole file through the wasm filesystem. On the user's phone the
+   360p download died after 1-2 minutes, twice.
+
+   v7, VidMate-style instead:
+   - Video and audio stream in parallel, one connection each, with
+     live byte progress. If a connection drops or stalls (25 s with
+     no data), it resumes with a Range request from the exact byte
+     it reached — never from the start. A finished stream is kept
+     and reused on retry.
+   - No ffmpeg.wasm at all. Both streams are fragmented MP4, so they
+     are joined by box surgery only: one combined moov (two traks,
+     audio renumbered to track 2) plus the original moof/mdat
+     segments interleaved by decode time. The output Blob is built
+     from slices of the downloaded Blobs, so muxing copies almost
+     nothing and takes milliseconds. Verified with ffprobe and a
+     full ffmpeg decode of both test videos. */
 var INVIDIOUS = "https://yt.chocolatemoo53.com";
 /* Call the companion host directly, NOT via INVIDIOUS + "/latest_version":
    that first 302 redirect carries no Access-Control-Allow-Origin header,
    so browsers block the whole fetch with a CORS error (verified in
-   Chrome 2026-12-18 — this was why YouTube still showed the stuck
-   fallback). The companion host sends ACAO "*" on its redirect and on
-   the proxied googlevideo response, and honours Range. */
+   Chrome 2026-12-18). The companion host sends ACAO "*" on its
+   redirect and on the proxied googlevideo response, and honours Range. */
 var COMPANION = "https://yt-comp1.chocolatemoo53.com";
 function companionUrl(id, itag){
   return COMPANION + "/companion/latest_version?id=" + encodeURIComponent(id) +
          "&itag=" + itag + "&local=true";
 }
-function downloadRanged(url, total, btn, labelFn){
-  var CHUNK = 4 * 1024 * 1024;
-  if(!total){
-    /* Size unknown (metadata lookup failed): probe with a 1-byte range
-       request so the download can still run in retryable chunks. */
-    return fetch(url, {credentials:"omit", headers:{"Range":"bytes=0-0"}})
-      .then(function(resp){
-        var cr = resp.headers.get("content-range") || "";
-        var m = cr.match(/\/(\d+)\s*$/);
-        var probed = m ? Number(m[1]) : 0;
-        return resp.arrayBuffer().catch(function(){}).then(function(){
-          if(probed > 0) return downloadRanged(url, probed, btn, labelFn);
-          return fetchFileBlob(url, btn).then(function(blob){
-            return blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
-          });
-        });
+function newStreamState(total){
+  return {chunks:[], got:0, total:total || 0, finalUrl:"", blob:null};
+}
+function sleepMs(ms){
+  return new Promise(function(r){ setTimeout(r, ms); });
+}
+/* Stream one companion file into a Blob, resuming after drops.
+   state survives across attempts, so a retry continues where the
+   previous try stopped instead of starting over. */
+async function downloadStream(state, url, mime, onProgress){
+  if(state.blob) return state.blob;
+  var failures = 0;
+  while(true){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var stallTimer = null;
+    function armStall(){
+      if(!ctrl) return;
+      if(stallTimer) clearTimeout(stallTimer);
+      stallTimer = setTimeout(function(){ ctrl.abort(); }, 25000);
+    }
+    try{
+      var headers = {};
+      if(state.got > 0) headers["Range"] = "bytes=" + state.got + "-";
+      armStall();
+      var resp = await fetch(state.finalUrl || url, {
+        credentials:"omit", headers:headers,
+        signal: ctrl ? ctrl.signal : undefined
       });
+      if(resp.url) state.finalUrl = resp.url;
+      if(resp.status === 416 && state.total && state.got >= state.total){
+        break;
+      }
+      if(!resp.ok){
+        var httpErr = new Error("http " + resp.status);
+        httpErr.status = resp.status;
+        throw httpErr;
+      }
+      var cr = resp.headers.get("content-range") || "";
+      var crm = cr.match(/bytes\s+(\d+)-(\d+)\/(\d+)/);
+      if(crm){
+        var rangeStart = Number(crm[1]);
+        state.total = Number(crm[3]) || state.total;
+        if(rangeStart !== state.got){
+          /* Server resumed from the wrong place: start this stream
+             clean rather than saving a corrupt file. */
+          state.chunks = []; state.got = 0; state.finalUrl = "";
+          throw new Error("range-mismatch");
+        }
+      } else if(state.got > 0 && resp.status === 200){
+        /* Range ignored, full file coming: take it from the top. */
+        state.chunks = []; state.got = 0;
+        state.total = Number(resp.headers.get("content-length")) || state.total;
+      } else {
+        var cl = Number(resp.headers.get("content-length")) || 0;
+        if(cl) state.total = state.got + cl;
+      }
+      if(!resp.body || !resp.body.getReader){
+        var whole = new Uint8Array(await resp.arrayBuffer());
+        if(state.got === 0){ state.chunks = [whole]; state.got = whole.length; }
+        else { state.chunks.push(whole); state.got += whole.length; }
+      } else {
+        var reader = resp.body.getReader();
+        while(true){
+          armStall();
+          var step = await reader.read();
+          if(step.done) break;
+          state.chunks.push(step.value);
+          state.got += step.value.length;
+          failures = 0;
+          if(onProgress) onProgress(state.got, state.total);
+        }
+      }
+      if(stallTimer) clearTimeout(stallTimer);
+      if(state.total && state.got < state.total)
+        throw new Error("incomplete " + state.got + "/" + state.total);
+      break;
+    }catch(err){
+      if(stallTimer) clearTimeout(stallTimer);
+      failures++;
+      /* A 400 means this itag does not exist for the video; retrying
+         the same request will never help. */
+      if(err && err.status === 400) throw err;
+      /* An expired googlevideo link answers 403/404: go back through
+         the companion for a fresh one, keeping the bytes we have. */
+      if(err && (err.status === 403 || err.status === 404))
+        state.finalUrl = "";
+      if(failures >= 10) throw err;
+      await sleepMs(Math.min(1000 * failures, 4000));
+    }
   }
-  var parts = [], got = 0;
-  function chunk(start){
-    if(start >= total){
-      var out = new Uint8Array(total), off = 0;
-      parts.forEach(function(part){ out.set(part, off); off += part.length; });
-      return Promise.resolve(out);
-    }
-    var end = Math.min(total - 1, start + CHUNK - 1);
-    var want = end - start + 1, tries = 0;
-    function attempt(){
-      tries++;
-      return fetch(url, {credentials:"omit",
-        headers:{"Range":"bytes=" + start + "-" + end}}).then(function(resp){
-        if(resp.status !== 206 && resp.status !== 200)
-          throw new Error("http " + resp.status);
-        return resp.arrayBuffer();
-      }).then(function(ab){
-        var bytes = new Uint8Array(ab);
-        if(resp200Full(bytes)) return finishFull(bytes);
-        if(bytes.length !== want) throw new Error("short chunk");
-        parts.push(bytes); got += bytes.length;
-        if(labelFn) labelFn(got, total);
-        return chunk(end + 1);
-      }).catch(function(err){
-        if(tries >= 6) throw err;
-        return new Promise(function(r){ setTimeout(r, 900 * tries); })
-          .then(attempt);
-      });
-    }
-    function resp200Full(bytes){ return start === 0 && bytes.length === total; }
-    function finishFull(bytes){
-      got = total; if(labelFn) labelFn(got, total);
-      return bytes;
-    }
-    return attempt();
+  if(!state.got) throw new Error("empty-file");
+  state.blob = new Blob(state.chunks, {type:mime});
+  state.chunks = [];
+  if(onProgress) onProgress(state.got, state.total || state.got);
+  return state.blob;
+}
+
+/* ----- Fragmented-MP4 box surgery (the light mux) ----- */
+function boxTypeAt(bytes, off){
+  return String.fromCharCode(bytes[off], bytes[off+1], bytes[off+2], bytes[off+3]);
+}
+function scanBoxes(bytes, start, end){
+  var out = [], i = start;
+  var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  while(i + 8 <= end){
+    var size = view.getUint32(i);
+    var type = boxTypeAt(bytes, i + 4);
+    if(size === 1) size = Number(view.getBigUint64(i + 8));
+    else if(size === 0) size = end - i;
+    if(size < 8 || i + size > end + 8) break;
+    out.push({type:type, off:i, size:size});
+    i += size;
   }
-  return chunk(0);
+  return out;
 }
-var ffmpegPromise = null;
-function loadScript(src){
-  return new Promise(function(resolve, reject){
-    var el = document.createElement("script");
-    el.src = src; el.onload = resolve; el.onerror = reject;
-    document.head.appendChild(el);
+function findBox(bytes, start, end, type){
+  var list = scanBoxes(bytes, start, end);
+  for(var i = 0; i < list.length; i++)
+    if(list[i].type === type) return list[i];
+  return null;
+}
+function setU32(bytes, off, value){
+  new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    .setUint32(off, value);
+}
+function getU32(bytes, off){
+  return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    .getUint32(off);
+}
+function makeBox(type, parts){
+  var total = 8;
+  parts.forEach(function(p){ total += p.length || p.size || 0; });
+  var head = new Uint8Array(8);
+  setU32(head, 0, total);
+  for(var i = 0; i < 4; i++) head[4 + i] = type.charCodeAt(i);
+  return [head].concat(parts);
+}
+/* Read just the headers of one fragmented MP4 Blob: its ftyp/moov
+   ranges and every moof/mdat segment with its decode time. The media
+   bytes themselves are never copied into JS arrays. */
+async function parseFmp4(blob){
+  var top = [], offset = 0;
+  while(offset + 8 <= blob.size){
+    var head = new Uint8Array(
+      await blob.slice(offset, offset + 16).arrayBuffer());
+    var size = getU32(head, 0);
+    var type = boxTypeAt(head, 4);
+    if(size === 1)
+      size = Number(new DataView(head.buffer).getBigUint64(8));
+    else if(size === 0) size = blob.size - offset;
+    if(size < 8) break;
+    top.push({type:type, off:offset, size:size});
+    offset += size;
+  }
+  var ftyp = null, moov = null, segments = [];
+  top.forEach(function(b){
+    if(b.type === "ftyp") ftyp = b;
+    if(b.type === "moov") moov = b;
   });
+  if(!ftyp || !moov) throw new Error("mux-unsupported");
+  var moovBytes = new Uint8Array(
+    await blob.slice(moov.off, moov.off + moov.size).arrayBuffer());
+  var mvhd = findBox(moovBytes, 8, moovBytes.length, "mvhd");
+  var trak = findBox(moovBytes, 8, moovBytes.length, "trak");
+  var mvex = findBox(moovBytes, 8, moovBytes.length, "mvex");
+  if(!mvhd || !trak || !mvex) throw new Error("mux-unsupported");
+  var trex = findBox(moovBytes, mvex.off + 8, mvex.off + mvex.size, "trex");
+  var tkhd = findBox(moovBytes, trak.off + 8, trak.off + trak.size, "tkhd");
+  var mdia = findBox(moovBytes, trak.off + 8, trak.off + trak.size, "mdia");
+  if(!trex || !tkhd || !mdia) throw new Error("mux-unsupported");
+  var mdhd = findBox(moovBytes, mdia.off + 8, mdia.off + mdia.size, "mdhd");
+  if(!mdhd) throw new Error("mux-unsupported");
+  var mdhdVersion = moovBytes[mdhd.off + 8];
+  var timescale = getU32(moovBytes, mdhd.off + (mdhdVersion === 1 ? 28 : 20));
+  if(!timescale) throw new Error("mux-unsupported");
+  for(var i = 0; i < top.length; i++){
+    if(top[i].type !== "moof") continue;
+    var moof = top[i], mdat = top[i + 1];
+    if(!mdat || mdat.type !== "mdat") throw new Error("mux-unsupported");
+    var moofBytes = new Uint8Array(
+      await blob.slice(moof.off, moof.off + moof.size).arrayBuffer());
+    var traf = findBox(moofBytes, 8, moofBytes.length, "traf");
+    if(!traf) throw new Error("mux-unsupported");
+    var tfhd = findBox(moofBytes, traf.off + 8, traf.off + traf.size, "tfhd");
+    var tfdt = findBox(moofBytes, traf.off + 8, traf.off + traf.size, "tfdt");
+    if(!tfhd || !tfdt) throw new Error("mux-unsupported");
+    /* Only default-base-is-moof segments can be moved as-is; that is
+       what YouTube's adaptive streams use. */
+    var tfhdFlags = getU32(moofBytes, tfhd.off + 8) & 0xffffff;
+    if(!(tfhdFlags & 0x020000)) throw new Error("mux-unsupported");
+    var decodeTime;
+    if(moofBytes[tfdt.off + 8] === 1){
+      decodeTime = Number(new DataView(
+        moofBytes.buffer, moofBytes.byteOffset, moofBytes.byteLength)
+        .getBigUint64(tfdt.off + 12));
+    } else {
+      decodeTime = getU32(moofBytes, tfdt.off + 12);
+    }
+    segments.push({
+      time: decodeTime / timescale,
+      moofOff: moof.off, moofSize: moof.size, moofBytes: moofBytes,
+      mdatOff: mdat.off, mdatSize: mdat.size
+    });
+  }
+  if(!segments.length) throw new Error("mux-unsupported");
+  return {
+    blob: blob, ftyp: ftyp, moovBytes: moovBytes,
+    mvhd: mvhd, trak: trak, trex: trex, tkhd: tkhd,
+    segments: segments
+  };
 }
-function getFFmpeg(btn){
-  if(ffmpegPromise) return ffmpegPromise;
-  if(btn) setBtnProgress(btn, t("preparing"), null);
-  var base = "https://cdn.jsdelivr.net/npm/";
-  ffmpegPromise = loadScript(base + "@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js")
-    .then(function(){ return loadScript(base + "@ffmpeg/util@0.12.1/dist/umd/index.js"); })
-    .then(function(){
-      var ff = new FFmpegWASM.FFmpeg();
-      /* Workers cannot be created from a cross-origin URL, so the
-         class worker and the ESM core are fetched and re-hosted as
-         blob URLs on this origin first. */
-      return Promise.all([
-        FFmpegUtil.toBlobURL(base + "@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.js", "text/javascript"),
-        FFmpegUtil.toBlobURL(base + "@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm", "application/wasm"),
-        FFmpegUtil.toBlobURL(base + "@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js", "text/javascript")
-      ]).then(function(urls){
-        return ff.load({coreURL:urls[0], wasmURL:urls[1],
-                        classWorkerURL:urls[2]});
-      }).then(function(){ return ff; });
-    }).catch(function(err){ ffmpegPromise = null; throw err; });
-  return ffmpegPromise;
+function boxSlice(parsed, box){
+  return parsed.moovBytes.slice(box.off, box.off + box.size);
 }
-function muxVideoAudio(videoBytes, audioBytes, btn){
-  return getFFmpeg(btn).then(function(ff){
-    setBtnProgress(btn, t("merging"), null);
-    return ff.writeFile("v.mp4", videoBytes)
-      .then(function(){ return ff.writeFile("a.m4a", audioBytes); })
-      .then(function(){
-        return ff.exec(["-i","v.mp4","-i","a.m4a","-c","copy",
-                        "-movflags","+faststart","out.mp4"]);
-      })
-      .then(function(){ return ff.readFile("out.mp4"); })
-      .then(function(data){
-        ["v.mp4","a.m4a","out.mp4"].forEach(function(f){
-          ff.deleteFile(f).catch(function(){});
-        });
-        var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
-        if(!bytes.length) throw new Error("mux-empty");
-        return new Blob([bytes], {type:"video/mp4"});
-      });
+async function muxFmp4(videoBlob, audioBlob, btn){
+  if(btn) setBtnProgress(btn, t("merging"), null);
+  var v = await parseFmp4(videoBlob);
+  var a = await parseFmp4(audioBlob);
+  var mvhd = boxSlice(v, v.mvhd);
+  setU32(mvhd, mvhd.length - 4, 3); /* next_track_id */
+  var vTrak = boxSlice(v, v.trak);
+  var aTrak = boxSlice(a, a.trak);
+  var tkhdInTrak = findBox(aTrak, 8, aTrak.length, "tkhd");
+  var tkhdVersion = aTrak[tkhdInTrak.off + 8];
+  setU32(aTrak, tkhdInTrak.off + (tkhdVersion === 1 ? 28 : 20), 2);
+  var vTrex = boxSlice(v, v.trex);
+  var aTrex = boxSlice(a, a.trex);
+  setU32(aTrex, 12, 2);
+  var parts = [];
+  parts.push(videoBlob.slice(v.ftyp.off, v.ftyp.off + v.ftyp.size));
+  parts = parts.concat(makeBox("moov",
+    [mvhd, vTrak, aTrak].concat(makeBox("mvex", [vTrex, aTrex]))));
+  var segs = [];
+  v.segments.forEach(function(s){ s.isAudio = false; s.src = videoBlob; segs.push(s); });
+  a.segments.forEach(function(s){ s.isAudio = true; s.src = audioBlob; segs.push(s); });
+  segs.sort(function(x, y){
+    return (x.time - y.time) || ((x.isAudio ? 1 : 0) - (y.isAudio ? 1 : 0));
   });
+  segs.forEach(function(seg, index){
+    var moof = seg.moofBytes.slice();
+    var mfhd = findBox(moof, 8, moof.length, "mfhd");
+    if(mfhd) setU32(moof, mfhd.off + 12, index + 1);
+    if(seg.isAudio){
+      var traf = findBox(moof, 8, moof.length, "traf");
+      var tfhd = findBox(moof, traf.off + 8, traf.off + traf.size, "tfhd");
+      setU32(moof, tfhd.off + 12, 2);
+    }
+    parts.push(moof);
+    parts.push(seg.src.slice(seg.mdatOff, seg.mdatOff + seg.mdatSize));
+  });
+  return new Blob(parts, {type:"video/mp4"});
 }
-/* One YouTube quality button. Attempt 0: cobalt (server-muxed, best
-   when its tunnels work). Attempt 1: companion ranged streams joined
-   in the browser. Either way the saved file has sound. */
+function keepScreenAwake(){
+  var lock = null;
+  try{
+    if(navigator.wakeLock && navigator.wakeLock.request){
+      navigator.wakeLock.request("screen").then(function(l){
+        lock = l;
+      }).catch(function(){});
+    }
+  }catch(e){}
+  return function(){
+    try{ if(lock) lock.release(); }catch(e){}
+  };
+}
+/* One YouTube quality button: companion streams in parallel + light
+   mux first (resuming across attempts), cobalt only as a last resort
+   in case its tunnels ever start returning real bytes again. */
 var YT_COBALT = ["https://rue-cobalt.xenon.zone",
                  "https://api.cobalt.liubquanti.click",
                  "https://cobaltapi.cjs.nz"];
-function ytDownload(btn, id, quality, itag, videoSize, audioSize, title){
+function ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state){
   var filename = cleanName(title, "youtube-video") + ".mp4";
+  state = state || {v:newStreamState(videoSize), a:newStreamState(audioSize)};
   function failFile(){
     return {url:companionUrl(id, itag), filename:filename, ext:".mp4",
       titleKey:"ytFailTitle", textKey:"ytFailText", openKey:"ytOpenSilent",
-      retry:function(){ return ytDownload(btn, id, quality, itag, videoSize, audioSize, title); }};
+      retry:function(){
+        return ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state);
+      }};
   }
+  function cobaltPath(){
+    var clean = "https://www.youtube.com/watch?v=" + id;
+    return cobalt(clean, quality, "auto", 0, YT_COBALT.slice(0, 1), 15000,
+                  {alwaysProxy:true})
+      .then(function(data){ return cobaltFile(data, filename, ".mp4"); })
+      .catch(function(err){ err.file = failFile(); throw err; });
+  }
+  var releaseWake = keepScreenAwake();
   return attemptDownload(function(attempt){
-    if(attempt === 0){
-      /* One quick cobalt try only: its YouTube tunnels currently return
-         0 bytes, and trying every instance just delays the companion
-         path that actually works. */
-      var clean = "https://www.youtube.com/watch?v=" + id;
-      return cobalt(clean, quality, "auto", 0, YT_COBALT.slice(0, 1), 12000)
-        .then(function(data){
-          return cobaltFile(data, filename, ".mp4");
-        })
-        .catch(function(err){ err.file = failFile(); throw err; });
-    }
-    /* Start loading ffmpeg.wasm in the background while the streams
-       download, so joining does not wait on the 9 MB wasm afterwards. */
-    getFFmpeg(null).catch(function(){});
-    var total = (videoSize || 0) + (audioSize || 0);
-    if(total > 120 * 1024 * 1024){
+    if(attempt >= 2 || (attempt === 1 && state.muxFailed))
+      return cobaltPath();
+    var total = (state.v.total || videoSize || 0) +
+                (state.a.total || audioSize || 0);
+    if(total > 150 * 1024 * 1024){
       var big = new Error("too-large"); big.code = "too-large";
       big.file = failFile();
       throw big;
     }
-    var vGot = 0, aGot = 0;
     function progress(){
-      if(total > 0){
-        var pct = Math.round((vGot + aGot) / total * 100);
+      var got = state.v.got + state.a.got;
+      var tot = (state.v.total || videoSize || 0) +
+                (state.a.total || audioSize || 0);
+      if(tot > 0){
+        var pct = Math.min(100, Math.round(got / tot * 100));
         setBtnProgress(btn, t("downloadingPct",
-          {pct:pct, got:fmtBytes(vGot + aGot), total:fmtBytes(total)}), pct);
+          {pct:pct, got:fmtBytes(got), total:fmtBytes(tot)}), pct);
+      } else {
+        setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
       }
     }
-    return downloadRanged(companionUrl(id, itag), videoSize, btn,
-        function(g){ vGot = g; progress(); })
-      .then(function(videoBytes){
-        vGot = videoBytes.length; progress();
-        return downloadRanged(companionUrl(id, 140), audioSize, btn,
-            function(g){ aGot = g; progress(); })
-          .then(function(audioBytes){
-            return muxVideoAudio(videoBytes, audioBytes, btn);
-          });
-      })
-      .then(function(blob){ return {blob:blob, filename:filename, ext:".mp4"}; })
-      .catch(function(err){
-        err.file = failFile();
-        throw err;
-      });
-  }, btn, 3);
+    progress();
+    return Promise.all([
+      downloadStream(state.v, companionUrl(id, itag), "video/mp4", progress),
+      downloadStream(state.a, companionUrl(id, 140), "audio/mp4", progress)
+    ]).then(function(blobs){
+      return muxFmp4(blobs[0], blobs[1], btn);
+    }).then(function(blob){
+      return {blob:blob, filename:filename, ext:".mp4"};
+    }).catch(function(err){
+      if(err && err.message === "mux-unsupported") state.muxFailed = true;
+      err.file = failFile();
+      throw err;
+    });
+  }, btn, 3).then(function(){ releaseWake(); },
+                  function(){ releaseWake(); });
 }
-function ytAudioDownload(btn, id, audioSize, title){
+function ytAudioDownload(btn, id, audioSize, title, state){
   var filename = cleanName(title, "youtube-audio");
+  state = state || {a:newStreamState(audioSize)};
   function failFile(){
     return {url:companionUrl(id, 140), filename:filename + ".m4a", ext:".m4a",
       titleKey:"ytFailTitle", textKey:"ytAudioFailText",
-      retry:function(){ return ytAudioDownload(btn, id, audioSize, title); }};
+      retry:function(){
+        return ytAudioDownload(btn, id, audioSize, title, state);
+      }};
   }
+  var releaseWake = keepScreenAwake();
   return attemptDownload(function(attempt){
-    if(attempt === 0){
+    if(attempt >= 2){
       var clean = "https://www.youtube.com/watch?v=" + id;
-      return cobalt(clean, "1080", "audio", 0, YT_COBALT.slice(0, 1), 12000)
-        .then(function(data){
-          return cobaltFile(data, filename, ".mp3");
-        })
+      return cobalt(clean, "1080", "audio", 0, YT_COBALT.slice(0, 1), 15000,
+                    {alwaysProxy:true})
+        .then(function(data){ return cobaltFile(data, filename, ".mp3"); })
         .catch(function(err){ err.file = failFile(); throw err; });
     }
-    return downloadRanged(companionUrl(id, 140), audioSize, btn,
-        function(g, tot){
-          var pct = tot ? Math.round(g / tot * 100) : null;
-          setBtnProgress(btn, t("downloadingPct",
-            {pct:pct || 0, got:fmtBytes(g), total:fmtBytes(tot)}), pct);
+    return downloadStream(state.a, companionUrl(id, 140), "audio/mp4",
+        function(got, tot){
+          if(tot > 0){
+            var pct = Math.min(100, Math.round(got / tot * 100));
+            setBtnProgress(btn, t("downloadingPct",
+              {pct:pct, got:fmtBytes(got), total:fmtBytes(tot)}), pct);
+          } else {
+            setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
+          }
         })
-      .then(function(bytes){
-        return {blob:new Blob([bytes], {type:"audio/mp4"}),
-                filename:filename + ".m4a", ext:".m4a"};
+      .then(function(blob){
+        return {blob:blob, filename:filename + ".m4a", ext:".m4a"};
       })
       .catch(function(err){
         err.file = failFile();
         throw err;
       });
-  }, btn, 3);
+  }, btn, 3).then(function(){ releaseWake(); },
+                  function(){ releaseWake(); });
 }
 
 /* ---------------- Per-platform fetchers ---------------- */
@@ -1561,17 +1747,20 @@ function fetchYouTube(url){
       '<span class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>';
     var fileTitle = meta.titleIsDefault ? t("ytVideo") : meta.title;
     /* avc1 itags (play everywhere); 60fps variants as alternates */
+    /* Fastest first: 360p is the one-tap choice that finishes
+       quickly even on a slow connection, like VidMate's default. */
     var qualities = [
-      {label:"1080p Full HD", quality:"1080", itags:["137","299"]},
-      {label:"720p HD",       quality:"720",  itags:["136","298"]},
+      {label:"360p",          quality:"360",  itags:["134"]},
       {label:"480p",          quality:"480",  itags:["135"]},
-      {label:"360p",          quality:"360",  itags:["134"]}
+      {label:"720p HD",       quality:"720",  itags:["136","298"]},
+      {label:"1080p Full HD", quality:"1080", itags:["137","299"]},
+      {label:"240p",          quality:"240",  itags:["133"]}
     ];
     var opts = qualities.map(function(q, i){
       var itag = q.itags.filter(function(x){ return meta.sizes[x]; })[0] || q.itags[0];
       var size = (meta.sizes[itag] || 0) + meta.audioSize;
       return {
-        label:q.label, primary:i === 1,
+        label:q.label, primary:i === 0,
         sub:(function(sz){ return function(){
           return t("withSound") + (sz ? " · " + t("approxSize", {size:fmtBytes(sz)}) : "");
         }; })(size),
@@ -2237,5 +2426,6 @@ $("installModal").addEventListener("click", function(e){
   });
 })();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
 </html>
