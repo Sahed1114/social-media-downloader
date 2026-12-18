@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="9">
+<meta name="app-version" content="10">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -587,7 +587,7 @@ body:has(.download-bar.show) .toast{
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v9 · ডাউনলোড + স্পিড টেস্ট</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v10 · ডাউনলোড + স্পিড টেস্ট</span></div>
   </div>
 </header>
 
@@ -613,7 +613,7 @@ body:has(.download-bar.show) .toast{
     <div class="status" id="status" aria-live="polite"><span class="spinner"></span><span id="statusText"></span></div>
     <div class="error" id="errorBox" role="alert"></div>
     <div class="recent" id="recent">
-      <h3 data-i18n="recentTitle">সাম্প্রতিক ডাউনলোড (শুধু এই সেশনে)</h3>
+      <h3 data-i18n="recentTitle">সাম্প্রতিক ডাউনলোড</h3>
       <div class="recent-list" id="recentList"></div>
     </div>
   </div>
@@ -664,7 +664,7 @@ body:has(.download-bar.show) .toast{
     <details class="card"><summary data-i18n="faq4q">কোয়ালিটি কম আসছে কেন?</summary>
       <p data-i18n-html="faq4a">মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।</p></details>
     <details class="card"><summary data-i18n="faq5q">আমার লিংক কি কোথাও জমা থাকে?</summary>
-      <p data-i18n-html="faq5a">না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।</p></details>
+      <p data-i18n-html="faq5a">না, এই পেজের কোনো সার্ভারে আপনার লিংক জমা থাকে না। শুধু শেষ লিংকটা, তার প্রিভিউ/কোয়ালিটি অপশন আর “সাম্প্রতিক ডাউনলোড” তালিকাটা আপনার নিজের ব্রাউজারেই সেভ থাকে — যাতে পেজ রিফ্রেশ হলেও আবার লিংক পেস্ট করতে না হয়। ব্রাউজারের ডেটা মুছলেই এগুলো মুছে যাবে। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।</p></details>
   </section>
 
  </div><!-- /viewDownload -->
@@ -773,7 +773,7 @@ body:has(.download-bar.show) .toast{
 
 <script>
 "use strict";
-var APP_VERSION = 9;
+var APP_VERSION = 10;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -792,7 +792,7 @@ bn:{
   paste:"পেস্ট করুন",
   goFind:"ভিডিও খুঁজুন",
   goSearching:"খোঁজা হচ্ছে…",
-  recentTitle:"সাম্প্রতিক ডাউনলোড (শুধু এই সেশনে)",
+  recentTitle:"সাম্প্রতিক ডাউনলোড",
   resultHead:"প্রিভিউ দেখুন, কোয়ালিটি বেছে ডাউনলোড করুন",
   optionsTitle:"ডাউনলোডের অপশন",
   fallbackTitle:"সরাসরি ডাউনলোডটা আটকে গেছে",
@@ -806,7 +806,7 @@ bn:{
   s2h:"এখানে পেস্ট করুন",
   s2p:"উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।",
   s3h:"কোয়ালিটি বেছে নামান",
-  s3p:"1080p, 720p, 360p, অডিও বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  s3p:"1080p, 720p, 360p, অডিও বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না। ডাউনলোড শেষ হলে রিফ্রেশ ছাড়াই আরেকটা কোয়ালিটি বা নতুন লিংক নামাতে পারবেন।",
   platformsTitle:"কোন প্ল্যাটফর্ম থেকে কী নামানো যায়",
   faqTitle:"সাধারণ প্রশ্ন",
   faq1q:"প্রাইভেট পোস্ট কি নামানো যাবে?",
@@ -818,7 +818,7 @@ bn:{
   faq4q:"কোয়ালিটি কম আসছে কেন?",
   faq4a:"মূল পোস্টে যে কোয়ালিটি আছে, তার বেশি পাওয়া যায় না। যেমন ভিডিওটা 720p-তে আপলোড হলে 1080p বেছে নিলেও 720p-ই আসবে। আবার কিছু প্ল্যাটফর্ম লগইন ছাড়া সবচেয়ে ভালো কোয়ালিটিটা দেয় না।",
   faq5q:"আমার লিংক কি কোথাও জমা থাকে?",
-  faq5a:"না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।",
+  faq5a:"না, এই পেজের কোনো সার্ভারে আপনার লিংক জমা থাকে না। শুধু শেষ লিংকটা, তার প্রিভিউ/কোয়ালিটি অপশন আর “সাম্প্রতিক ডাউনলোড” তালিকাটা আপনার নিজের ব্রাউজারেই সেভ থাকে — যাতে পেজ রিফ্রেশ হলেও আবার লিংক পেস্ট করতে না হয়। ব্রাউজারের ডেটা মুছলেই এগুলো মুছে যাবে। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।",
   footer:"শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।",
   pasteToast:"{name}-এর লিংক পেস্ট করুন",
   detectInvalid:"সঠিক লিংক মনে হচ্ছে না — https:// দিয়ে শুরু হওয়া পুরো লিংকটা পেস্ট করুন।",
@@ -835,7 +835,7 @@ bn:{
   copyFail:"কপি হয়নি — “নতুন ট্যাবে ফাইল খুলুন” বাটনটাই ব্যবহার করুন",
   useOpenBtn:"“নতুন ট্যাবে ফাইল খুলুন” বাটনটাই ব্যবহার করুন",
   downloadingWait:"একটা ডাউনলোড চলছে — শেষ হওয়া পর্যন্ত অপেক্ষা করুন",
-  doneToast:"হয়ে গেছে ✓ ফাইলটা ফোনের Download ফোল্ডারে সেভ হচ্ছে",
+  doneToast:"হয়ে গেছে ✓ ফাইলটা Download ফোল্ডারে সেভ হচ্ছে — আরেকটা ডাউনলোড করতে রিফ্রেশ লাগবে না, আবার বাটনে চাপ দিন",
   tooLargeToast:"ফাইলটা অনেক বড় — নিচের বাটন দিয়ে সরাসরি নামান",
   fallbackToast:"সরাসরি ডাউনলোড আটকে গেছে — নিচের বাটনটা ব্যবহার করুন",
   freshLink:"নতুন ডাউনলোড লিংক আনা হচ্ছে…",
@@ -848,8 +848,8 @@ bn:{
   durationLabel:"দৈর্ঘ্য",
   viewsLabel:"{n} বার দেখা হয়েছে",
   readyTitle:"ডাউনলোডের জন্য প্রস্তুত",
-  resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
-  ytNote:"সব কোয়ালিটিই শব্দসহ নামবে — 240p, 360p, 480p, 720p, 1080p। বাটনে চাপ দিলেই ডাউনলোড শুরু হবে, কতটুকু এসেছে আর গতি কত তা বাটনের নিচে দেখা যাবে। বড় কোয়ালিটির ফাইল বড়, তাই সময়ও বেশি লাগবে (সাইজটা বাটনেই লেখা আছে) — শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না। নেট মাঝপথে কেটে গেলে আবার চাপ দিলে যেখানে থেমেছিল সেখান থেকেই শুরু হবে, গোড়া থেকে নয়। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন — ডাউনলোড সঙ্গে সঙ্গে বন্ধ হয়ে যাবে।",
+  resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না। ডাউনলোড শেষ, বাতিল বা ব্যর্থ হলেও এই লিংক আর অপশনগুলো এখানেই থাকবে — রিফ্রেশ বা আবার পেস্ট করা ছাড়াই আবার ডাউনলোড করতে পারবেন।",
+  ytNote:"সব কোয়ালিটিই শব্দসহ নামবে — 240p, 360p, 480p, 720p, 1080p। বাটনে চাপ দিলেই ডাউনলোড শুরু হবে, কতটুকু এসেছে আর গতি কত তা বাটনের নিচে দেখা যাবে। বড় কোয়ালিটির ফাইল বড়, তাই সময়ও বেশি লাগবে (সাইজটা বাটনেই লেখা আছে) — শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না। নেট মাঝপথে কেটে গেলে আবার চাপ দিলে যেখানে থেমেছিল সেখান থেকেই শুরু হবে, গোড়া থেকে নয়। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন — ডাউনলোড সঙ্গে সঙ্গে বন্ধ হয়ে যাবে। একটা ডাউনলোড শেষ হলে রিফ্রেশ ছাড়াই আরেকটা কোয়ালিটি, এমনকি নতুন লিংকও নামাতে পারবেন।",
   bestQualityMp4:"সেরা কোয়ালিটি · MP4",
   mp4Video:"MP4 ভিডিও",
   mp4Small:"MP4 ভিডিও · ছোট ফাইল",
@@ -906,9 +906,11 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v9 · ডাউনলোড + স্পিড টেস্ট",
+  versionBadge:"সংস্করণ v10 · ডাউনলোড + স্পিড টেস্ট",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
+  updateWaitToast:"ডাউনলোড চলছে — শেষ হলে আপডেট করুন, এখন রিফ্রেশ হবে না",
+  restoredToast:"আগের লিংক আর ডাউনলোড অপশন ফিরিয়ে আনা হয়েছে — আবার পেস্ট করা লাগবে না",
   retryBtn:"আবার চেষ্টা করুন",
   ytFailTitle:"এইবার ডাউনলোডটা হয়নি",
   ytFailText:"নেট বা সার্ভারের কারণে মাঝপথে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে যেখানে থেমেছিল সেখান থেকেই ডাউনলোড আবার শুরু হবে — গোড়া থেকে নয়। নেট ধীর হলে <b>360p</b> বেছে নিন — ওটা সবচেয়ে তাড়াতাড়ি নামে।",
@@ -968,7 +970,7 @@ en:{
   paste:"Paste",
   goFind:"Find video",
   goSearching:"Searching…",
-  recentTitle:"Recent downloads (this session only)",
+  recentTitle:"Recent downloads",
   resultHead:"Preview it, then pick a quality to download",
   optionsTitle:"Download options",
   fallbackTitle:"The direct download got stuck",
@@ -982,7 +984,7 @@ en:{
   s2h:"Paste it here",
   s2p:"Paste the link in the box above and tap the <b>“Find video”</b> button. The preview will appear.",
   s3h:"Pick a quality and download",
-  s3p:"1080p, 720p, 360p, audio or photo — tap the one you want and the button itself shows how much has downloaded. To stop, tap the red Cancel button at the bottom. Do not close this page until it finishes.",
+  s3p:"1080p, 720p, 360p, audio or photo — tap the one you want and the button itself shows how much has downloaded. To stop, tap the red Cancel button at the bottom. Do not close this page until it finishes. When it is done you can download another quality or a new link without refreshing.",
   platformsTitle:"What you can download from each platform",
   faqTitle:"Common questions",
   faq1q:"Can I download a private post?",
@@ -994,7 +996,7 @@ en:{
   faq4q:"Why is the quality lower than expected?",
   faq4a:"You cannot get more quality than the original post has. For example, if the video was uploaded in 720p, choosing 1080p will still give you 720p. Some platforms also do not give their best quality without a login.",
   faq5q:"Is my link stored anywhere?",
-  faq5a:"No, this page keeps no account and no records. The “Recent downloads” list lives only in this session's memory — close or reload the page and it is gone, saved nowhere. Your link is sent only to a public download service to fetch the video, then the file downloads straight to your phone.",
+  faq5a:"No, your link is not stored on any server of this page. Only the last link, its preview/quality options and the “Recent downloads” list are saved in your own browser — so a page refresh never makes you paste the link again. Clearing your browser data removes them. Your link is sent only to a public download service to fetch the video, then the file downloads straight to your phone.",
   footer:"Download only for your own personal use, and respect the content creator's rights.<br>This page is not affiliated with YouTube, Facebook, TikTok, X or Instagram.",
   pasteToast:"Paste a {name} link",
   detectInvalid:"This does not look like a proper link — paste the full link starting with https://.",
@@ -1011,7 +1013,7 @@ en:{
   copyFail:"Copy failed — use the “Open file in new tab” button instead",
   useOpenBtn:"Use the “Open file in new tab” button instead",
   downloadingWait:"A download is already running — wait until it finishes",
-  doneToast:"Done ✓ The file is saving to your phone's Download folder",
+  doneToast:"Done ✓ Saving to your Download folder — no refresh needed, tap a button again for another download",
   tooLargeToast:"The file is very large — download it directly with the button below",
   fallbackToast:"The direct download got stuck — use the button below",
   freshLink:"Fetching a fresh download link…",
@@ -1024,8 +1026,8 @@ en:{
   durationLabel:"Length",
   viewsLabel:"{n} views",
   readyTitle:"Ready to download",
-  resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. To stop, tap the red Cancel button at the bottom. Do not close the page until it finishes.",
-  ytNote:"Every quality downloads with sound — 240p, 360p, 480p, 720p and 1080p. Tap a button and the download starts right away; the button shows how much has arrived and the speed. Higher qualities are bigger files, so they take longer (the size is written on each button) — keep this page open and do not switch to another app until it finishes. If the network drops midway, tap again and it resumes from where it stopped, not from the beginning. To stop, tap the red Cancel button at the bottom — the download stops right away.",
+  resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. To stop, tap the red Cancel button at the bottom. Do not close the page until it finishes. After a download finishes, is cancelled or fails, this link and these options stay right here — download again without refreshing or pasting again.",
+  ytNote:"Every quality downloads with sound — 240p, 360p, 480p, 720p and 1080p. Tap a button and the download starts right away; the button shows how much has arrived and the speed. Higher qualities are bigger files, so they take longer (the size is written on each button) — keep this page open and do not switch to another app until it finishes. If the network drops midway, tap again and it resumes from where it stopped, not from the beginning. To stop, tap the red Cancel button at the bottom — the download stops right away. After one download you can grab another quality, or even a new link, without refreshing.",
   bestQualityMp4:"Best quality · MP4",
   mp4Video:"MP4 video",
   mp4Small:"MP4 video · small file",
@@ -1082,9 +1084,11 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v9 · Download + speed test",
+  versionBadge:"Version v10 · Download + speed test",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
+  updateWaitToast:"A download is running — update after it finishes; no refresh now",
+  restoredToast:"Your last link and download options are back — no need to paste again",
   retryBtn:"Try again",
   ytFailTitle:"The download did not finish this time",
   ytFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> and the download resumes from where it stopped — not from the beginning. On a slow network pick <b>360p</b> — it downloads fastest.",
@@ -1263,10 +1267,18 @@ function fetchTimeout(url, opts, ms){
     registerDownloadController(ctrl);
   }
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms || 20000) : null;
-  return fetch(url, opts).then(function(r){
+  var hardTimer = null;
+  var hardLimit = new Promise(function(_, reject){
+    hardTimer = setTimeout(function(){ reject(new Error("timeout")); },
+                           (ms || 20000) + 5000);
+  });
+  return Promise.race([fetch(url, opts), hardLimit]).then(function(r){
+    if(hardTimer) clearTimeout(hardTimer);
     if(timer) clearTimeout(timer); return r;
   }, function(e){
-    if(timer) clearTimeout(timer); throw e;
+    if(timer) clearTimeout(timer);
+    if(hardTimer) clearTimeout(hardTimer);
+    throw e;
   });
 }
 function firstUrl(text){
@@ -1424,6 +1436,15 @@ $("downloadCancelBtn").addEventListener("click", function(){
   token.controllers.slice().forEach(function(ctrl){
     try{ ctrl.abort(); }catch(e){}
   });
+  /* Watchdog: normally the download settles within a moment of the
+     abort and attemptDownload resets every button. If some worker
+     is wedged (e.g. a stuck storage write) and never settles, force
+     the reset after 8 seconds instead of leaving every quality
+     button disabled until a page refresh. */
+  setTimeout(function(){
+    if(currentDownload === token && !token.finished && token.forceReset)
+      token.forceReset();
+  }, 8000);
 });
 
 function safeFilename(name, fallback, ext){
@@ -1525,6 +1546,7 @@ function clearBtnProgress(btn, oldSub){
    need as long as they need); instead a 45-second stall with no data
    at all counts as a failure so the retry/fallback can take over. */
 function fetchFileBlob(url, btn){
+  var myToken = currentDownload;
   var target = url.replace(/^http:\/\//i, "https://");
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   if(ctrl) registerDownloadController(ctrl);
@@ -1548,10 +1570,19 @@ function fetchFileBlob(url, btn){
     }
     var reader = resp.body.getReader(), chunks = [], got = 0;
     function readStep(){
+      var stallIv = null;
       var stall = new Promise(function(_, reject){
-        setTimeout(function(){ reject(new Error("stalled")); }, 45000);
+        var started = Date.now();
+        stallIv = setInterval(function(){
+          if(myToken && myToken.cancelled){
+            clearInterval(stallIv); reject(cancelledError());
+          } else if(Date.now() - started > 45000){
+            clearInterval(stallIv); reject(new Error("stalled"));
+          }
+        }, 250);
       });
       return Promise.race([reader.read(), stall]).then(function(step){
+        if(stallIv) clearInterval(stallIv);
         if(step.done){
           if(total > 0 && got < total) throw new Error("incomplete " + got + "/" + total);
           return {blob:new Blob(chunks, {type:type || "application/octet-stream"}), type:type};
@@ -1566,10 +1597,11 @@ function fetchFileBlob(url, btn){
           setBtnProgress(btn, t("downloadingPct",
             {pct:pct, got:fmtBytes(got), total:fmtBytes(total)}), pct);
         } else {
-          setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
+          setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got) || "0 MB"}), null);
         }
         return readStep();
       }, function(err){
+        if(stallIv) clearInterval(stallIv);
         try{ reader.cancel(); }catch(e){}
         throw err;
       });
@@ -1598,7 +1630,8 @@ function attemptDownload(getFile, btn, maxAttempts, opts){
   hideFallback();
   var labelEl = btn ? btn.querySelector(".opt-label") : null;
   var token = {
-    cancelled:false, finished:false, controllers:[],
+    cancelled:false, finished:false, forced:false, uiReset:false,
+    controllers:[],
     label:(opts && opts.label) ||
           (labelEl ? labelEl.textContent.trim() : ""),
     onCancel:(opts && opts.onCancel) || null
@@ -1607,47 +1640,87 @@ function attemptDownload(getFile, btn, maxAttempts, opts){
   showDownloadBar(token);
   var sub = btn ? btn.querySelector(".opt-sub") : null;
   var oldSub = sub ? sub.textContent : null;
-  var allBtns = Array.prototype.slice.call(document.querySelectorAll("#options .opt"));
-  allBtns.forEach(function(b){ b.disabled = true; });
+  Array.prototype.forEach.call(
+    document.querySelectorAll("#options .opt"),
+    function(b){ b.disabled = true; });
   var lastFile = null, lastErr = null;
+
+  /* THE reset that makes the next download work without a refresh.
+     Runs exactly once, however the download ended — finished,
+     cancelled, failed, a synchronous throw inside getFile, or the
+     cancel watchdog forcing it. It re-enables whatever option
+     buttons are on screen NOW (the result may have been re-rendered
+     while downloading), clears the progress bar, hides the cancel
+     bar, and keeps the link, preview and options on screen, ready
+     for another quality or a brand-new link. */
+  function finish(){
+    if(token.uiReset) return;
+    token.uiReset = true;
+    if(currentDownload === token) currentDownload = null;
+    downloading = false;
+    hideDownloadBar();
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#options .opt"),
+      function(b){ b.disabled = false; });
+    clearBtnProgress(btn, oldSub);
+    if(lastResult) $("result").classList.add("show");
+    refreshOptionLabels();
+  }
+  token.forceReset = function(){
+    if(token.uiReset || token.finished) return;
+    token.forced = true;
+    finish();
+    toast(t("downloadCancelledToast"), 5000);
+  };
 
   function tryOnce(attempt){
     if(token.cancelled) throw cancelledError();
     setBtnProgress(btn, attempt === 0 ? t("freshLink") : t("retryFreshLink"), null);
-    return getFile(attempt).then(function(file){
-      if(token.cancelled) throw cancelledError();
-      if(!file || (!file.url && !file.blob)) throw new Error("no-file");
-      file.filename = safeFilename(file.filename, "download", file.ext || "");
-      if(file.url) lastFile = file;
-      var blobP = file.blob ? Promise.resolve(file.blob)
-                            : fetchFileBlob(file.url, btn);
-      return blobP.then(function(blob){
+    /* Promise.resolve().then(...) so a getFile that throws
+       synchronously (e.g. YouTube's too-large check) becomes a
+       normal rejection handled below — before v10 it escaped
+       attemptDownload with `downloading` stuck true and every
+       button disabled, so only a page refresh recovered. */
+    return Promise.resolve()
+      .then(function(){ return getFile(attempt); })
+      .then(function(file){
         if(token.cancelled) throw cancelledError();
-        if(!blob || blob.size === 0) throw new Error("empty-file");
-        setBtnProgress(btn, t("saving"), 100);
-        saveBlob(blob, file.filename);
-        token.finished = true;
-        toast(t("doneToast"));
-        return true;
+        if(!file || (!file.url && !file.blob)) throw new Error("no-file");
+        file.filename = safeFilename(file.filename, "download", file.ext || "");
+        if(file.url) lastFile = file;
+        var blobP = file.blob ? Promise.resolve(file.blob)
+                              : fetchFileBlob(file.url, btn);
+        return blobP.then(function(blob){
+          if(token.cancelled) throw cancelledError();
+          if(!blob || blob.size === 0) throw new Error("empty-file");
+          setBtnProgress(btn, t("saving"), 100);
+          saveBlob(blob, file.filename);
+          token.finished = true;
+          toast(t("doneToast"), 6000);
+          return true;
+        });
       });
-    });
   }
 
   var attempts = maxAttempts || 2;
   function run(attempt){
-    return tryOnce(attempt).catch(function(err){
-      lastErr = err;
-      if(err && err.file) lastFile = err.file;
-      if(token.cancelled) throw cancelledError();
-      if(attempt + 1 < attempts && !(err && err.code === "too-large"))
-        return run(attempt + 1);
-      throw err;
-    });
+    return Promise.resolve()
+      .then(function(){ return tryOnce(attempt); })
+      .catch(function(err){
+        lastErr = err;
+        if(err && err.file) lastFile = err.file;
+        if(token.cancelled) throw cancelledError();
+        if(attempt + 1 < attempts && !(err && err.code === "too-large"))
+          return run(attempt + 1);
+        throw err;
+      });
   }
   return run(0).then(function(){}, function(err){
     lastErr = err;
     if(err && err.file) lastFile = err.file;
-    if(token.cancelled){
+    if(token.forced){
+      /* The watchdog already reset the UI and told the user. */
+    } else if(token.cancelled){
       /* A cancel is not a failure: no retry, no fallback box. */
       toast(t("downloadCancelledToast"), 5000);
     } else if(lastFile){
@@ -1668,15 +1741,8 @@ function attemptDownload(getFile, btn, maxAttempts, opts){
         sleepMs(4000)
       ]);
     }
-    return cleanup.then(function(){
-      downloading = false;
-      if(currentDownload === token) currentDownload = null;
-      hideDownloadBar();
-      allBtns.forEach(function(b){ b.disabled = false; });
-      clearBtnProgress(btn, oldSub);
-      refreshOptionLabels();
-    });
-  });
+    return cleanup.then(finish, finish);
+  }).then(function(){}, function(){ finish(); });
 }
 
 /* A cobalt-backed option: fresh link on every tap, rotating the
@@ -1712,6 +1778,75 @@ function downloadDirect(url, filename, btn, ext){
   }, btn);
 }
 
+/* ---------------- Persistence (no refresh, no re-paste) ----------------
+   The last link, its lookup result (title, thumbnail/preview and
+   quality options, as a rebuildable snapshot) and the Recent list
+   are kept in this browser's localStorage. A reload, a refresh, or
+   the phone discarding the tab therefore restores the link and the
+   options immediately — the user never has to paste again. Every
+   option still fetches a FRESH stream URL when tapped, so restored
+   options work even though the original stream links have expired.
+   Nothing here leaves the device; clearing browser data removes it,
+   and the ✕ clear button forgets the saved link/result at once. */
+var PERSIST_KEY = "social-media-downloader-v10";
+var persistedState = null;
+function loadPersisted(){
+  if(persistedState) return persistedState;
+  persistedState = {link:"", snapshot:null, recent:[]};
+  try{
+    var raw = localStorage.getItem(PERSIST_KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      if(d && typeof d === "object"){
+        if(typeof d.link === "string") persistedState.link = d.link;
+        if(d.snapshot && typeof d.snapshot === "object")
+          persistedState.snapshot = d.snapshot;
+        if(Array.isArray(d.recent))
+          persistedState.recent = d.recent.filter(function(r){
+            return r && typeof r.url === "string" &&
+                   typeof r.title === "string" &&
+                   typeof r.platform === "string";
+          }).slice(0, 6);
+      }
+    }
+  }catch(e){}
+  return persistedState;
+}
+function savePersisted(){
+  try{
+    localStorage.setItem(PERSIST_KEY, JSON.stringify(loadPersisted()));
+  }catch(e){
+    /* Quota/private-mode: keep at least the link + recent list. */
+    try{
+      var st = loadPersisted();
+      st.snapshot = null;
+      localStorage.setItem(PERSIST_KEY, JSON.stringify(st));
+    }catch(e2){}
+  }
+}
+function persistLink(url){
+  loadPersisted().link = url || "";
+  savePersisted();
+}
+function persistSnapshot(snap){
+  if(!snap) return;
+  snap.savedAt = Date.now();
+  var st = loadPersisted();
+  st.snapshot = snap;
+  if(snap.url) st.link = snap.url;
+  savePersisted();
+}
+function persistRecent(){
+  loadPersisted().recent = recentItems.slice(0, 6);
+  savePersisted();
+}
+function forgetPersistedResult(){
+  var st = loadPersisted();
+  st.link = "";
+  st.snapshot = null;
+  savePersisted();
+}
+
 /* ---------------- Result rendering ---------------- */
 var lastResult = null;
 var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>';
@@ -1744,8 +1879,12 @@ function refreshResultText(){
   $("resultNote").textContent = val(lastResult.note) || t("resultNote");
   refreshOptionLabels();
 }
-function renderResult(data){
-  /* data: {title, author, platform, duration, views, previewHTML, options:[{label,sub,primary,run(btn)}], note} */
+function renderResult(data, renderOpts){
+  /* data: {title, author, platform, duration, views, previewHTML,
+     options:[{label,sub,primary,run(btn)}], note, persist}
+     renderOpts: {scroll:false} on restore (do not jump the page),
+     {skipPersist:true} when re-rendering the saved snapshot. */
+  renderOpts = renderOpts || {};
   lastResult = data;
   $("previewBox").innerHTML = data.previewHTML || "";
   var box = $("options"); box.innerHTML = "";
@@ -1764,7 +1903,10 @@ function renderResult(data){
   var r = $("result");
   r.classList.add("show");
   if(data.bindPreview) data.bindPreview();
-  setTimeout(function(){ r.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+  if(data.persist && !renderOpts.skipPersist)
+    persistSnapshot(data.persist);
+  if(renderOpts.scroll !== false)
+    setTimeout(function(){ r.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
 }
 function videoPreview(src, poster, portrait){
   return '<div class="preview' + (portrait ? " portrait" : "") + '">' +
@@ -1850,9 +1992,39 @@ function sleepMs(ms){
 /* Retry wait that wakes the moment Cancel is tapped, so the
    cancel bar never lingers for seconds after the tap. */
 async function sleepUnlessCancelled(ms){
+  var myToken = currentDownload;
   var end = Date.now() + ms;
-  while(Date.now() < end && !isDownloadCancelled())
+  while(Date.now() < end && !isDownloadCancelled() &&
+        !(myToken && myToken.cancelled))
     await sleepMs(Math.min(100, end - Date.now()));
+}
+/* Race a storage/network promise against Cancel and a hard timeout.
+   A wedged OPFS write or a fetch that ignores abort must never keep
+   the quality buttons disabled until a page refresh: Cancel (or the
+   timeout) rejects here, the download settles, and
+   attemptDownload's finish() puts every button back. */
+function raceCancelTimeout(promise, ms){
+  var myToken = currentDownload;
+  return new Promise(function(resolve, reject){
+    var done = false, timer = null, poll = null;
+    function settle(fn, value){
+      if(done) return;
+      done = true;
+      if(timer) clearTimeout(timer);
+      if(poll) clearInterval(poll);
+      fn(value);
+    }
+    timer = setTimeout(function(){
+      settle(reject, new Error("storage-timeout"));
+    }, ms);
+    poll = setInterval(function(){
+      if(myToken && myToken.cancelled)
+        settle(reject, cancelledError());
+    }, 250);
+    Promise.resolve(promise).then(
+      function(v){ settle(resolve, v); },
+      function(e){ settle(reject, e); });
+  });
 }
 /* Where the downloaded bytes live while downloading. Preferred:
    a temporary file in the browser's private storage (OPFS), so a
@@ -1863,17 +2035,23 @@ async function sleepUnlessCancelled(ms){
 async function ensureStorage(state){
   if(state.storage) return state.storage;
   try{
-    if(!navigator.storage || !navigator.storage.getDirectory)
-      throw new Error("no-opfs");
-    var root = await navigator.storage.getDirectory();
-    var name = "yt-tmp-" +
-      (state.key || Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "") +
-      ".bin";
-    var handle = await root.getFileHandle(name, {create:true});
-    var writable = await handle.createWritable({keepExistingData:true});
-    state.storage = {kind:"opfs", root:root, name:name,
-                     handle:handle, writable:writable};
+    state.storage = await raceCancelTimeout((async function(){
+      if(!navigator.storage || !navigator.storage.getDirectory)
+        throw new Error("no-opfs");
+      var root = await navigator.storage.getDirectory();
+      var name = "yt-tmp-" +
+        (state.key || Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "") +
+        ".bin";
+      var handle = await root.getFileHandle(name, {create:true});
+      var writable = await handle.createWritable({keepExistingData:true});
+      return {kind:"opfs", root:root, name:name,
+              handle:handle, writable:writable};
+    })(), 15000);
   }catch(e){
+    if(e && e.code === "cancelled") throw e;
+    /* No OPFS, a locked temp file left by a cancelled download, or
+       storage that never answered: fall back to Blob parts so this
+       download still works instead of wedging the page. */
     state.storage = {kind:"mem"};
   }
   return state.storage;
@@ -1889,7 +2067,8 @@ function cleanupState(state){
     delete ytStates[state.key];
   if(storage && storage.kind === "opfs"){
     var close = storage.writable
-      ? storage.writable.close().catch(function(){})
+      ? Promise.race([storage.writable.close().catch(function(){}),
+                      sleepMs(4000)])
       : Promise.resolve();
     return close.then(function(){
       return storage.root.removeEntry(storage.name);
@@ -1926,16 +2105,20 @@ function scheduleStateCleanup(state, delayMs){
 function probeStream(state, url){
   if(state.finalUrl && state.total) return Promise.resolve();
   if(state.probe) return state.probe;
+  var myToken = currentDownload;
+  function cancelled(){
+    return isDownloadCancelled() || !!(myToken && myToken.cancelled);
+  }
   state.probe = (async function(){
     var failures = 0;
     while(true){
-      if(isDownloadCancelled()) throw cancelledError();
+      if(cancelled()) throw cancelledError();
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       if(ctrl) registerDownloadController(ctrl);
       var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 45000) : null;
       try{
-        var resp = await fetch(url, {credentials:"omit",
-          signal: ctrl ? ctrl.signal : undefined});
+        var resp = await raceCancelTimeout(fetch(url, {credentials:"omit",
+          signal: ctrl ? ctrl.signal : undefined}), 50000);
         if(timer) clearTimeout(timer);
         if(!resp.ok){
           var httpErr = new Error("http " + resp.status);
@@ -1949,7 +2132,7 @@ function probeStream(state, url){
         return;
       }catch(err){
         if(timer) clearTimeout(timer);
-        if(isDownloadCancelled()) throw cancelledError();
+        if(cancelled()) throw cancelledError();
         failures++;
         if(err && err.status === 400) throw err;
         if(failures >= 5) throw err;
@@ -1981,14 +2164,16 @@ function planChunks(state){
    are serialised through a chain; each worker waits for its own
    write, which also bounds how much sits in RAM. */
 function storePiece(state, chunk, offsetInChunk, bytes){
+  if(!state.storage) throw cancelledError();
   if(state.storage.kind === "opfs"){
     var position = chunk.start + offsetInChunk;
     var writable = state.storage.writable;
+    if(!writable) throw cancelledError();
     var write = state.writeChain.catch(function(){}).then(function(){
       return writable.write({type:"write", position:position, data:bytes});
     });
     state.writeChain = write;
-    return write;
+    return raceCancelTimeout(write, 60000);
   }
   chunk.parts.push(new Blob([bytes]));
   return Promise.resolve();
@@ -2010,11 +2195,11 @@ async function fetchChunk(state, url, chunk, onProgress, isStopped){
     try{
       var start = chunk.start + chunk.received;
       armStall();
-      var resp = await fetch(state.finalUrl || url, {
+      var resp = await raceCancelTimeout(fetch(state.finalUrl || url, {
         credentials:"omit",
         headers:{"Range":"bytes=" + start + "-" + (chunk.end - 1)},
         signal: ctrl ? ctrl.signal : undefined
-      });
+      }), 50000);
       if(resp.status === 403 || resp.status === 404){
         /* Expired proxied link: refresh it, keep the bytes we have. */
         state.finalUrl = "";
@@ -2031,7 +2216,7 @@ async function fetchChunk(state, url, chunk, onProgress, isStopped){
          coming: skip the bytes before this chunk, keep the rest. */
       var skip = resp.status === 200 ? start : 0;
       if(!resp.body || !resp.body.getReader){
-        var whole = new Uint8Array(await resp.arrayBuffer());
+        var whole = new Uint8Array(await raceCancelTimeout(resp.arrayBuffer(), 60000));
         var piece = whole.subarray(skip,
           skip + (chunkLen - chunk.received));
         if(piece.length){
@@ -2093,24 +2278,35 @@ async function fetchChunk(state, url, chunk, onProgress, isStopped){
   }
 }
 async function finalizeStream(state, mime){
+  if(state.blob){ state.done = true; return state.blob; }
+  if(!state.storage) throw cancelledError();
   if(state.storage.kind === "opfs"){
-    await state.writeChain;
-    await state.storage.writable.truncate(state.total);
-    await state.storage.writable.close();
-    state.storage.writable = null;
-    var file = await state.storage.handle.getFile();
+    await raceCancelTimeout(state.writeChain, 60000);
+    if(state.storage.writable){
+      var writable = state.storage.writable;
+      await raceCancelTimeout(writable.truncate(state.total), 30000);
+      /* Mark closed before closing: if close/getFile fails, the next
+         attempt goes straight to getFile instead of truncating an
+         already-closed writable and failing every retry. */
+      state.storage.writable = null;
+      await raceCancelTimeout(writable.close(), 30000).catch(function(e){
+        if(e && e.code === "cancelled") throw e;
+      });
+    }
+    var file = await raceCancelTimeout(state.storage.handle.getFile(), 30000);
     if(file.size !== state.total)
       throw new Error("incomplete " + file.size + "/" + state.total);
     state.blob = file.slice(0, file.size, mime);
   } else {
     var parts = [];
     state.chunks.forEach(function(chunk){
-      chunk.parts.forEach(function(p){ parts.push(p); });
-      chunk.parts = [];
+      chunk.parts.forEach(function(part){ parts.push(part); });
     });
-    state.blob = new Blob(parts, {type:mime});
-    if(state.blob.size !== state.total)
-      throw new Error("incomplete " + state.blob.size + "/" + state.total);
+    var blob = new Blob(parts, {type:mime});
+    if(blob.size !== state.total)
+      throw new Error("incomplete " + blob.size + "/" + state.total);
+    state.chunks.forEach(function(chunk){ chunk.parts = []; });
+    state.blob = blob;
   }
   state.done = true;
   return state.blob;
@@ -2121,6 +2317,8 @@ async function finalizeStream(state, mime){
    v7 used one connection per stream and held every byte in RAM:
    fine at 360p, fatal on a phone at 720p/1080p sizes. */
 async function downloadStream(state, url, mime, onProgress, workers){
+  var myToken = currentDownload;
+  if(myToken && myToken.cancelled) throw cancelledError();
   if(state.blob) return state.blob;
   await ensureStorage(state);
   await probeStream(state, url);
@@ -2131,14 +2329,18 @@ async function downloadStream(state, url, mime, onProgress, workers){
     return c.received < c.end - c.start;
   });
   var next = 0, firstErr = null;
-  function isStopped(){ return !!firstErr || isDownloadCancelled(); }
+  function isStopped(){
+    return !!firstErr || isDownloadCancelled() ||
+      !!(myToken && (myToken.cancelled || currentDownload !== myToken));
+  }
   async function worker(){
     while(next < queue.length && !firstErr){
       var chunk = queue[next++];
       try{
         await fetchChunk(state, url, chunk, onProgress, isStopped);
       }catch(err){
-        if(isDownloadCancelled()) firstErr = cancelledError();
+        if(isDownloadCancelled() || (myToken && myToken.cancelled))
+          firstErr = cancelledError();
         else if(!firstErr && !(err && err.message === "stopped"))
           firstErr = err;
       }
@@ -2370,7 +2572,7 @@ function ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state){
           {pct:pct, got:fmtBytes(got) || "0 MB", total:fmtBytes(tot)}), pct);
       }
     } else {
-      setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
+      setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got) || "0 MB"}), null);
     }
   }
   return attemptDownload(function(attempt){
@@ -2436,7 +2638,7 @@ function ytAudioDownload(btn, id, audioSize, title, state){
             setBtnProgress(btn, t("downloadingPct",
               {pct:pct, got:fmtBytes(got) || "0 MB", total:fmtBytes(tot)}), pct);
           } else {
-            setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got)}), null);
+            setBtnProgress(btn, t("downloadingGot", {got:fmtBytes(got) || "0 MB"}), null);
           }
         }, 3)
       .then(function(blob){
@@ -2457,14 +2659,90 @@ function ytId(url){
   var m = url.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
   return m ? m[1] : "";
 }
+function renderYouTubeResult(url, id, meta, renderOpts){
+  meta = meta || {};
+  meta.title = meta.title || "";
+  meta.author = meta.author || "";
+  meta.duration = meta.duration || 0;
+  meta.views = meta.views || 0;
+  meta.sizes = meta.sizes || {};
+  meta.audioSize = meta.audioSize || meta.sizes["140"] || 0;
+  var thumbMax = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+  var thumbHq  = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  var isShort = /\/shorts\//.test(url);
+  var preview = '<div class="preview' + (isShort ? " portrait" : "") + '">' +
+    '<img class="main" src="' + thumbMax + '" alt="' + esc(t("thumbAlt")) + '" data-alt-key="thumbAlt" ' +
+    'onerror="this.onerror=null;this.src=\'' + thumbHq + '\'">' +
+    '<button type="button" class="play-overlay" id="ytPlay" aria-label="' + esc(t("playVideo")) + '">' +
+    '<span class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>';
+  var fileTitle = meta.titleIsDefault ? t("ytVideo") : meta.title;
+  /* avc1 itags (play everywhere); 60fps variants as alternates */
+  /* Fastest first: 360p is the one-tap choice that finishes
+     quickly even on a slow connection, like VidMate's default. */
+  var qualities = [
+    {label:"360p",          quality:"360",  itags:["134"]},
+    {label:"480p",          quality:"480",  itags:["135"]},
+    {label:"720p HD",       quality:"720",  itags:["136","298"]},
+    {label:"1080p Full HD", quality:"1080", itags:["137","299"]},
+    {label:"240p",          quality:"240",  itags:["133"]}
+  ];
+  /* When the format list is known, offer only qualities the
+     video actually has (a missing itag would just fail). When
+     it is unknown, offer all and let the download find out. */
+  var haveSizes = Object.keys(meta.sizes).length > 0;
+  var offered = qualities.filter(function(q){
+    return !haveSizes ||
+      q.itags.some(function(x){ return meta.sizes[x]; });
+  });
+  if(!offered.length) offered = qualities;
+  var opts = offered.map(function(q, i){
+    var itag = q.itags.filter(function(x){ return meta.sizes[x]; })[0] || q.itags[0];
+    var size = (meta.sizes[itag] || 0) + meta.audioSize;
+    return {
+      label:q.label, primary:i === 0,
+      sub:(function(sz){ return function(){
+        return t("withSound") + (sz ? " · " + t("approxSize", {size:fmtBytes(sz)}) : "");
+      }; })(size),
+      run:(function(qq, it){ return function(b){
+        return ytDownload(b, id, qq.quality, it,
+                          meta.sizes[it] || 0, meta.audioSize, fileTitle);
+      }; })(q, itag)
+    };
+  });
+  opts.push({
+    label:function(){ return t("audioM4a"); },
+    sub:function(){ return t("ytAudioSub") +
+      (meta.audioSize ? " · " + fmtBytes(meta.audioSize) : ""); },
+    run:function(b){ return ytAudioDownload(b, id, meta.audioSize, fileTitle); }
+  });
+  opts.push({
+    label:function(){ return t("thumbPhoto"); }, sub:function(){ return t("jpgPhoto"); },
+    run:function(b){ return downloadDirect(thumbMax, cleanName(fileTitle,"thumbnail") + ".jpg", b, ".jpg"); }
+  });
+  renderResult({
+    title: function(){ return meta.titleIsDefault ? t("ytVideo") : meta.title; },
+    author: meta.author, platform: "youtube",
+    duration: meta.duration, views: meta.views,
+    previewHTML: preview, options: opts,
+    note: function(){ return t("ytNote"); },
+    /* Snapshot for reload-restore: id + sizes are all a rebuild
+       needs; the companion stream URL is generated fresh per tap. */
+    persist: {kind:"youtube", url:url, platform:"youtube",
+              payload:{id:id, meta:meta}}
+  }, renderOpts);
+  var play = $("ytPlay");
+  if(play) play.addEventListener("click", function(){
+    play.parentNode.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id +
+      '?autoplay=1&rel=0" title="' + esc(t("playVideo")) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+  return fileTitle;
+}
 function fetchYouTube(url){
   var id = ytId(url);
   if(!id){
     var badYt = new Error("bad-youtube-link"); badYt.key = "ytBadLink";
     return Promise.reject(badYt);
   }
-  var thumbMax = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
-  var thumbHq  = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
   var meta = {title:"", titleIsDefault:true, author:"", duration:0, views:0,
               sizes:{}, audioSize:0};
   var oembed = fetchTimeout("https://www.youtube.com/oembed?format=json&url=" +
@@ -2502,69 +2780,7 @@ function fetchYouTube(url){
         if(key.indexOf(id + "-") !== 0) cleanupState(ytStates[key]);
       });
     }
-    var isShort = /\/shorts\//.test(url);
-    var preview = '<div class="preview' + (isShort ? " portrait" : "") + '">' +
-      '<img class="main" src="' + thumbMax + '" alt="' + esc(t("thumbAlt")) + '" data-alt-key="thumbAlt" ' +
-      'onerror="this.onerror=null;this.src=\'' + thumbHq + '\'">' +
-      '<button type="button" class="play-overlay" id="ytPlay" aria-label="' + esc(t("playVideo")) + '">' +
-      '<span class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>';
-    var fileTitle = meta.titleIsDefault ? t("ytVideo") : meta.title;
-    /* avc1 itags (play everywhere); 60fps variants as alternates */
-    /* Fastest first: 360p is the one-tap choice that finishes
-       quickly even on a slow connection, like VidMate's default. */
-    var qualities = [
-      {label:"360p",          quality:"360",  itags:["134"]},
-      {label:"480p",          quality:"480",  itags:["135"]},
-      {label:"720p HD",       quality:"720",  itags:["136","298"]},
-      {label:"1080p Full HD", quality:"1080", itags:["137","299"]},
-      {label:"240p",          quality:"240",  itags:["133"]}
-    ];
-    /* When the format list is known, offer only qualities the
-       video actually has (a missing itag would just fail). When
-       it is unknown, offer all and let the download find out. */
-    var haveSizes = Object.keys(meta.sizes).length > 0;
-    var offered = qualities.filter(function(q){
-      return !haveSizes ||
-        q.itags.some(function(x){ return meta.sizes[x]; });
-    });
-    if(!offered.length) offered = qualities;
-    var opts = offered.map(function(q, i){
-      var itag = q.itags.filter(function(x){ return meta.sizes[x]; })[0] || q.itags[0];
-      var size = (meta.sizes[itag] || 0) + meta.audioSize;
-      return {
-        label:q.label, primary:i === 0,
-        sub:(function(sz){ return function(){
-          return t("withSound") + (sz ? " · " + t("approxSize", {size:fmtBytes(sz)}) : "");
-        }; })(size),
-        run:(function(qq, it, sz){ return function(b){
-          return ytDownload(b, id, qq.quality, it,
-                            meta.sizes[it] || 0, meta.audioSize, fileTitle);
-        }; })(q, itag, size)
-      };
-    });
-    opts.push({
-      label:function(){ return t("audioM4a"); },
-      sub:function(){ return t("ytAudioSub") +
-        (meta.audioSize ? " · " + fmtBytes(meta.audioSize) : ""); },
-      run:function(b){ return ytAudioDownload(b, id, meta.audioSize, fileTitle); }
-    });
-    opts.push({
-      label:function(){ return t("thumbPhoto"); }, sub:function(){ return t("jpgPhoto"); },
-      run:function(b){ return downloadDirect(thumbMax, cleanName(fileTitle,"thumbnail") + ".jpg", b, ".jpg"); }
-    });
-    renderResult({
-      title: function(){ return meta.titleIsDefault ? t("ytVideo") : meta.title; },
-      author: meta.author, platform: "youtube",
-      duration: meta.duration, views: meta.views,
-      previewHTML: preview, options: opts,
-      note: function(){ return t("ytNote"); }
-    });
-    var play = $("ytPlay");
-    if(play) play.addEventListener("click", function(){
-      play.parentNode.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id +
-        '?autoplay=1&rel=0" title="' + esc(t("playVideo")) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    });
-    return fileTitle;
+    return renderYouTubeResult(url, id, meta);
   });
 }
 
@@ -2584,79 +2800,86 @@ function tikwm(url){
     return res.data;
   });
 }
+function renderTikTokResult(url, d, renderOpts){
+  var author = d.author ? ("@" + (d.author.unique_id || "") +
+    (d.author.nickname ? " · " + d.author.nickname : "")) : "";
+  var titleIsDefault = !d.title;
+  var title = d.title || t("tiktokPost");
+  var base = cleanName(title, "tiktok-" + (d.id || "video"));
+  var opts = [], preview = "";
+  /* Every tap re-asks tikwm for a fresh file link (CDN links expire);
+     the search-time link is only a fallback if that re-ask fails.
+     That is also why a restored snapshot stays downloadable. */
+  function fresh(field, index, filename, ext, oldUrl){
+    return function(btn){
+      return attemptDownload(function(){
+        return tikwm(url).then(function(nd){
+          var u = index == null ? nd[field] : (nd[field] || [])[index];
+          if(!u) throw new Error("tikwm-field");
+          return {url:u, filename:filename, ext:ext};
+        }).catch(function(){
+          if(oldUrl) return {url:oldUrl, filename:filename, ext:ext};
+          throw new Error("tikwm");
+        });
+      }, btn);
+    };
+  }
+  if(d.images && d.images.length){
+    preview = '<div class="gallery">' + d.images.map(function(src, i){
+      return '<figure><img src="' + esc(src) + '" alt="' + esc(t("photoN", {n:numFmt(i+1)})) +
+             '" data-cap-type="photo" data-cap-n="' + (i+1) + '" loading="lazy">' +
+             '<figcaption data-cap-type="photo" data-cap-n="' + (i+1) + '">' +
+             esc(t("photoN", {n:numFmt(i+1)})) + '</figcaption></figure>';
+    }).join("") + '</div>';
+    d.images.forEach(function(src, i){
+      opts.push({
+        label: (function(n){ return function(){ return t("photoN", {n:numFmt(n)}); }; })(i+1),
+        sub: function(){ return t("jpgPhoto"); }, primary: i === 0,
+        run: fresh("images", i, base + "-" + (i+1) + ".jpg", ".jpg", src)
+      });
+    });
+  } else {
+    preview = videoPreview(d.play || d.hdplay, d.cover, true);
+    if(d.hdplay) opts.push({
+      label:function(){ return t("hdVideo"); },
+      sub:function(){ return t("noWatermark") + (d.hd_size ? " · " + fmtBytes(d.hd_size) : ""); },
+      primary:true,
+      run: fresh("hdplay", null, base + ".mp4", ".mp4", d.hdplay)
+    });
+    if(d.play) opts.push({
+      label:function(){ return t("normalVideo"); },
+      sub:function(){ return t("noWatermark") + (d.size ? " · " + fmtBytes(d.size) : ""); },
+      primary: !d.hdplay,
+      run: fresh("play", null, base + ".mp4", ".mp4", d.play)
+    });
+    if(d.wmplay) opts.push({
+      label:function(){ return t("withWatermark"); },
+      sub:function(){ return t("originalLogo") + (d.wm_size ? " · " + fmtBytes(d.wm_size) : ""); },
+      run: fresh("wmplay", null, base + "-wm.mp4", ".mp4", d.wmplay)
+    });
+  }
+  if(d.music) opts.push({
+    label:function(){ return t("audioMp3"); }, sub:function(){ return t("postAudio"); },
+    run: fresh("music", null, base + ".mp3", ".mp3", d.music)
+  });
+  if(d.cover) opts.push({
+    label:function(){ return t("coverPhoto"); }, sub:function(){ return t("jpgPhoto"); },
+    run: fresh("cover", null, base + "-cover.jpg", ".jpg", d.cover)
+  });
+  if(!opts.length) throw new Error("tikwm-empty");
+  renderResult({
+    title: function(){ return titleIsDefault ? t("tiktokPost") : title; },
+    author: author, platform: "tiktok",
+    duration: d.duration, views: d.play_count,
+    previewHTML: preview, options: opts,
+    persist: {kind:"tiktok", url:url, platform:"tiktok",
+              payload:{data:d}}
+  }, renderOpts);
+  return title;
+}
 function fetchTikTok(url){
   return tikwm(url).then(function(d){
-    var author = d.author ? ("@" + (d.author.unique_id || "") +
-      (d.author.nickname ? " · " + d.author.nickname : "")) : "";
-    var titleIsDefault = !d.title;
-    var title = d.title || t("tiktokPost");
-    var base = cleanName(title, "tiktok-" + (d.id || "video"));
-    var opts = [], preview = "";
-    /* Every tap re-asks tikwm for a fresh file link (CDN links expire);
-       the search-time link is only a fallback if that re-ask fails. */
-    function fresh(field, index, filename, ext, oldUrl){
-      return function(btn){
-        return attemptDownload(function(){
-          return tikwm(url).then(function(nd){
-            var u = index == null ? nd[field] : (nd[field] || [])[index];
-            if(!u) throw new Error("tikwm-field");
-            return {url:u, filename:filename, ext:ext};
-          }).catch(function(){
-            if(oldUrl) return {url:oldUrl, filename:filename, ext:ext};
-            throw new Error("tikwm");
-          });
-        }, btn);
-      };
-    }
-    if(d.images && d.images.length){
-      preview = '<div class="gallery">' + d.images.map(function(src, i){
-        return '<figure><img src="' + esc(src) + '" alt="' + esc(t("photoN", {n:numFmt(i+1)})) +
-               '" data-cap-type="photo" data-cap-n="' + (i+1) + '" loading="lazy">' +
-               '<figcaption data-cap-type="photo" data-cap-n="' + (i+1) + '">' +
-               esc(t("photoN", {n:numFmt(i+1)})) + '</figcaption></figure>';
-      }).join("") + '</div>';
-      d.images.forEach(function(src, i){
-        opts.push({
-          label: (function(n){ return function(){ return t("photoN", {n:numFmt(n)}); }; })(i+1),
-          sub: function(){ return t("jpgPhoto"); }, primary: i === 0,
-          run: fresh("images", i, base + "-" + (i+1) + ".jpg", ".jpg", src)
-        });
-      });
-    } else {
-      preview = videoPreview(d.play || d.hdplay, d.cover, true);
-      if(d.hdplay) opts.push({
-        label:function(){ return t("hdVideo"); },
-        sub:function(){ return t("noWatermark") + (d.hd_size ? " · " + fmtBytes(d.hd_size) : ""); },
-        primary:true,
-        run: fresh("hdplay", null, base + ".mp4", ".mp4", d.hdplay)
-      });
-      if(d.play) opts.push({
-        label:function(){ return t("normalVideo"); },
-        sub:function(){ return t("noWatermark") + (d.size ? " · " + fmtBytes(d.size) : ""); },
-        primary: !d.hdplay,
-        run: fresh("play", null, base + ".mp4", ".mp4", d.play)
-      });
-      if(d.wmplay) opts.push({
-        label:function(){ return t("withWatermark"); },
-        sub:function(){ return t("originalLogo") + (d.wm_size ? " · " + fmtBytes(d.wm_size) : ""); },
-        run: fresh("wmplay", null, base + "-wm.mp4", ".mp4", d.wmplay)
-      });
-    }
-    if(d.music) opts.push({
-      label:function(){ return t("audioMp3"); }, sub:function(){ return t("postAudio"); },
-      run: fresh("music", null, base + ".mp3", ".mp3", d.music)
-    });
-    if(d.cover) opts.push({
-      label:function(){ return t("coverPhoto"); }, sub:function(){ return t("jpgPhoto"); },
-      run: fresh("cover", null, base + "-cover.jpg", ".jpg", d.cover)
-    });
-    renderResult({
-      title: function(){ return titleIsDefault ? t("tiktokPost") : title; },
-      author: author, platform: "tiktok",
-      duration: d.duration, views: d.play_count,
-      previewHTML: preview, options: opts
-    });
-    return title;
+    return renderTikTokResult(url, d);
   }).catch(function(err){
     if(err && err.message !== "tikwm" && !(err instanceof TypeError)) throw err;
     return cobalt(url, "1080", "auto").then(function(data){
@@ -2699,6 +2922,71 @@ function xPhotoDownload(btn, clean, directUrl, filename, index){
       });
   }, btn, 2);
 }
+function renderXResult(clean, user, statusId, tw, renderOpts){
+  var media = (tw && tw.media && tw.media.all) || [];
+  var title = ((tw && tw.text) || "").replace(/\s+/g, " ").trim();
+  var titleIsDefault = !title;
+  if(title.length > 140) title = title.slice(0, 140) + "…";
+  var author = tw && tw.author ? (tw.author.name + " (@" + tw.author.screen_name + ")") : "";
+  var base = cleanName(title, "x-" + statusId);
+  var videos = media.filter(function(x){ return x.type === "video" || x.type === "gif"; });
+  var photos = media.filter(function(x){ return x.type === "photo"; });
+  var opts = [], preview = "";
+  if(videos.length){
+    preview = videoPreview(videos[0].url, videos[0].thumbnail_url, false);
+  } else if(photos.length){
+    preview = imagePreview(photos[0].url, false);
+  }
+  videos.forEach(function(v, vi){
+    var variants = (v.variants || []).filter(function(x){
+      return x.content_type === "video/mp4" && x.url;
+    }).sort(function(a, b){ return (b.bitrate || 0) - (a.bitrate || 0); });
+    if(!variants.length && v.url)
+      variants = [{url:v.url, bitrate:0}];
+    variants.forEach(function(variant, i){
+      var res = (variant.url.match(/\/(\d+)x(\d+)\//) || []);
+      var resLabel = res.length ? res[1] + "×" + res[2] : "MP4";
+      var height = res.length ? res[2] : "720";
+      opts.push({
+        label:(function(rl){ return function(){
+          return t("xVideoLabel", {res:rl});
+        }; })(resLabel),
+        sub:function(){ return t("withSound"); },
+        primary: vi === 0 && i === 0,
+        run:(function(u, n, h){ return function(btn){
+          return xVideoDownload(btn, clean, h, u,
+            base + (n ? "-" + n : "") + ".mp4");
+        }; })(variant.url, vi, height)
+      });
+    });
+  });
+  photos.forEach(function(ph, i){
+    opts.push({
+      label:(function(n){ return function(){
+        return t("xPhotoLabel", {n:numFmt(n)});
+      }; })(i + 1),
+      sub:function(){ return t("jpgPhoto"); },
+      primary: !videos.length && i === 0,
+      run:(function(u, n, idx){ return function(btn){
+        return xPhotoDownload(btn, clean, u, base + "-" + n + ".jpg", idx);
+      }; })(ph.url, i + 1, i)
+    });
+  });
+  if(!opts.length) throw new Error("fx-empty");
+  renderResult({
+    title:function(){ return titleIsDefault
+      ? t("postTitle", {name:platName("x")}) : title; },
+    author:author, platform:"x",
+    duration: videos.length ? Math.round(videos[0].duration || 0) : 0,
+    previewHTML:preview, options:opts,
+    persist: {kind:"x", url:clean, platform:"x",
+              payload:{clean:clean, user:user, statusId:statusId,
+                       tweet:{text:(tw && tw.text) || "",
+                              author:(tw && tw.author) || null,
+                              media:(tw && tw.media) || null}}}
+  }, renderOpts);
+  return titleIsDefault ? t("postTitle", {name:platName("x")}) : title;
+}
 function fetchX(url){
   /* Strip /photo/1 or /video/1: cobalt returns only that photo for
      such links, which hid the video. FxTwitter lists every mp4
@@ -2718,63 +3006,7 @@ function fetchX(url){
       var tw = d && d.tweet;
       var media = (tw && tw.media && tw.media.all) || [];
       if(!tw || !media.length) throw new Error("fx-empty");
-      var title = (tw.text || "").replace(/\s+/g, " ").trim();
-      var titleIsDefault = !title;
-      if(title.length > 140) title = title.slice(0, 140) + "…";
-      var author = tw.author ? (tw.author.name + " (@" + tw.author.screen_name + ")") : "";
-      var base = cleanName(title, "x-" + m[2]);
-      var videos = media.filter(function(x){ return x.type === "video" || x.type === "gif"; });
-      var photos = media.filter(function(x){ return x.type === "photo"; });
-      var opts = [], preview = "";
-      if(videos.length){
-        preview = videoPreview(videos[0].url, videos[0].thumbnail_url, false);
-      } else if(photos.length){
-        preview = imagePreview(photos[0].url, false);
-      }
-      videos.forEach(function(v, vi){
-        var variants = (v.variants || []).filter(function(x){
-          return x.content_type === "video/mp4" && x.url;
-        }).sort(function(a, b){ return (b.bitrate || 0) - (a.bitrate || 0); });
-        if(!variants.length && v.url)
-          variants = [{url:v.url, bitrate:0}];
-        variants.forEach(function(variant, i){
-          var res = (variant.url.match(/\/(\d+)x(\d+)\//) || []);
-          var resLabel = res.length ? res[1] + "×" + res[2] : "MP4";
-          var height = res.length ? res[2] : "720";
-          opts.push({
-            label:(function(rl){ return function(){
-              return t("xVideoLabel", {res:rl});
-            }; })(resLabel),
-            sub:function(){ return t("withSound"); },
-            primary: vi === 0 && i === 0,
-            run:(function(u, n, h){ return function(btn){
-              return xVideoDownload(btn, clean, h, u,
-                base + (n ? "-" + n : "") + ".mp4");
-            }; })(variant.url, vi, height)
-          });
-        });
-      });
-      photos.forEach(function(ph, i){
-        opts.push({
-          label:(function(n){ return function(){
-            return t("xPhotoLabel", {n:numFmt(n)});
-          }; })(i + 1),
-          sub:function(){ return t("jpgPhoto"); },
-          primary: !videos.length && i === 0,
-          run:(function(u, n, idx){ return function(btn){
-            return xPhotoDownload(btn, clean, u, base + "-" + n + ".jpg", idx);
-          }; })(ph.url, i + 1, i)
-        });
-      });
-      if(!opts.length) throw new Error("fx-empty");
-      renderResult({
-        title:function(){ return titleIsDefault
-          ? t("postTitle", {name:platName("x")}) : title; },
-        author:author, platform:"x",
-        duration: videos.length ? Math.round(videos[0].duration || 0) : 0,
-        previewHTML:preview, options:opts
-      });
-      return titleIsDefault ? t("postTitle", {name:platName("x")}) : title;
+      return renderXResult(clean, m[1], m[2], tw);
     })
     .catch(function(){
       return cobalt(clean, "1080", "auto").then(function(data){
@@ -2787,13 +3019,17 @@ function fetchX(url){
    for preview thumbnails/direct-CDN playback — every download option
    re-requests a fresh link when tapped, because tunnel links expire
    in about 90 seconds and CDN links expire too. */
-function renderCobaltResult(url, platform, data, meta){
+function renderCobaltResult(url, platform, data, meta, renderOpts){
   var title = "", titleIsDefault = true, author = "";
   if(meta && meta.author_name) author = meta.author_name;
   if(meta && meta.html){
-    var tmp = document.createElement("div");
-    tmp.innerHTML = meta.html;
-    var text = (tmp.textContent || "").replace(/\s+/g, " ").trim();
+    /* Extract text only, in an inert document: upstream HTML must
+       never be inserted into this live page (event-handler payloads
+       in a compromised metadata response would run here). */
+    var parsed = new DOMParser().parseFromString(
+      String(meta.html), "text/html");
+    var text = ((parsed.body && parsed.body.textContent) || "")
+      .replace(/\s+/g, " ").trim();
     text = text.replace(/—[^—]*$/, "").trim();
     if(text){ title = text.length > 140 ? text.slice(0,140) + "…" : text; titleIsDefault = false; }
   } else if(data.filename){
@@ -2919,7 +3155,13 @@ function renderCobaltResult(url, platform, data, meta){
   renderResult({
     title: function(){ return titleIsDefault ? t("postTitle", {name:platName(platform)}) : title; },
     author:author, platform:platform,
-    previewHTML:preview, options:opts, bindPreview:bindPreview});
+    previewHTML:preview, options:opts, bindPreview:bindPreview,
+    /* Options re-request a fresh cobalt link per tap, so this
+       snapshot stays downloadable after a reload even though the
+       preview tunnel/CDN links inside it have expired. */
+    persist: {kind:"cobalt", url:url, platform:platform,
+              payload:{data:data, meta:meta || null}}
+  }, renderOpts);
   return title;
 }
 
@@ -2964,6 +3206,11 @@ function switchView(view){
     sp.setAttribute("aria-current", "page"); dl.removeAttribute("aria-current");
   }
   updateHeroForView();
+  /* Switching categories only shows/hides screens: the pasted link,
+     preview and quality options are untouched and still usable on
+     return — no refresh, no re-paste. */
+  if(currentView === "download" && lastResult)
+    $("result").classList.add("show");
   closeMenu();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -3321,10 +3568,9 @@ $("speedStartBtn").addEventListener("click", runSpeedTest);
 /* ---------------- Main flow ---------------- */
 var input = $("urlInput"), goBtn = $("goBtn"), goLabel = $("goLabel");
 var busy = false, statusTimer = null;
-/* Recent-download history lives only in this variable, in page memory.
-   Nothing is persisted anywhere; closing or reloading the page
-   clears the list. */
-var recentItems = [];
+/* Recent downloads are restored from this browser's localStorage
+   (see Persistence above), so a refresh keeps the list too. */
+var recentItems = loadPersisted().recent.slice(0, 6);
 
 var statusState = null; /* {step, platform} while a search runs */
 var lastErrorFn = null;
@@ -3359,10 +3605,23 @@ function updateDetect(){
   box.innerHTML = '<span class="badge">' + badgeHTML(key) + esc(platName(key)) + '</span>' +
     "<span>" + esc(t("detectFound")) + "</span>";
 }
-input.addEventListener("input", updateDetect);
+input.addEventListener("input", function(){
+  updateDetect();
+  persistLink(input.value.trim());
+});
 input.addEventListener("keydown", function(e){ if(e.key === "Enter") search(); });
 $("clearBtn").addEventListener("click", function(){
-  input.value = ""; updateDetect(); input.focus();
+  /* Explicit clear = forget the saved link and result too, so a
+     reload does not bring back what the user just erased.
+     The Recent list stays. */
+  input.value = "";
+  forgetPersistedResult();
+  lastResult = null;
+  $("result").classList.remove("show");
+  hideFallback();
+  showError("");
+  updateDetect();
+  input.focus();
 });
 input.addEventListener("paste", function(){
   setTimeout(function(){
@@ -3390,6 +3649,7 @@ function addRecent(url, title, platform){
   recentItems.unshift({url:url, title:title || platName(platform), platform:platform});
   recentItems = recentItems.slice(0, 6);
   renderRecent();
+  persistRecent();
 }
 
 function search(){
@@ -3411,10 +3671,15 @@ function search(){
     if(xm) url = "https://x.com/" + xm[1] + "/status/" + xm[2];
   }
   input.value = url; updateDetect();
+  persistLink(url);
   busy = true;
   goBtn.disabled = true;
   goLabel.textContent = t("goSearching");
-  $("result").classList.remove("show");
+  /* Deliberately do NOT hide the previous result while searching:
+     if this lookup fails, the old preview and quality options are
+     still on screen and usable — no refresh, no re-paste. On
+     success renderResult replaces them in place. This is what lets
+     download → new link → download repeat in one page session. */
   var si = 0;
   statusState = {step:si, platform:platform};
   setStatus(statusStepText(si, platform));
@@ -3448,6 +3713,58 @@ function search(){
   });
 }
 goBtn.addEventListener("click", search);
+
+/* On load (refresh, reload, tab restored by the phone): put the
+   last link back in the box and rebuild its preview + quality
+   options from the saved snapshot, immediately usable. Options
+   fetch a fresh stream URL when tapped, so expired stream links
+   inside the snapshot do not matter. No scrolling, no re-search. */
+function restorePersisted(){
+  var st = loadPersisted();
+  renderRecent();
+  var snap = st.snapshot;
+  var fresh = snap && snap.savedAt &&
+    (Date.now() - snap.savedAt < 30 * 24 * 3600 * 1000);
+  if(fresh && snap.url && snap.kind && snap.payload){
+    input.value = st.link || snap.url;
+    updateDetect();
+    var opts = {scroll:false, skipPersist:true};
+    try{
+      var ok = false;
+      if(snap.kind === "youtube" && snap.payload.id){
+        renderYouTubeResult(snap.url, snap.payload.id,
+                            snap.payload.meta || {}, opts);
+        ok = true;
+      } else if(snap.kind === "tiktok" && snap.payload.data){
+        renderTikTokResult(snap.url, snap.payload.data, opts);
+        ok = true;
+      } else if(snap.kind === "x" && snap.payload.tweet){
+        renderXResult(snap.payload.clean || snap.url,
+                      snap.payload.user, snap.payload.statusId,
+                      snap.payload.tweet, opts);
+        ok = true;
+      } else if(snap.kind === "cobalt" && snap.payload.data){
+        renderCobaltResult(snap.url, snap.platform,
+                           snap.payload.data,
+                           snap.payload.meta || null, opts);
+        ok = true;
+      }
+      if(ok){
+        toast(t("restoredToast"), 5000);
+        return;
+      }
+    }catch(e){
+      /* Corrupted/old snapshot: fall through to link-only restore;
+         the user can tap ভিডিও খুঁজুন without re-pasting. */
+      lastResult = null;
+      $("result").classList.remove("show");
+    }
+  }
+  if(st.link){
+    input.value = st.link;
+    updateDetect();
+  }
+}
 
 /* Switch the whole page between Bengali and English. Static text is
    tagged with data-i18n; dynamic areas (detect line, status, error,
@@ -3583,6 +3900,7 @@ $("installModal").addEventListener("click", function(e){
   if(startView === "speed") switchView("speed");
   var url = firstUrl(shared);
   if(url){ input.value = url; updateDetect(); search(); }
+  else restorePersisted();
 })();
 
 /* Stale-cache guard: GitHub Pages serves this file with
@@ -3602,6 +3920,12 @@ $("installModal").addEventListener("click", function(e){
       .catch(function(){});
   }catch(e){}
   $("updateBtn").addEventListener("click", function(){
+    if(downloading){
+      /* Never refresh mid-download: the link/options are saved, but
+         the running download itself would be lost. */
+      toast(t("updateWaitToast"), 6000);
+      return;
+    }
     var q = "?v=" + Date.now() + (LANG === "en" ? "&lang=en" : "");
     location.replace(location.pathname + q);
   });
