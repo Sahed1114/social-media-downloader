@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="app-version" content="8">
+<meta name="app-version" content="9">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন — ফ্রি, লগইন ছাড়াই।">
+<meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, আর লাইভ ইন্টারনেট স্পিড টেস্ট করুন — ফ্রি, লগইন ছাড়াই।">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12v26m0 0 11-11M32 38 21 27M16 46h32v6H16z' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -327,6 +327,148 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   box-shadow:0 16px 40px rgba(0,0,0,.35);transition:transform .3s ease;text-align:center;
 }
 .toast.show{transform:translate(-50%,0)}
+/* ---------- Menu (☰) + categories ---------- */
+.menu-btn{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22);
+  transition:background .15s,transform .12s;
+}
+.menu-btn:hover{background:rgba(255,255,255,.26)}
+.menu-btn:active{transform:scale(.95)}
+.menu-btn svg{width:26px;height:26px;stroke:#fff}
+.menu-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.drawer-overlay{
+  position:fixed;inset:0;z-index:85;background:rgba(4,20,16,.55);
+  display:none;
+}
+.drawer-overlay.show{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;z-index:90;width:min(86vw,340px);
+  background:var(--card);color:var(--ink);box-shadow:0 0 60px rgba(0,0,0,.4);
+  padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:none;
+}
+.drawer.show{display:block;animation:drawerIn .28s ease}
+@keyframes drawerIn{from{transform:translateX(-105%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.drawer.show,.drawer-overlay.show{animation:none}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.drawer-head h2{margin:0;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:24px}
+.drawer-close{
+  width:46px;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card2);color:var(--ink);display:grid;place-items:center;flex:0 0 46px;
+}
+.drawer-close svg{width:21px;height:21px;stroke:currentColor}
+.menu-item{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:16px;padding:16px 15px;margin-bottom:12px;min-height:76px;
+  transition:border-color .15s,background .15s;
+}
+.menu-item:active{transform:scale(.985)}
+.menu-item.active{border-color:var(--brand);background:var(--brand-soft)}
+.menu-item .mi-icon{
+  width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));
+}
+.menu-item.speed .mi-icon{background:linear-gradient(150deg,var(--accent),var(--accent-d))}
+.menu-item .mi-icon svg{width:25px;height:25px;stroke:#fff}
+.menu-item .mi-text{flex:1;min-width:0}
+.menu-item .mi-title{display:block;font-weight:800;font-size:18.5px;line-height:1.3}
+.menu-item .mi-sub{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.menu-item .mi-check{
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:none;
+  background:var(--brand);color:#fff;place-items:center;font-weight:800;font-size:15px;
+}
+.menu-item.active .mi-check{display:grid}
+.view-hidden{display:none!important}
+
+/* ---------- Download cancel bar ---------- */
+.download-bar{
+  position:fixed;left:50%;z-index:70;width:min(94vw,560px);
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);
+  background:#10231c;color:#eafff4;border-radius:17px;padding:12px 12px 12px 18px;
+  display:none;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+.download-bar.show{display:flex;animation:barIn .3s ease}
+@keyframes barIn{from{transform:translate(-50%,140%)}to{transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.download-bar.show{animation:none}}
+.download-bar .db-text{flex:1;min-width:0;font-weight:700;font-size:15.5px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.download-bar .spinner{border-color:rgba(255,255,255,.3);border-top-color:#34d399}
+.cancel-btn{
+  flex:0 0 auto;min-height:52px;padding:0 20px;border:0;border-radius:13px;
+  background:linear-gradient(150deg,#ef4444,#dc2626);color:#fff;
+  font-weight:800;font-size:16.5px;box-shadow:0 8px 20px rgba(220,38,38,.45);
+}
+.cancel-btn:active{transform:scale(.96)}
+.cancel-btn:disabled{opacity:.65;cursor:wait}
+
+/* ---------- Speed test ---------- */
+.speed-tool{margin-top:-68px;position:relative;z-index:2;padding:22px}
+.speed-head{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px}
+.speed-sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.gauge{width:min(330px,84vw);height:auto;display:block}
+.gauge .arc-bg{fill:none;stroke:var(--line);stroke-width:17;stroke-linecap:round}
+.gauge .arc-val{fill:none;stroke:var(--brand);stroke-width:17;stroke-linecap:round;
+  transition:stroke-dashoffset .25s ease,stroke .25s}
+.gauge .arc-val.upload{stroke:var(--accent)}
+@media (prefers-reduced-motion:reduce){.gauge .arc-val{transition:none}}
+.speed-value{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;
+  font-size:clamp(44px,13vw,62px);line-height:1;margin-top:-64px;
+  font-variant-numeric:tabular-nums;
+}
+.speed-unit{color:var(--muted);font-weight:700;font-size:16px;margin-top:2px}
+.speed-phase{margin-top:8px;font-weight:700;color:var(--brand-d);min-height:27px;text-align:center}
+.phase-progress{width:min(420px,100%);height:7px;border-radius:99px;background:var(--brand-soft);
+  overflow:hidden;margin:8px auto 0}
+.phase-progress i{display:block;height:100%;width:0;background:var(--brand);
+  border-radius:99px;transition:width .25s linear}
+.speed-status{margin:13px 0 0;text-align:center;color:var(--muted);font-weight:600;min-height:27px}
+.speed-start{
+  width:100%;min-height:62px;margin-top:16px;border:0;border-radius:15px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));color:#fff;
+  font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 12px 28px rgba(5,150,105,.35);transition:transform .12s,opacity .15s;
+}
+.speed-start svg{width:23px;height:23px;stroke:#fff}
+.speed-start:active{transform:scale(.985)}
+.speed-start.danger{background:linear-gradient(150deg,#ef4444,#dc2626);
+  box-shadow:0 12px 28px rgba(220,38,38,.4)}
+.speed-start:disabled{opacity:.65;cursor:wait}
+.speed-results{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:18px}
+.speed-result{
+  border:2px solid var(--line);background:var(--card2);border-radius:15px;
+  padding:14px 10px;text-align:center;transition:border-color .2s;
+}
+.speed-result.active{border-color:var(--brand)}
+.speed-result .sr-label{color:var(--muted);font-weight:700;font-size:14px}
+.speed-result .sr-value{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;font-size:27px;
+  line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.speed-result .sr-unit{color:var(--muted);font-size:13px;font-weight:600}
+.speed-result .sr-sub{color:var(--muted);font-size:12.5px;min-height:19px}
+.speed-note{margin:16px 0 0;color:var(--muted);font-size:14px;text-align:center;line-height:1.65}
+.speed-server{margin:4px 0 0;color:var(--muted);font-size:14px;text-align:center;font-weight:600}
+.speed-how{padding:20px 22px}
+.speed-how p{margin:0 0 13px;color:var(--muted)}
+.speed-how p:last-child{margin-bottom:0}
+.speed-how b{color:var(--ink)}
+@media (max-width:640px){
+  .speed-tool{padding:18px 16px}
+  .speed-results{gap:8px}
+  .speed-result{padding:12px 6px}
+  .speed-result .sr-value{font-size:22px}
+  .speed-result .sr-label{font-size:13px}
+  .menu-btn{width:48px;height:48px;flex-basis:48px}
+  .brand{gap:11px}
+  .logo{width:52px;height:52px;flex-basis:52px}
+}
 @media (max-width:640px){
   .hero{padding:26px 0 84px}
   .tool{padding:18px 16px}
@@ -337,6 +479,82 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   .options{grid-template-columns:1fr 1fr}
   .opt{padding:13px 12px}
   .opt .opt-label{font-size:16.5px}
+}
+
+/* ---------- Responsive: every device ----------
+   Small phones (320px) to large desktops (1440px+), portrait and
+   landscape: nothing scrolls sideways, nothing overlaps, tap
+   targets stay big. */
+img,video,iframe,svg{max-width:100%}
+.drawer{overflow-y:auto}
+body:has(.download-bar.show) .toast{
+  bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.speed-value{margin-top:max(-72px,-18.4vw)}
+@media (min-width:1280px){
+  .wrap{max-width:1020px}
+  .hero{padding:44px 0 100px}
+  .tool,.speed-tool{padding:26px}
+}
+@media (min-width:641px) and (max-width:1024px){
+  .wrap{padding:0 22px}
+  .steps{gap:11px}
+}
+@media (max-width:560px){
+  /* Install + language share the top row; on the narrowest phones
+     they wrap onto two neat rows instead of squeezing/cutting. */
+  .lang-row{flex-wrap:wrap}
+  .install-btn{flex:1 1 auto;justify-content:center}
+  .lang-toggle{margin-left:auto}
+}
+@media (max-width:480px){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .fallback-actions a,.fallback-actions button{flex:1 1 100%}
+  .update-banner button{width:100%}
+}
+@media (max-width:400px){
+  .wrap{padding:0 12px}
+  .install-btn{font-size:14.5px;padding:8px 12px;gap:6px}
+  .install-btn svg{width:18px;height:18px}
+  .lang-btn{padding:8px 11px;font-size:14.5px;min-height:44px}
+  h1{font-size:25px}
+  .menu-btn{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+  .logo{width:48px;height:48px;flex-basis:48px;border-radius:15px}
+  .brand{gap:10px}
+  .tagline{font-size:15px}
+  .chip{min-height:38px;padding:6px 12px 6px 9px;font-size:14px}
+  .tool,.result,.speed-tool{padding:16px 13px}
+  .input-row{gap:8px}
+  .url-box{padding:0 4px 0 10px}
+  .go-btn{padding:0 12px;font-size:15.5px;min-height:52px}
+  #urlInput{font-size:15px;min-height:50px}
+  .options{gap:8px}
+  .opt{padding:12px 10px;min-height:70px}
+  .opt .opt-label{font-size:15.5px;flex-wrap:wrap}
+  .opt .opt-sub{font-size:12.5px;overflow-wrap:anywhere}
+  .speed-result .sr-value{font-size:20px}
+  .speed-result .sr-label{font-size:12.5px}
+  .download-bar{padding:10px 10px 10px 14px;gap:9px}
+  .download-bar .db-text{font-size:14px}
+  .cancel-btn{min-height:50px;padding:0 15px;font-size:15.5px}
+  .drawer{padding:16px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .menu-item{padding:14px 12px;min-height:70px}
+  .menu-item .mi-title{font-size:17px}
+  section.block>h2{font-size:22px}
+}
+@media (max-width:340px){
+  .url-box svg{display:none}
+  .download-bar .spinner{display:none}
+  .speed-results{gap:6px}
+  .speed-result{padding:10px 4px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{padding:16px 0 78px}
+  .lang-row{margin-bottom:12px}
+  .tagline{margin-top:9px}
+  .chips{margin-top:12px}
+  .tool,.speed-tool{margin-top:-58px}
+  .gauge{width:min(290px,84vw)}
 }
 </style>
 </head>
@@ -359,18 +577,22 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
       </div>
     </div>
     <div class="brand">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="menuDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+      </button>
       <div class="logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
       </div>
-      <h1 data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</h1>
+      <h1 id="heroTitle" data-i18n="h1">সোশ্যাল মিডিয়া ডাউনলোডার</h1>
     </div>
-    <p class="tagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
+    <p class="tagline" id="heroTagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v8 · সব কোয়ালিটি ডাউনলোড</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v9 · ডাউনলোড + স্পিড টেস্ট</span></div>
   </div>
 </header>
 
 <main class="wrap">
+ <div id="viewDownload">
   <div class="card tool">
     <label for="urlInput"><span class="step-no" data-num="1">১</span> <span data-i18n="step1Label">ভিডিও বা পোস্টের লিংক পেস্ট করুন</span></label>
     <div class="input-row">
@@ -422,7 +644,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     <div class="steps">
       <div class="card step"><div class="num" data-num="1">১</div><h3 data-i18n="s1h">লিংক কপি করুন</h3><p data-i18n-html="s1p">YouTube, Facebook, TikTok, X বা Instagram অ্যাপে পোস্টের <b>Share → Copy link</b> চাপুন।</p></div>
       <div class="card step"><div class="num" data-num="2">২</div><h3 data-i18n="s2h">এখানে পেস্ট করুন</h3><p data-i18n-html="s2p">উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।</p></div>
-      <div class="card step"><div class="num" data-num="3">৩</div><h3 data-i18n="s3h">কোয়ালিটি বেছে নামান</h3><p data-i18n="s3p">1080p, 720p, 360p, অডিও বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।</p></div>
+      <div class="card step"><div class="num" data-num="3">৩</div><h3 data-i18n="s3h">কোয়ালিটি বেছে নামান</h3><p data-i18n="s3p">1080p, 720p, 360p, অডিও বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।</p></div>
     </div>
   </section>
 
@@ -445,11 +667,100 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
       <p data-i18n-html="faq5a">না, এই পেজে কোনো হিসাব বা সংরক্ষণ নেই। “সাম্প্রতিক ডাউনলোড” তালিকাটা শুধু এই সেশনের মেমোরিতে থাকে — পেজ বন্ধ বা রিলোড করলেই মুছে যায়, কোথাও সেভ হয় না। লিংকটা শুধু ভিডিওটা খুঁজে আনার জন্য পাবলিক ডাউনলোড সার্ভিসে পাঠানো হয়, তারপর সরাসরি আপনার ফোনেই ফাইল নামে।</p></details>
   </section>
 
+ </div><!-- /viewDownload -->
+
+ <div id="viewSpeed" class="view-hidden">
+  <div class="card speed-tool">
+    <div class="speed-head"><span class="step-no" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span> <span data-i18n="speedTitle">ইন্টারনেট স্পিড টেস্ট</span></div>
+    <p class="speed-sub" data-i18n="speedSub">ডাউনলোড গতি, আপলোড গতি আর পিং — টেস্ট চলার সময়ই লাইভ দেখা যাবে।</p>
+    <div class="gauge-wrap">
+      <svg class="gauge" viewBox="0 0 260 150" aria-hidden="true">
+        <path class="arc-bg" d="M20 140 A110 110 0 0 1 240 140"></path>
+        <path class="arc-val" id="gaugeArc" d="M20 140 A110 110 0 0 1 240 140"
+              stroke-dasharray="345.6" stroke-dashoffset="345.6"></path>
+      </svg>
+      <div class="speed-value" id="speedValue">0</div>
+      <div class="speed-unit">Mbps</div>
+      <div class="speed-phase" id="speedPhase"></div>
+      <div class="phase-progress" aria-hidden="true"><i id="phaseProgressFill"></i></div>
+    </div>
+    <p class="speed-status" id="speedStatus" aria-live="polite"></p>
+    <div class="error" id="speedError" role="alert"></div>
+    <button type="button" class="speed-start" id="speedStartBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      <span id="speedStartLabel">স্পিড টেস্ট শুরু করুন</span>
+    </button>
+    <div class="speed-results">
+      <div class="speed-result" id="cardDownload">
+        <div class="sr-label" data-i18n="labelDownload">ডাউনলোড</div>
+        <div class="sr-value" id="resDownload">—</div>
+        <div class="sr-unit">Mbps</div>
+        <div class="sr-sub"></div>
+      </div>
+      <div class="speed-result" id="cardUpload">
+        <div class="sr-label" data-i18n="labelUpload">আপলোড</div>
+        <div class="sr-value" id="resUpload">—</div>
+        <div class="sr-unit">Mbps</div>
+        <div class="sr-sub"></div>
+      </div>
+      <div class="speed-result" id="cardPing">
+        <div class="sr-label" data-i18n="labelPing">পিং</div>
+        <div class="sr-value" id="resPing">—</div>
+        <div class="sr-unit">ms</div>
+        <div class="sr-sub" id="resJitter"></div>
+      </div>
+    </div>
+    <p class="speed-note" data-i18n="speedNote">এই টেস্টে Cloudflare-এর স্পিড সার্ভারের (speed.cloudflare.com) সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্ট চলার সময় কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।</p>
+    <p class="speed-server" id="speedServerLine"></p>
+  </div>
+
+  <section class="block">
+    <h2 data-i18n="speedHowTitle">কোনটার মানে কী</h2>
+    <div class="card speed-how">
+      <p data-i18n-html="speedHowDownload"><b>ডাউনলোড গতি</b> — ভিডিও দেখা, ফাইল নামানো কত ফাস্ট হবে। বেশি Mbps মানে তাড়াতাড়ি ডাউনলোড।</p>
+      <p data-i18n-html="speedHowUpload"><b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।</p>
+      <p data-i18n-html="speedHowPing"><b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।</p>
+    </div>
+  </section>
+ </div><!-- /viewSpeed -->
+
   <footer data-i18n-html="footer">
     শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।<br>
     এই পেজটি YouTube, Facebook, TikTok, X বা Instagram-এর সঙ্গে যুক্ত নয়।
   </footer>
 </main>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<nav class="drawer" id="menuDrawer" aria-label="মেনু">
+  <div class="drawer-head">
+    <h2 data-i18n="menuTitle">মেনু</h2>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="মেনু বন্ধ করুন">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <button type="button" class="menu-item active" id="menuDownload" aria-current="page">
+    <span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></span>
+    <span class="mi-text">
+      <span class="mi-title" data-i18n="catDownload">ডাউনলোড সিস্টেম</span>
+      <span class="mi-sub" data-i18n="catDownloadSub">ভিডিও, রিল, ফটো, অডিও ডাউনলোড</span>
+    </span>
+    <span class="mi-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="menu-item speed" id="menuSpeed">
+    <span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+    <span class="mi-text">
+      <span class="mi-title" data-i18n="catSpeed">স্পিড টেস্ট</span>
+      <span class="mi-sub" data-i18n="catSpeedSub">ডাউনলোড · আপলোড · পিং, লাইভ</span>
+    </span>
+    <span class="mi-check" aria-hidden="true">✓</span>
+  </button>
+</nav>
+
+<div class="download-bar" id="downloadBar" role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  <span class="db-text" id="downloadBarText">ডাউনলোড চলছে…</span>
+  <button type="button" class="cancel-btn" id="downloadCancelBtn">✕ বাতিল করুন</button>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-back" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
@@ -462,7 +773,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 
 <script>
 "use strict";
-var APP_VERSION = 8;
+var APP_VERSION = 9;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -472,7 +783,7 @@ var currentHintKey = null;
 var STR = {
 bn:{
   docTitle:"সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও",
-  metaDesc:"YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন — ফ্রি, লগইন ছাড়াই।",
+  metaDesc:"YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, আর লাইভ ইন্টারনেট স্পিড টেস্ট করুন — ফ্রি, লগইন ছাড়াই।",
   h1:"সোশ্যাল মিডিয়া ডাউনলোডার",
   tagline:"যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।",
   chipsLabel:"সমর্থিত প্ল্যাটফর্ম",
@@ -495,7 +806,7 @@ bn:{
   s2h:"এখানে পেস্ট করুন",
   s2p:"উপরের বাক্সে লিংকটা পেস্ট করে <b>“ভিডিও খুঁজুন”</b> বাটনে চাপুন। প্রিভিউ চলে আসবে।",
   s3h:"কোয়ালিটি বেছে নামান",
-  s3p:"1080p, 720p, 360p, অডিও বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  s3p:"1080p, 720p, 360p, অডিও বা ফটো — যেটা চান সেটাতে চাপ দিন, কতটুকু নামল তা বাটনেই দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
   platformsTitle:"কোন প্ল্যাটফর্ম থেকে কী নামানো যায়",
   faqTitle:"সাধারণ প্রশ্ন",
   faq1q:"প্রাইভেট পোস্ট কি নামানো যাবে?",
@@ -537,8 +848,8 @@ bn:{
   durationLabel:"দৈর্ঘ্য",
   viewsLabel:"{n} বার দেখা হয়েছে",
   readyTitle:"ডাউনলোডের জন্য প্রস্তুত",
-  resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
-  ytNote:"সব কোয়ালিটিই শব্দসহ নামবে — 240p, 360p, 480p, 720p, 1080p। বাটনে চাপ দিলেই ডাউনলোড শুরু হবে, কতটুকু এসেছে আর গতি কত তা বাটনের নিচে দেখা যাবে। বড় কোয়ালিটির ফাইল বড়, তাই সময়ও বেশি লাগবে (সাইজটা বাটনেই লেখা আছে) — শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না। নেট মাঝপথে কেটে গেলে আবার চাপ দিলে যেখানে থেমেছিল সেখান থেকেই শুরু হবে, গোড়া থেকে নয়।",
+  resultNote:"ডাউনলোড বাটনে চাপ দিলে ফাইলটা এই পেজেই নামতে থাকবে — কতটুকু এসেছে তা বাটনের নিচে দেখা যাবে। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন। শেষ না হওয়া পর্যন্ত পেজটা বন্ধ করবেন না।",
+  ytNote:"সব কোয়ালিটিই শব্দসহ নামবে — 240p, 360p, 480p, 720p, 1080p। বাটনে চাপ দিলেই ডাউনলোড শুরু হবে, কতটুকু এসেছে আর গতি কত তা বাটনের নিচে দেখা যাবে। বড় কোয়ালিটির ফাইল বড়, তাই সময়ও বেশি লাগবে (সাইজটা বাটনেই লেখা আছে) — শেষ না হওয়া পর্যন্ত এই পেজটা খোলা রাখুন, অন্য অ্যাপে যাবেন না। নেট মাঝপথে কেটে গেলে আবার চাপ দিলে যেখানে থেমেছিল সেখান থেকেই শুরু হবে, গোড়া থেকে নয়। থামাতে চাইলে নিচের লাল “বাতিল করুন” বাটনে চাপ দিন — ডাউনলোড সঙ্গে সঙ্গে বন্ধ হয়ে যাবে।",
   bestQualityMp4:"সেরা কোয়ালিটি · MP4",
   mp4Video:"MP4 ভিডিও",
   mp4Small:"MP4 ভিডিও · ছোট ফাইল",
@@ -595,7 +906,7 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-  versionBadge:"সংস্করণ v8 · সব কোয়ালিটি ডাউনলোড",
+  versionBadge:"সংস্করণ v9 · ডাউনলোড + স্পিড টেস্ট",
   updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
   updateBtn:"এখনই আপডেট করুন",
   retryBtn:"আবার চেষ্টা করুন",
@@ -603,11 +914,52 @@ bn:{
   ytFailText:"নেট বা সার্ভারের কারণে মাঝপথে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে যেখানে থেমেছিল সেখান থেকেই ডাউনলোড আবার শুরু হবে — গোড়া থেকে নয়। নেট ধীর হলে <b>360p</b> বেছে নিন — ওটা সবচেয়ে তাড়াতাড়ি নামে।",
   ytOpenSilent:"শব্দ ছাড়া ফাইল খুলুন",
   ytAudioFailText:"নেট বা সার্ভারের কারণে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে নতুন করে অডিও ডাউনলোড শুরু হবে।",
-  sizeUnknown:"শব্দসহ MP4"
+  sizeUnknown:"শব্দসহ MP4",
+  menuOpenLabel:"মেনু খুলুন",
+  menuCloseLabel:"মেনু বন্ধ করুন",
+  menuTitle:"মেনু",
+  catDownload:"ডাউনলোড সিস্টেম",
+  catDownloadSub:"ভিডিও, রিল, ফটো, অডিও ডাউনলোড",
+  catSpeed:"স্পিড টেস্ট",
+  catSpeedSub:"ডাউনলোড · আপলোড · পিং, লাইভ",
+  cancelBtn:"✕ বাতিল করুন",
+  cancellingBtn:"বাতিল হচ্ছে…",
+  downloadRunning:"ডাউনলোড চলছে · {label}",
+  downloadRunningPlain:"ডাউনলোড চলছে…",
+  downloadCancelledToast:"ডাউনলোড বাতিল করা হয়েছে — আবার শুরু করতে কোয়ালিটিতে চাপ দিন",
+  speedH1:"ইন্টারনেট স্পিড টেস্ট",
+  speedTagline:"আপনার নেটের আসল গতি মাপুন — ডাউনলোড, আপলোড আর পিং, টেস্ট চলার সময়ই লাইভ দেখা যাবে।",
+  speedTitle:"ইন্টারনেট স্পিড টেস্ট",
+  speedSub:"ডাউনলোড গতি, আপলোড গতি আর পিং — টেস্ট চলার সময়ই লাইভ দেখা যাবে।",
+  speedStart:"স্পিড টেস্ট শুরু করুন",
+  speedAgain:"আবার টেস্ট করুন",
+  phaseReady:"শুরু করতে নিচের বাটনে চাপ দিন",
+  phasePing:"পিং মাপা হচ্ছে…",
+  phaseDownload:"ডাউনলোড গতি মাপা হচ্ছে…",
+  phaseUpload:"আপলোড গতি মাপা হচ্ছে…",
+  phaseDone:"টেস্ট শেষ",
+  phaseCancelled:"টেস্ট বাতিল করা হয়েছে",
+  speedStatusReady:"টেস্টে প্রায় ১৫ সেকেন্ড লাগবে। ভালো ফল পেতে টেস্টের সময় অন্য ডাউনলোড বন্ধ রাখুন।",
+  speedStatusRunning:"লাইভ গতি দেখুন — থামাতে চাইলে লাল বাতিল বাটনে চাপ দিন।",
+  speedSummary:"হয়ে গেছে ✓ ডাউনলোড {d} Mbps · আপলোড {u} Mbps · পিং {p} ms",
+  speedCancelledStatus:"স্পিড টেস্ট বাতিল করা হয়েছে। আবার শুরু করতে বাটনে চাপ দিন।",
+  labelDownload:"ডাউনলোড",
+  labelUpload:"আপলোড",
+  labelPing:"পিং",
+  jitterLabel:"জিটার {n} ms",
+  speedNote:"এই টেস্টে Cloudflare-এর স্পিড সার্ভারের (speed.cloudflare.com) সঙ্গে সংযোগ করে গতি মাপা হয়। টেস্ট চলার সময় কিছু MB ডেটা খরচ হতে পারে — মোবাইল ডেটায় থাকলে খেয়াল রাখুন।",
+  speedServer:"সার্ভার: {name}",
+  speedError:"স্পিড টেস্টের সার্ভারে সংযোগ করা যায়নি। নেট চালু আছে কিনা দেখে আবার চেষ্টা করুন।",
+  speedErrorDownload:"ডাউনলোড গতি মাপা যায়নি — নেট খুব ধীর বা মাঝপথে কেটে গেছে। আবার চেষ্টা করুন।",
+  speedErrorUpload:"আপলোড গতি মাপা যায়নি — নেট খুব ধীর বা মাঝপথে কেটে গেছে। ডাউনলোডের ফলটা উপরে আছে, চাইলে আবার টেস্ট করুন।",
+  speedHowTitle:"কোনটার মানে কী",
+  speedHowDownload:"<b>ডাউনলোড গতি</b> — ভিডিও দেখা, ফাইল নামানো কত ফাস্ট হবে। বেশি Mbps মানে তাড়াতাড়ি ডাউনলোড।",
+  speedHowUpload:"<b>আপলোড গতি</b> — ছবি/ভিডিও পোস্ট করা, ফাইল পাঠানো কত ফাস্ট হবে।",
+  speedHowPing:"<b>পিং</b> — সার্ভার কত তাড়াতাড়ি সাড়া দেয়। কম ms ভালো; গেম আর ভিডিও কলে পিং কম থাকা জরুরি।"
 },
 en:{
   docTitle:"Social Media Downloader — Video, Reels, Photos, Audio",
-  metaDesc:"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose — free, no login needed.",
+  metaDesc:"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose, and run a live internet speed test — free, no login needed.",
   h1:"Social Media Downloader",
   tagline:"Paste the link of any public post — download the video, reel, photo or audio directly, in the quality you choose. Free, no login needed.",
   chipsLabel:"Supported platforms",
@@ -630,7 +982,7 @@ en:{
   s2h:"Paste it here",
   s2p:"Paste the link in the box above and tap the <b>“Find video”</b> button. The preview will appear.",
   s3h:"Pick a quality and download",
-  s3p:"1080p, 720p, 360p, audio or photo — tap the one you want and the button itself shows how much has downloaded. Do not close this page until it finishes.",
+  s3p:"1080p, 720p, 360p, audio or photo — tap the one you want and the button itself shows how much has downloaded. To stop, tap the red Cancel button at the bottom. Do not close this page until it finishes.",
   platformsTitle:"What you can download from each platform",
   faqTitle:"Common questions",
   faq1q:"Can I download a private post?",
@@ -672,8 +1024,8 @@ en:{
   durationLabel:"Length",
   viewsLabel:"{n} views",
   readyTitle:"Ready to download",
-  resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. Do not close the page until it finishes.",
-  ytNote:"Every quality downloads with sound — 240p, 360p, 480p, 720p and 1080p. Tap a button and the download starts right away; the button shows how much has arrived and the speed. Higher qualities are bigger files, so they take longer (the size is written on each button) — keep this page open and do not switch to another app until it finishes. If the network drops midway, tap again and it resumes from where it stopped, not from the beginning.",
+  resultNote:"Tap a download button and the file will download right in this page — the button shows how much has arrived. To stop, tap the red Cancel button at the bottom. Do not close the page until it finishes.",
+  ytNote:"Every quality downloads with sound — 240p, 360p, 480p, 720p and 1080p. Tap a button and the download starts right away; the button shows how much has arrived and the speed. Higher qualities are bigger files, so they take longer (the size is written on each button) — keep this page open and do not switch to another app until it finishes. If the network drops midway, tap again and it resumes from where it stopped, not from the beginning. To stop, tap the red Cancel button at the bottom — the download stops right away.",
   bestQualityMp4:"Best quality · MP4",
   mp4Video:"MP4 video",
   mp4Small:"MP4 video · small file",
@@ -730,7 +1082,7 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-  versionBadge:"Version v8 · Every quality downloads",
+  versionBadge:"Version v9 · Download + speed test",
   updateText:"A new version is available — update now so everything works properly.",
   updateBtn:"Update now",
   retryBtn:"Try again",
@@ -738,7 +1090,48 @@ en:{
   ytFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> and the download resumes from where it stopped — not from the beginning. On a slow network pick <b>360p</b> — it downloads fastest.",
   ytOpenSilent:"Open file without sound",
   ytAudioFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> to restart the audio download.",
-  sizeUnknown:"MP4 with sound"
+  sizeUnknown:"MP4 with sound",
+  menuOpenLabel:"Open menu",
+  menuCloseLabel:"Close menu",
+  menuTitle:"Menu",
+  catDownload:"Download system",
+  catDownloadSub:"Download video, reels, photos, audio",
+  catSpeed:"Speed test",
+  catSpeedSub:"Download · upload · ping, live",
+  cancelBtn:"✕ Cancel",
+  cancellingBtn:"Cancelling…",
+  downloadRunning:"Downloading · {label}",
+  downloadRunningPlain:"Downloading…",
+  downloadCancelledToast:"Download cancelled — tap a quality to start again",
+  speedH1:"Internet Speed Test",
+  speedTagline:"Measure your real network speed — download, upload and ping, shown live while the test runs.",
+  speedTitle:"Internet Speed Test",
+  speedSub:"Download speed, upload speed and ping — shown live while the test runs.",
+  speedStart:"Start speed test",
+  speedAgain:"Test again",
+  phaseReady:"Tap the button below to start",
+  phasePing:"Measuring ping…",
+  phaseDownload:"Measuring download speed…",
+  phaseUpload:"Measuring upload speed…",
+  phaseDone:"Test finished",
+  phaseCancelled:"Test cancelled",
+  speedStatusReady:"The test takes about 15 seconds. For the best result, pause other downloads while it runs.",
+  speedStatusRunning:"Watch the live speed — tap the red Cancel button to stop.",
+  speedSummary:"Done ✓ Download {d} Mbps · Upload {u} Mbps · Ping {p} ms",
+  speedCancelledStatus:"Speed test cancelled. Tap the button to start again.",
+  labelDownload:"Download",
+  labelUpload:"Upload",
+  labelPing:"Ping",
+  jitterLabel:"Jitter {n} ms",
+  speedNote:"This test connects to Cloudflare's speed server (speed.cloudflare.com) to measure your speed. It can use some MB of data while running — keep that in mind on mobile data.",
+  speedServer:"Server: {name}",
+  speedError:"Could not connect to the speed test server. Check your connection and try again.",
+  speedErrorDownload:"Download speed could not be measured — the network is very slow or dropped midway. Try again.",
+  speedErrorUpload:"Upload speed could not be measured — the network is very slow or dropped midway. Your download result is above; test again if you like.",
+  speedHowTitle:"What each one means",
+  speedHowDownload:"<b>Download speed</b> — how fast videos play and files download. More Mbps means faster downloads.",
+  speedHowUpload:"<b>Upload speed</b> — how fast you can post photos/videos and send files.",
+  speedHowPing:"<b>Ping</b> — how quickly the server responds. Lower ms is better; low ping matters for games and video calls."
 }};
 function t(key, vars){
   var str = (STR[LANG] && STR[LANG][key]) || STR.bn[key] || key;
@@ -863,7 +1256,12 @@ function toast(msg, ms){
 function fetchTimeout(url, opts, ms){
   opts = opts || {};
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  if(ctrl) opts.signal = ctrl.signal;
+  if(ctrl){
+    opts.signal = ctrl.signal;
+    /* A request made for the running download (fresh-link fetches
+       included) must die the moment Cancel is tapped. */
+    registerDownloadController(ctrl);
+  }
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms || 20000) : null;
   return fetch(url, opts).then(function(r){
     if(timer) clearTimeout(timer); return r;
@@ -979,6 +1377,55 @@ function cobaltErrorText(err){
 var MAX_BLOB_BYTES = 200 * 1024 * 1024;
 var downloading = false;
 
+/* ---------------- Download cancel ----------------
+   One download runs at a time. Its token collects every
+   AbortController the download opens (fresh-link requests, the
+   file fetch, YouTube's parallel ranged chunks), so the red
+   Cancel button in the bottom bar can stop all of them at once.
+   After the workers settle, attemptDownload runs the download's
+   onCancel cleanup (YouTube: delete the temp OPFS files) and
+   puts every button back to normal, ready to start again. */
+var currentDownload = null;
+function cancelledError(){
+  var e = new Error("cancelled"); e.code = "cancelled"; return e;
+}
+function isDownloadCancelled(){
+  return !!(currentDownload && currentDownload.cancelled);
+}
+function registerDownloadController(ctrl){
+  if(!currentDownload || !ctrl) return;
+  currentDownload.controllers.push(ctrl);
+  if(currentDownload.cancelled){
+    try{ ctrl.abort(); }catch(e){}
+  }
+}
+function downloadBarText(token){
+  return token && token.label
+    ? t("downloadRunning", {label:token.label})
+    : t("downloadRunningPlain");
+}
+function showDownloadBar(token){
+  $("downloadBarText").textContent = downloadBarText(token);
+  var btn = $("downloadCancelBtn");
+  btn.disabled = false;
+  btn.textContent = t("cancelBtn");
+  $("downloadBar").classList.add("show");
+}
+function hideDownloadBar(){
+  $("downloadBar").classList.remove("show");
+}
+$("downloadCancelBtn").addEventListener("click", function(){
+  var token = currentDownload;
+  if(!token || token.cancelled || token.finished) return;
+  token.cancelled = true;
+  var btn = $("downloadCancelBtn");
+  btn.disabled = true;
+  btn.textContent = t("cancellingBtn");
+  token.controllers.slice().forEach(function(ctrl){
+    try{ ctrl.abort(); }catch(e){}
+  });
+});
+
 function safeFilename(name, fallback, ext){
   name = cleanName(name, "");
   if(!name) name = cleanName(fallback, "download");
@@ -1079,7 +1526,10 @@ function clearBtnProgress(btn, oldSub){
    at all counts as a failure so the retry/fallback can take over. */
 function fetchFileBlob(url, btn){
   var target = url.replace(/^http:\/\//i, "https://");
-  return fetch(target, {credentials:"omit"}).then(function(resp){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  if(ctrl) registerDownloadController(ctrl);
+  return fetch(target, {credentials:"omit",
+    signal: ctrl ? ctrl.signal : undefined}).then(function(resp){
     if(!resp.ok) throw new Error("http " + resp.status);
     var type = (resp.headers.get("content-type") || "").split(";")[0].trim();
     var total = Number(resp.headers.get("content-length")) || 0;
@@ -1136,14 +1586,25 @@ function fetchFileBlob(url, btn){
 }
 
 /* getFile(attempt) must resolve to {url, filename} with a link that
-   was fetched fresh for this tap — never a search-time link. */
-function attemptDownload(getFile, btn, maxAttempts){
+   was fetched fresh for this tap — never a search-time link.
+   opts.onCancel runs after a user cancel settles (temp-file
+   cleanup); opts.label names the download in the cancel bar. */
+function attemptDownload(getFile, btn, maxAttempts, opts){
   if(downloading){
     toast(t("downloadingWait"));
     return Promise.resolve();
   }
   downloading = true;
   hideFallback();
+  var labelEl = btn ? btn.querySelector(".opt-label") : null;
+  var token = {
+    cancelled:false, finished:false, controllers:[],
+    label:(opts && opts.label) ||
+          (labelEl ? labelEl.textContent.trim() : ""),
+    onCancel:(opts && opts.onCancel) || null
+  };
+  currentDownload = token;
+  showDownloadBar(token);
   var sub = btn ? btn.querySelector(".opt-sub") : null;
   var oldSub = sub ? sub.textContent : null;
   var allBtns = Array.prototype.slice.call(document.querySelectorAll("#options .opt"));
@@ -1151,17 +1612,21 @@ function attemptDownload(getFile, btn, maxAttempts){
   var lastFile = null, lastErr = null;
 
   function tryOnce(attempt){
+    if(token.cancelled) throw cancelledError();
     setBtnProgress(btn, attempt === 0 ? t("freshLink") : t("retryFreshLink"), null);
     return getFile(attempt).then(function(file){
+      if(token.cancelled) throw cancelledError();
       if(!file || (!file.url && !file.blob)) throw new Error("no-file");
       file.filename = safeFilename(file.filename, "download", file.ext || "");
       if(file.url) lastFile = file;
       var blobP = file.blob ? Promise.resolve(file.blob)
                             : fetchFileBlob(file.url, btn);
       return blobP.then(function(blob){
+        if(token.cancelled) throw cancelledError();
         if(!blob || blob.size === 0) throw new Error("empty-file");
         setBtnProgress(btn, t("saving"), 100);
         saveBlob(blob, file.filename);
+        token.finished = true;
         toast(t("doneToast"));
         return true;
       });
@@ -1173,25 +1638,44 @@ function attemptDownload(getFile, btn, maxAttempts){
     return tryOnce(attempt).catch(function(err){
       lastErr = err;
       if(err && err.file) lastFile = err.file;
+      if(token.cancelled) throw cancelledError();
       if(attempt + 1 < attempts && !(err && err.code === "too-large"))
         return run(attempt + 1);
       throw err;
     });
   }
-  return run(0).catch(function(err){
+  return run(0).then(function(){}, function(err){
     lastErr = err;
     if(err && err.file) lastFile = err.file;
-    if(lastFile){
+    if(token.cancelled){
+      /* A cancel is not a failure: no retry, no fallback box. */
+      toast(t("downloadCancelledToast"), 5000);
+    } else if(lastFile){
       showFallback(lastFile);
       toast(err && err.code === "too-large" ? t("tooBigQuality") : t("fallbackToast"), 7000);
     } else {
       toast(cobaltErrorText(lastErr), 6000);
     }
   }).then(function(){
-    downloading = false;
-    allBtns.forEach(function(b){ b.disabled = false; });
-    clearBtnProgress(btn, oldSub);
-    refreshOptionLabels();
+    var cleanup = Promise.resolve();
+    if(token.cancelled && token.onCancel){
+      /* Delete temp data before the buttons come back, so a fresh
+         start never trips over the cancelled download's files.
+         Bounded, so a stuck storage close cannot wedge the UI. */
+      cleanup = Promise.race([
+        Promise.resolve().then(function(){ return token.onCancel(); })
+          .catch(function(){}),
+        sleepMs(4000)
+      ]);
+    }
+    return cleanup.then(function(){
+      downloading = false;
+      if(currentDownload === token) currentDownload = null;
+      hideDownloadBar();
+      allBtns.forEach(function(b){ b.disabled = false; });
+      clearBtnProgress(btn, oldSub);
+      refreshOptionLabels();
+    });
   });
 }
 
@@ -1363,6 +1847,13 @@ function ytState(id, itag, size){
 function sleepMs(ms){
   return new Promise(function(r){ setTimeout(r, ms); });
 }
+/* Retry wait that wakes the moment Cancel is tapped, so the
+   cancel bar never lingers for seconds after the tap. */
+async function sleepUnlessCancelled(ms){
+  var end = Date.now() + ms;
+  while(Date.now() < end && !isDownloadCancelled())
+    await sleepMs(Math.min(100, end - Date.now()));
+}
 /* Where the downloaded bytes live while downloading. Preferred:
    a temporary file in the browser's private storage (OPFS), so a
    100 MB+ video never sits in the phone's RAM — that is what
@@ -1400,10 +1891,11 @@ function cleanupState(state){
     var close = storage.writable
       ? storage.writable.close().catch(function(){})
       : Promise.resolve();
-    close.then(function(){
+    return close.then(function(){
       return storage.root.removeEntry(storage.name);
     }).catch(function(){});
   }
+  return Promise.resolve();
 }
 function scheduleStateCleanup(state, delayMs){
   if(state.cleanupTimer) clearTimeout(state.cleanupTimer);
@@ -1437,7 +1929,9 @@ function probeStream(state, url){
   state.probe = (async function(){
     var failures = 0;
     while(true){
+      if(isDownloadCancelled()) throw cancelledError();
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      if(ctrl) registerDownloadController(ctrl);
       var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 45000) : null;
       try{
         var resp = await fetch(url, {credentials:"omit",
@@ -1455,10 +1949,11 @@ function probeStream(state, url){
         return;
       }catch(err){
         if(timer) clearTimeout(timer);
+        if(isDownloadCancelled()) throw cancelledError();
         failures++;
         if(err && err.status === 400) throw err;
         if(failures >= 5) throw err;
-        await sleepMs(Math.min(1000 * failures, 4000));
+        await sleepUnlessCancelled(Math.min(1000 * failures, 4000));
       }
     }
   })();
@@ -1504,6 +1999,7 @@ async function fetchChunk(state, url, chunk, onProgress, isStopped){
   while(chunk.received < chunkLen){
     if(isStopped()) throw new Error("stopped");
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    if(ctrl) registerDownloadController(ctrl);
     var stallTimer = null;
     function armStall(){
       if(!ctrl) return;
@@ -1584,6 +2080,7 @@ async function fetchChunk(state, url, chunk, onProgress, isStopped){
         throw new Error("incomplete-chunk");
     }catch(err){
       if(stallTimer) clearTimeout(stallTimer);
+      if(isDownloadCancelled()) throw cancelledError();
       if(err && err.status === 400) throw err;
       if(isStopped()) throw err;
       /* Progress was made: this is a flaky network, not a dead
@@ -1591,7 +2088,7 @@ async function fetchChunk(state, url, chunk, onProgress, isStopped){
       if(chunk.received > receivedAtStart) failures = 0;
       else failures++;
       if(failures >= 12) throw err;
-      await sleepMs(Math.min(800 * Math.max(1, failures), 5000));
+      await sleepUnlessCancelled(Math.min(800 * Math.max(1, failures), 5000));
     }
   }
 }
@@ -1634,14 +2131,15 @@ async function downloadStream(state, url, mime, onProgress, workers){
     return c.received < c.end - c.start;
   });
   var next = 0, firstErr = null;
-  function isStopped(){ return !!firstErr; }
+  function isStopped(){ return !!firstErr || isDownloadCancelled(); }
   async function worker(){
     while(next < queue.length && !firstErr){
       var chunk = queue[next++];
       try{
         await fetchChunk(state, url, chunk, onProgress, isStopped);
       }catch(err){
-        if(!firstErr && !(err && err.message === "stopped"))
+        if(isDownloadCancelled()) firstErr = cancelledError();
+        else if(!firstErr && !(err && err.message === "stopped"))
           firstErr = err;
       }
     }
@@ -1735,6 +2233,7 @@ async function parseFmp4(blob){
   var timescale = getU32(moovBytes, mdhd.off + (mdhdVersion === 1 ? 28 : 20));
   if(!timescale) throw new Error("mux-unsupported");
   for(var i = 0; i < top.length; i++){
+    if(isDownloadCancelled()) throw cancelledError();
     if(top[i].type !== "moof") continue;
     var moof = top[i], mdat = top[i + 1];
     if(!mdat || mdat.type !== "mdat") throw new Error("mux-unsupported");
@@ -1899,7 +2398,10 @@ function ytDownload(btn, id, quality, itag, videoSize, audioSize, title, state){
       err.file = failFile();
       throw err;
     });
-  }, btn, 3).then(function(){
+  }, btn, 3, {onCancel:function(){
+    /* Cancel means start clean next time: drop both temp files. */
+    return Promise.all([cleanupState(state.v), cleanupState(state.a)]);
+  }}).then(function(){
     releaseWake();
     if(state.v.done){
       var wait = Math.min(900000, Math.max(180000,
@@ -1944,7 +2446,9 @@ function ytAudioDownload(btn, id, audioSize, title, state){
         err.file = failFile();
         throw err;
       });
-  }, btn, 3).then(function(){ releaseWake(); },
+  }, btn, 3, {onCancel:function(){
+    return cleanupState(state.a);
+  }}).then(function(){ releaseWake(); },
                   function(){ releaseWake(); });
 }
 
@@ -2419,6 +2923,401 @@ function renderCobaltResult(url, platform, data, meta){
   return title;
 }
 
+/* ---------------- Menu (☰) + two categories ----------------
+   The drawer holds exactly two categories: the download system
+   (the original screen) and the speed test. Switching only
+   shows/hides screens — a running download or speed test keeps
+   going in the background, and the download cancel bar stays
+   visible on either screen. */
+var currentView = "download";
+function openMenu(){
+  $("menuDrawer").classList.add("show");
+  $("drawerOverlay").classList.add("show");
+  $("menuBtn").setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  $("drawerClose").focus();
+}
+function closeMenu(){
+  if(!$("menuDrawer").classList.contains("show")) return;
+  $("menuDrawer").classList.remove("show");
+  $("drawerOverlay").classList.remove("show");
+  $("menuBtn").setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+  $("menuBtn").focus();
+}
+function updateHeroForView(){
+  var speed = currentView === "speed";
+  $("heroTitle").textContent = t(speed ? "speedH1" : "h1");
+  $("heroTagline").textContent = t(speed ? "speedTagline" : "tagline");
+  $("chips").style.display = speed ? "none" : "";
+}
+function switchView(view){
+  currentView = view === "speed" ? "speed" : "download";
+  $("viewDownload").classList.toggle("view-hidden", currentView !== "download");
+  $("viewSpeed").classList.toggle("view-hidden", currentView !== "speed");
+  var dl = $("menuDownload"), sp = $("menuSpeed");
+  dl.classList.toggle("active", currentView === "download");
+  sp.classList.toggle("active", currentView === "speed");
+  if(currentView === "download"){
+    dl.setAttribute("aria-current", "page"); sp.removeAttribute("aria-current");
+  } else {
+    sp.setAttribute("aria-current", "page"); dl.removeAttribute("aria-current");
+  }
+  updateHeroForView();
+  closeMenu();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("menuBtn").addEventListener("click", openMenu);
+$("drawerClose").addEventListener("click", closeMenu);
+$("drawerOverlay").addEventListener("click", closeMenu);
+$("menuDownload").addEventListener("click", function(){ switchView("download"); });
+$("menuSpeed").addEventListener("click", function(){ switchView("speed"); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeMenu();
+});
+
+/* ---------------- Real-time speed test ----------------
+   Measured against Cloudflare's public speed server
+   (speed.cloudflare.com, CORS "*"), named in the UI note:
+   - Ping: repeated tiny __down requests, median round-trip.
+   - Download: 4 parallel __down streams, bytes counted as they
+     arrive, live Mbps from a rolling window.
+   - Upload: 3 parallel __up POSTs via XMLHttpRequest, whose
+     upload progress events report bytes actually sent, so the
+     upload number is live too (fetch cannot report that).
+   Each phase runs ~7 seconds; the first second (connection
+   ramp-up) is excluded from the final figure. The Start button
+   becomes the Cancel button while a test runs. */
+var SPEED_HOST = "https://speed.cloudflare.com";
+var SPEED_PHASE_MS = 7000;
+var speedState = {
+  running:false, phase:"ready", /* ready|ping|download|upload|done|cancelled */
+  download:null, upload:null, ping:null, jitter:null,
+  server:"", errorKey:"", token:null, gaugeMbps:0
+};
+function fmtMbps(v){
+  if(v == null || !isFinite(v)) return "—";
+  if(v >= 100) return String(Math.round(v));
+  if(v >= 10) return v.toFixed(1);
+  return v.toFixed(2);
+}
+function setGauge(mbps){
+  speedState.gaugeMbps = mbps;
+  var frac = Math.min(1, Math.log10(1 + Math.max(0, mbps)) / Math.log10(1001));
+  $("gaugeArc").style.strokeDashoffset = String(345.6 * (1 - frac));
+  $("gaugeArc").classList.toggle("upload", speedState.phase === "upload");
+  $("speedValue").textContent = fmtMbps(mbps);
+}
+function renderSpeedTexts(){
+  var st = speedState;
+  var phaseKey = {
+    ready:"phaseReady", ping:"phasePing", download:"phaseDownload",
+    upload:"phaseUpload", done:"phaseDone", cancelled:"phaseCancelled"
+  }[st.phase] || "phaseReady";
+  $("speedPhase").textContent = t(phaseKey);
+  var status;
+  if(st.phase === "done"){
+    status = t("speedSummary", {
+      d:fmtMbps(st.download), u:fmtMbps(st.upload),
+      p:st.ping == null ? "—" : Math.round(st.ping)
+    });
+  } else if(st.phase === "cancelled"){
+    status = t("speedCancelledStatus");
+  } else if(st.running){
+    status = t("speedStatusRunning");
+  } else {
+    status = t("speedStatusReady");
+  }
+  $("speedStatus").textContent = status;
+  var err = $("speedError");
+  err.textContent = st.errorKey ? t(st.errorKey) : "";
+  err.classList.toggle("show", !!st.errorKey);
+  var btn = $("speedStartBtn"), label = $("speedStartLabel");
+  btn.classList.toggle("danger", st.running);
+  btn.disabled = !!(st.running && st.token && st.token.cancelled);
+  label.textContent = st.running
+    ? (st.token && st.token.cancelled ? t("cancellingBtn") : t("cancelBtn"))
+    : t(st.phase === "done" || st.phase === "cancelled" || st.errorKey
+        ? "speedAgain" : "speedStart");
+  $("resDownload").textContent = fmtMbps(st.download);
+  $("resUpload").textContent = fmtMbps(st.upload);
+  $("resPing").textContent = st.ping == null ? "—" : String(Math.round(st.ping));
+  $("resJitter").textContent = st.jitter == null
+    ? "" : t("jitterLabel", {n:Math.round(st.jitter)});
+  $("cardDownload").classList.toggle("active", st.phase === "download");
+  $("cardUpload").classList.toggle("active", st.phase === "upload");
+  $("cardPing").classList.toggle("active", st.phase === "ping");
+  $("speedServerLine").textContent = st.server
+    ? t("speedServer", {name:st.server}) : "";
+  if(!st.running && st.phase !== "done") setGauge(0);
+  if(!st.running && st.phase === "done") setGauge(st.download || 0);
+}
+function speedCancelled(){
+  return !!(speedState.token && speedState.token.cancelled);
+}
+function cancelSpeedTest(){
+  var token = speedState.token;
+  if(!token || token.cancelled) return;
+  token.cancelled = true;
+  token.controllers.slice().forEach(function(ctrl){
+    try{ ctrl.abort(); }catch(e){}
+  });
+  token.xhrs.slice().forEach(function(xhr){
+    try{ xhr.abort(); }catch(e){}
+  });
+  renderSpeedTexts();
+}
+/* Rolling-window live speed + final figure from byte samples. */
+function makeSampler(counter, startedAt, onLive){
+  var history = [{t:0, bytes:counter.bytes}];
+  var shown = 0;
+  var timer = setInterval(function(){
+    var elapsed = Date.now() - startedAt;
+    history.push({t:elapsed, bytes:counter.bytes});
+    var ref = history[0];
+    for(var i = history.length - 1; i >= 0; i--){
+      if(history[i].t <= elapsed - 2000){ ref = history[i]; break; }
+    }
+    var dt = (elapsed - ref.t) / 1000;
+    if(dt >= 0.3){
+      var raw = (counter.bytes - ref.bytes) * 8 / dt / 1e6;
+      shown = shown ? shown * 0.65 + raw * 0.35 : raw;
+      onLive(shown, elapsed);
+    }
+    $("phaseProgressFill").style.width =
+      Math.min(100, elapsed / SPEED_PHASE_MS * 100) + "%";
+  }, 200);
+  return {
+    stop:function(){
+      clearInterval(timer);
+      var elapsed = Date.now() - startedAt;
+      history.push({t:elapsed, bytes:counter.bytes});
+      /* Exclude the first second of ramp-up from the result. */
+      var ref = history[0];
+      for(var i = 0; i < history.length; i++){
+        if(history[i].t >= 1000){ ref = history[i]; break; }
+      }
+      var dt = (elapsed - ref.t) / 1000;
+      if(dt < 0.5) dt = elapsed / 1000, ref = history[0];
+      return dt > 0 ? (counter.bytes - ref.bytes) * 8 / dt / 1e6 : 0;
+    }
+  };
+}
+async function speedPingPhase(token){
+  speedState.phase = "ping";
+  renderSpeedTexts();
+  var samples = [], failures = 0;
+  for(var i = 0; i < 6; i++){
+    if(speedCancelled()) throw cancelledError();
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    if(ctrl) token.controllers.push(ctrl);
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+    var t0 = performance.now();
+    try{
+      var resp = await fetch(SPEED_HOST + "/__down?bytes=0&r=" + Date.now() + "-" + i,
+        {cache:"no-store", credentials:"omit",
+         signal: ctrl ? ctrl.signal : undefined});
+      if(timer) clearTimeout(timer);
+      if(!resp.ok) throw new Error("http " + resp.status);
+      var city = resp.headers.get("cf-meta-city");
+      var colo = resp.headers.get("cf-meta-colo");
+      var country = resp.headers.get("cf-meta-country");
+      var parts = [city, colo, country].filter(function(x){ return !!x; });
+      if(parts.length) speedState.server = parts.join(" · ");
+      try{ if(resp.body) resp.body.cancel(); }catch(e){}
+      samples.push(performance.now() - t0);
+    }catch(err){
+      if(timer) clearTimeout(timer);
+      if(speedCancelled()) throw cancelledError();
+      failures++;
+      if(failures >= 3 && !samples.length){
+        var e = new Error("speed-ping"); e.key = "speedError"; throw e;
+      }
+    }
+    var usable = samples.length > 1 ? samples.slice(1) : samples;
+    if(usable.length){
+      var sorted = usable.slice().sort(function(a, b){ return a - b; });
+      speedState.ping = sorted[Math.floor(sorted.length / 2)];
+      if(usable.length > 1){
+        var diffs = 0;
+        for(var j = 1; j < usable.length; j++)
+          diffs += Math.abs(usable[j] - usable[j - 1]);
+        speedState.jitter = diffs / (usable.length - 1);
+      }
+      renderSpeedTexts();
+    }
+    $("phaseProgressFill").style.width = ((i + 1) / 6 * 100) + "%";
+    if(i < 5) await sleepMs(120);
+  }
+  if(!samples.length){
+    var e2 = new Error("speed-ping"); e2.key = "speedError"; throw e2;
+  }
+}
+async function waitSpeedPhase(ms){
+  var end = Date.now() + ms;
+  while(Date.now() < end && !speedCancelled())
+    await sleepMs(Math.min(100, end - Date.now()));
+}
+async function speedDownloadPhase(token){
+  speedState.phase = "download";
+  renderSpeedTexts();
+  token.controllers = [];
+  var counter = {bytes:0};
+  var startedAt = Date.now();
+  var sampler = makeSampler(counter, startedAt, function(mbps){
+    setGauge(mbps);
+    speedState.download = mbps;
+    $("resDownload").textContent = fmtMbps(mbps);
+  });
+  var streamError = null;
+  async function stream(){
+    while(!speedCancelled() && Date.now() - startedAt < SPEED_PHASE_MS){
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      if(ctrl) token.controllers.push(ctrl);
+      try{
+        var resp = await fetch(
+          SPEED_HOST + "/__down?bytes=25000000&r=" + Date.now() + "-" + Math.random(),
+          {cache:"no-store", credentials:"omit",
+           signal: ctrl ? ctrl.signal : undefined});
+        if(!resp.ok) throw new Error("http " + resp.status);
+        if(!(resp.body && resp.body.getReader)){
+          var buf = await resp.arrayBuffer();
+          counter.bytes += buf.byteLength;
+          continue;
+        }
+        var reader = resp.body.getReader();
+        while(!speedCancelled() && Date.now() - startedAt < SPEED_PHASE_MS){
+          var step = await reader.read();
+          if(step.done) break;
+          counter.bytes += step.value.length;
+        }
+        try{ reader.cancel(); }catch(e){}
+      }catch(err){
+        if(speedCancelled()) return;
+        if(Date.now() - startedAt >= SPEED_PHASE_MS) return;
+        streamError = err;
+        await sleepMs(400);
+      }
+    }
+  }
+  var streams = [stream(), stream(), stream(), stream()];
+  await waitSpeedPhase(SPEED_PHASE_MS);
+  token.controllers.slice().forEach(function(ctrl){
+    try{ ctrl.abort(); }catch(e){}
+  });
+  await Promise.all(streams);
+  var mbps = sampler.stop();
+  if(speedCancelled()) throw cancelledError();
+  if(counter.bytes < 20000){
+    var e = new Error("speed-download");
+    e.key = streamError ? "speedError" : "speedErrorDownload";
+    throw e;
+  }
+  speedState.download = mbps;
+  setGauge(mbps);
+  renderSpeedTexts();
+}
+var speedUploadBlob = null;
+async function speedUploadPhase(token){
+  speedState.phase = "upload";
+  renderSpeedTexts();
+  token.xhrs = [];
+  if(!speedUploadBlob){
+    speedUploadBlob = new Blob([new Uint8Array(10 * 1024 * 1024)],
+      {type:"text/plain"});
+  }
+  var counter = {bytes:0};
+  var startedAt = Date.now();
+  var sampler = makeSampler(counter, startedAt, function(mbps){
+    setGauge(mbps);
+    speedState.upload = mbps;
+    $("resUpload").textContent = fmtMbps(mbps);
+  });
+  var streamError = null, phaseOver = false;
+  function stream(){
+    return (async function(){
+      while(!speedCancelled() && !phaseOver &&
+            Date.now() - startedAt < SPEED_PHASE_MS){
+        await new Promise(function(resolve){
+          var xhr = new XMLHttpRequest();
+          token.xhrs.push(xhr);
+          var lastLoaded = 0;
+          xhr.open("POST", SPEED_HOST + "/__up?r=" + Date.now() + "-" + Math.random(), true);
+          xhr.upload.onprogress = function(ev){
+            if(ev.loaded > lastLoaded){
+              counter.bytes += ev.loaded - lastLoaded;
+              lastLoaded = ev.loaded;
+            }
+          };
+          xhr.onload = function(){
+            if(xhr.status < 200 || xhr.status >= 300)
+              streamError = new Error("http " + xhr.status);
+            resolve();
+          };
+          xhr.onerror = function(){
+            if(!speedCancelled() && !phaseOver)
+              streamError = new Error("upload-failed");
+            resolve();
+          };
+          xhr.onabort = function(){ resolve(); };
+          try{ xhr.send(speedUploadBlob); }
+          catch(e){ streamError = e; resolve(); }
+        });
+        if(streamError && counter.bytes === 0) await sleepMs(400);
+      }
+    })();
+  }
+  var streams = [stream(), stream(), stream()];
+  await waitSpeedPhase(SPEED_PHASE_MS);
+  phaseOver = true;
+  token.xhrs.slice().forEach(function(xhr){
+    try{ xhr.abort(); }catch(e){}
+  });
+  await Promise.all(streams);
+  var mbps = sampler.stop();
+  if(speedCancelled()) throw cancelledError();
+  if(counter.bytes < 10000){
+    var e = new Error("speed-upload");
+    e.key = "speedErrorUpload";
+    throw e;
+  }
+  speedState.upload = mbps;
+  setGauge(mbps);
+  renderSpeedTexts();
+}
+async function runSpeedTest(){
+  if(speedState.running){ cancelSpeedTest(); return; }
+  speedState.running = true;
+  speedState.errorKey = "";
+  speedState.download = null;
+  speedState.upload = null;
+  speedState.ping = null;
+  speedState.jitter = null;
+  speedState.token = {cancelled:false, controllers:[], xhrs:[]};
+  $("phaseProgressFill").style.width = "0";
+  setGauge(0);
+  renderSpeedTexts();
+  try{
+    await speedPingPhase(speedState.token);
+    await speedDownloadPhase(speedState.token);
+    await speedUploadPhase(speedState.token);
+    speedState.phase = "done";
+  }catch(err){
+    if(speedCancelled() || (err && err.code === "cancelled")){
+      speedState.phase = "cancelled";
+    } else {
+      speedState.phase = "ready";
+      speedState.errorKey = (err && err.key) || "speedError";
+    }
+  }
+  speedState.running = false;
+  speedState.token = null;
+  $("phaseProgressFill").style.width =
+    speedState.phase === "done" ? "100%" : "0";
+  renderSpeedTexts();
+}
+$("speedStartBtn").addEventListener("click", runSpeedTest);
+
 /* ---------------- Main flow ---------------- */
 var input = $("urlInput"), goBtn = $("goBtn"), goLabel = $("goLabel");
 var busy = false, statusTimer = null;
@@ -2600,10 +3499,22 @@ function applyLang(lang, updateUrl){
   if(empty) empty.textContent = empty.dataset.state === "loading" ? t("loadingVideo") : t("tapPlay");
   if(lastFallbackFile && !$("fallback").hidden) setFallbackText(lastFallbackFile);
   renderRecent();
+  $("menuBtn").setAttribute("aria-label", t("menuOpenLabel"));
+  $("drawerClose").setAttribute("aria-label", t("menuCloseLabel"));
+  $("menuDrawer").setAttribute("aria-label", t("menuTitle"));
+  updateHeroForView();
+  renderSpeedTexts();
+  if(currentDownload){
+    $("downloadBarText").textContent = downloadBarText(currentDownload);
+    $("downloadCancelBtn").textContent = currentDownload.cancelled
+      ? t("cancellingBtn") : t("cancelBtn");
+  }
   if(updateUrl){
     try{
       var q = new URLSearchParams(location.search);
       q.set("lang", LANG);
+      if(currentView === "speed") q.set("view", "speed");
+      else q.delete("view");
       history.replaceState(null, "", "?" + q.toString());
     }catch(e){}
   }
@@ -2643,7 +3554,7 @@ window.addEventListener("appinstalled", function(){
 })();
 $("installBtn").addEventListener("click", function(){
   if(deferredInstall){
-    deferredInstall.prompt();
+    deferredInstall["prompt"]();
     deferredInstall.userChoice.then(function(choice){
       if(choice && choice.outcome === "accepted") deferredInstall = null;
     }).catch(function(){});
@@ -2661,13 +3572,15 @@ $("installModal").addEventListener("click", function(e){
 /* Opened with ?lang=en and/or ?url=… (or shared text): apply the
    language first, then fill in and search right away. */
 (function(){
-  var shared = "";
+  var shared = "", startView = "";
   try{
     var q = new URLSearchParams(location.search);
     if(q.get("lang") === "en") LANG = "en";
+    if(q.get("view") === "speed") startView = "speed";
     shared = q.get("url") || q.get("text") || q.get("link") || "";
   }catch(e){}
   applyLang(LANG, false);
+  if(startView === "speed") switchView("speed");
   var url = firstUrl(shared);
   if(url){ input.value = url; updateDetect(); search(); }
 })();
