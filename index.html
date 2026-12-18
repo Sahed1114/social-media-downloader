@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="app-version" content="6">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন — ফ্রি, লগইন ছাড়াই।">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12v26m0 0 11-11M32 38 21 27M16 46h32v6H16z' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>সোশ্যাল মিডিয়া ডাউনলোডার — ভিডিও, রিল, ফটো, অডিও</title>
@@ -78,9 +82,9 @@ h1{
 .chip .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 26px}
 .chip svg{width:15px;height:15px;fill:#fff}
 
-.lang-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.lang-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:nowrap}
 .install-btn{
-  min-height:50px;padding:9px 20px;border-radius:999px;border:0;
+  min-height:50px;padding:9px 20px;border-radius:999px;border:0;white-space:nowrap;flex:0 1 auto;
   background:linear-gradient(150deg,var(--accent),var(--accent-d));color:#fff;
   font-weight:800;font-size:16.5px;display:inline-flex;align-items:center;gap:9px;
   box-shadow:0 10px 24px rgba(249,115,22,.45);
@@ -105,7 +109,7 @@ h1{
   background:var(--brand);color:#fff;font-weight:800;font-size:17px;
 }
 .lang-toggle{
-  display:inline-flex;gap:4px;padding:4px;border-radius:999px;
+  display:inline-flex;gap:4px;padding:4px;border-radius:999px;flex:0 0 auto;
   background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);
   box-shadow:0 8px 22px rgba(0,0,0,.22);
 }
@@ -116,7 +120,23 @@ h1{
 }
 .lang-btn.active{background:#fff;color:#065f46;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .lang-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (max-width:640px){.lang-btn{padding:8px 19px}}
+@media (max-width:640px){.lang-btn{padding:8px 14px;font-size:15.5px;min-height:44px}.install-btn{padding:8px 14px;font-size:15px;min-height:46px}.lang-row{gap:8px}}
+.version-badge{
+  display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+  padding:5px 14px;border-radius:999px;font-size:13.5px;font-weight:700;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#eafff4;
+}
+.version-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399}
+.update-banner{
+  display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:18px;padding:13px 16px;border-radius:14px;
+  background:#fff7ed;color:#7c2d12;border:2px solid var(--accent);font-weight:700;
+}
+.update-banner.show{display:flex}
+.update-banner button{
+  min-height:48px;padding:8px 20px;border:0;border-radius:11px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:16px;
+}
 
 /* ---------- Downloader card ---------- */
 .card{
@@ -149,13 +169,6 @@ h1{
 .icon-btn:hover{background:var(--brand-soft);color:var(--brand-d)}
 .icon-btn svg{width:20px;height:20px;stroke:currentColor}
 .icon-btn[hidden]{display:none}
-.paste-btn{
-  flex:0 0 auto;min-height:56px;padding:0 20px;border-radius:14px;
-  border:2px solid var(--brand);background:var(--brand-soft);color:var(--brand-d);
-  font-weight:700;display:inline-flex;align-items:center;gap:8px;
-}
-.paste-btn svg{width:19px;height:19px;stroke:currentColor}
-.paste-btn:active{transform:scale(.98)}
 .detect{margin-top:11px;min-height:26px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
 .detect .badge{
   display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--brand-d);
@@ -164,9 +177,9 @@ h1{
 .detect .badge .dot{width:22px;height:22px;border-radius:7px;display:grid;place-items:center}
 .detect .badge svg{width:12px;height:12px;fill:#fff}
 .go-btn{
-  width:100%;margin-top:12px;min-height:60px;border:0;border-radius:15px;
+  flex:0 0 auto;min-height:56px;padding:0 22px;border:0;border-radius:14px;white-space:nowrap;
   background:linear-gradient(150deg,var(--accent),var(--accent-d));color:#fff;
-  font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;
   box-shadow:0 12px 28px rgba(249,115,22,.35);transition:transform .12s,opacity .15s;
 }
 .go-btn svg{width:23px;height:23px;stroke:#fff}
@@ -272,6 +285,8 @@ h1{
 }
 .fallback-actions a{background:var(--accent);color:#fff}
 .fallback-actions button{border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.fallback-actions button.retry-btn{background:var(--brand);border-color:transparent;color:#fff}
+.fallback-actions button[hidden]{display:none}
 .preview-empty{
   color:#cdeadd;text-align:center;padding:24px;font-weight:600;font-size:16px;
 }
@@ -316,8 +331,8 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
   .hero{padding:26px 0 84px}
   .tool{padding:18px 16px}
   .result{padding:18px 16px}
-  .input-row{flex-direction:column}
-  .paste-btn{justify-content:center;min-height:52px}
+  .go-btn{padding:0 15px;font-size:16.5px;min-height:54px}
+  .go-btn svg{display:none}
   .steps{grid-template-columns:1fr}
   .options{grid-template-columns:1fr 1fr}
   .opt{padding:13px 12px}
@@ -329,6 +344,10 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 
 <header class="hero">
   <div class="wrap">
+    <div class="update-banner" id="updateBanner" role="alert">
+      <span data-i18n="updateText">নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।</span>
+      <button type="button" id="updateBtn" data-i18n="updateBtn">এখনই আপডেট করুন</button>
+    </div>
     <div class="lang-row">
       <button type="button" id="installBtn" class="install-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
@@ -347,6 +366,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     </div>
     <p class="tagline" data-i18n="tagline">যেকোনো পাবলিক পোস্টের লিংক পেস্ট করুন — ভিডিও, রিল, ফটো বা অডিও কোয়ালিটি বেছে সরাসরি ডাউনলোড করুন। ফ্রি, কোনো লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v6 · YouTube ডাউনলোড ঠিক করা</span></div>
   </div>
 </header>
 
@@ -362,16 +382,12 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <button class="paste-btn" id="pasteBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2.5A1.5 1.5 0 0 1 20 6v13.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5V6A1.5 1.5 0 0 1 5.5 4.5H8"/></svg>
-        <span data-i18n="paste">পেস্ট করুন</span>
+      <button class="go-btn" id="goBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+        <span id="goLabel">ভিডিও খুঁজুন</span>
       </button>
     </div>
     <div class="detect" id="detect" aria-live="polite"></div>
-    <button class="go-btn" id="goBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
-      <span id="goLabel">ভিডিও খুঁজুন</span>
-    </button>
     <div class="status" id="status" aria-live="polite"><span class="spinner"></span><span id="statusText"></span></div>
     <div class="error" id="errorBox" role="alert"></div>
     <div class="recent" id="recent">
@@ -390,9 +406,10 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
     <div class="options-title" data-i18n="optionsTitle">ডাউনলোডের অপশন</div>
     <div class="options" id="options"></div>
     <div class="fallback" id="fallback" hidden>
-      <strong data-i18n="fallbackTitle">সরাসরি ডাউনলোডটা আটকে গেছে</strong>
+      <strong id="fallbackTitle" data-i18n="fallbackTitle">সরাসরি ডাউনলোডটা আটকে গেছে</strong>
       <p id="fallbackText" data-i18n-html="fallbackText">চিন্তা নেই — নিচের বাটনে চাপ দিলে ফাইলটা নতুন ট্যাবে খুলবে। ভিডিও চালু হলে <b>⋮ (তিন ডট) মেনু → Download</b> চাপুন, ছবি হলে ছবির ওপর <b>লং-প্রেস → “Download image”</b> বেছে নিন।</p>
       <div class="fallback-actions">
+        <button type="button" id="fallbackRetry" class="retry-btn" hidden data-i18n="retryBtn">আবার চেষ্টা করুন</button>
         <a id="fallbackLink" href="#" target="_blank" rel="noopener" data-i18n="fallbackOpen">নতুন ট্যাবে ফাইল খুলুন</a>
         <button type="button" id="fallbackCopy" data-i18n="fallbackCopy">লিংক কপি করুন</button>
       </div>
@@ -445,6 +462,7 @@ footer{margin:46px 0 34px;color:var(--muted);font-size:14.5px;text-align:center;
 
 <script>
 "use strict";
+var APP_VERSION = 6;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -575,7 +593,16 @@ bn:{
   xVideoLabel:"ভিডিও {res}",
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
-  fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>"
+  fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
+  versionBadge:"সংস্করণ v6 · YouTube ডাউনলোড ঠিক করা",
+  updateText:"নতুন সংস্করণ এসেছে — আপডেট করে নিন, তাহলে সব ঠিকমতো কাজ করবে।",
+  updateBtn:"এখনই আপডেট করুন",
+  retryBtn:"আবার চেষ্টা করুন",
+  ytFailTitle:"এইবার ডাউনলোডটা হয়নি",
+  ytFailText:"নেট বা সার্ভারের কারণে মাঝপথে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে নতুন করে শব্দসহ ডাউনলোড শুরু হবে। নেট ধীর হলে <b>360p</b> বেছে নিন — ওটা সবচেয়ে তাড়াতাড়ি নামে।",
+  ytOpenSilent:"শব্দ ছাড়া ফাইল খুলুন",
+  ytAudioFailText:"নেট বা সার্ভারের কারণে আটকে গেছে। <b>“আবার চেষ্টা করুন”</b> চাপলে নতুন করে অডিও ডাউনলোড শুরু হবে।",
+  sizeUnknown:"শব্দসহ MP4"
 },
 en:{
   docTitle:"Social Media Downloader — Video, Reels, Photos, Audio",
@@ -700,7 +727,16 @@ en:{
   xVideoLabel:"Video {res}",
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
-  fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>"
+  fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
+  versionBadge:"Version v6 · YouTube download fixed",
+  updateText:"A new version is available — update now so everything works properly.",
+  updateBtn:"Update now",
+  retryBtn:"Try again",
+  ytFailTitle:"The download did not finish this time",
+  ytFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> to restart the download with sound. On a slow network pick <b>360p</b> — it downloads fastest.",
+  ytOpenSilent:"Open file without sound",
+  ytAudioFailText:"It got interrupted by the network or the server. Tap <b>“Try again”</b> to restart the audio download.",
+  sizeUnknown:"MP4 with sound"
 }};
 function t(key, vars){
   var str = (STR[LANG] && STR[LANG][key]) || STR.bn[key] || key;
@@ -838,7 +874,13 @@ function firstUrl(text){
   return m ? m[0].replace(/[)\].,]+$/,"") : "";
 }
 function cleanName(name, fallback){
-  name = String(name || "").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim();
+  /* ASCII letters/numbers and a few safe marks only: emoji or
+     Bengali characters in a download filename make some Chrome
+     builds save the file as plain "download" with no extension
+     (verified in Chrome 2026-12-18). The English part of a mixed
+     title still gives a recognisable name. */
+  name = String(name || "").replace(/[^A-Za-z0-9 _\-().]+/g," ").replace(/\s+/g," ").trim();
+  if(name.replace(/[^A-Za-z0-9]/g,"").length < 3) name = "";
   if(name.length > 90) name = name.slice(0,90).trim();
   return name || fallback;
 }
@@ -853,7 +895,7 @@ var COBALT = [
   "https://rue-cobalt.xenon.zone",
   "https://api.cobalt.liubquanti.click"
 ];
-function cobaltOnce(instance, url, quality, mode){
+function cobaltOnce(instance, url, quality, mode, timeoutMs, opts){
   var body = {
     url: url,
     videoQuality: String(quality || "1080"),
@@ -863,11 +905,12 @@ function cobaltOnce(instance, url, quality, mode){
     audioFormat: "mp3",
     tiktokFullAudio: true
   };
+  if(opts && opts.alwaysProxy) body.alwaysProxy = true;
   return fetchTimeout(instance + "/", {
     method: "POST",
     headers: {"Accept":"application/json","Content-Type":"application/json"},
     body: JSON.stringify(body)
-  }, 25000).then(function(r){
+  }, timeoutMs || 25000).then(function(r){
     return r.json().catch(function(){ throw new Error("bad"); }).then(function(data){
       if(data && (data.status === "tunnel" || data.status === "redirect" || data.status === "picker")){
         data._instance = instance; return data;
@@ -879,7 +922,7 @@ function cobaltOnce(instance, url, quality, mode){
 }
 /* startAt rotates which instance is tried first, so a retry after a
    failed file transfer does not go straight back to the same server. */
-function cobalt(url, quality, mode, startAt, instances){
+function cobalt(url, quality, mode, startAt, instances, timeoutMs, opts){
   var list = instances || COBALT;
   var start = (startAt || 0) % list.length;
   var order = list.slice(start).concat(list.slice(0, start));
@@ -887,7 +930,7 @@ function cobalt(url, quality, mode, startAt, instances){
   var chain = Promise.reject(new Error("start"));
   order.forEach(function(inst){
     chain = chain.catch(function(){
-      return cobaltOnce(inst, url, quality, mode).catch(function(e){
+      return cobaltOnce(inst, url, quality, mode, timeoutMs, opts).catch(function(e){
         errors.push(e); throw e;
       });
     });
@@ -964,9 +1007,12 @@ var lastFallbackFile = null;
 function hideFallback(){ $("fallback").hidden = true; }
 function setFallbackText(file){
   var expiring = /[?&]exp=\d+/.test(file.url);
-  $("fallbackText").innerHTML = t("fallbackText") +
+  $("fallbackTitle").textContent = t(file.titleKey || "fallbackTitle");
+  $("fallbackText").innerHTML = t(file.textKey || "fallbackText") +
     (file.noteKey ? t(file.noteKey) : "") +
     (expiring ? t("fallbackExpiring") : "");
+  $("fallbackLink").textContent = t(file.openKey || "fallbackOpen");
+  $("fallbackRetry").hidden = !file.retry;
 }
 function showFallback(file){
   lastFallbackFile = file;
@@ -979,6 +1025,13 @@ function showFallback(file){
     $("fallback").scrollIntoView({behavior:"smooth", block:"center"});
   }, 60);
 }
+$("fallbackRetry").addEventListener("click", function(){
+  if(lastFallbackFile && lastFallbackFile.retry){
+    var retry = lastFallbackFile.retry;
+    hideFallback();
+    retry();
+  }
+});
 $("fallbackCopy").addEventListener("click", function(){
   var url = $("fallbackLink").href;
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1078,7 +1131,7 @@ function fetchFileBlob(url, btn){
 
 /* getFile(attempt) must resolve to {url, filename} with a link that
    was fetched fresh for this tap — never a search-time link. */
-function attemptDownload(getFile, btn){
+function attemptDownload(getFile, btn, maxAttempts){
   if(downloading){
     toast(t("downloadingWait"));
     return Promise.resolve();
@@ -1109,11 +1162,17 @@ function attemptDownload(getFile, btn){
     });
   }
 
-  return tryOnce(0).catch(function(err){
-    lastErr = err;
-    if(err && err.file) lastFile = err.file;
-    return tryOnce(1);
-  }).catch(function(err){
+  var attempts = maxAttempts || 2;
+  function run(attempt){
+    return tryOnce(attempt).catch(function(err){
+      lastErr = err;
+      if(err && err.file) lastFile = err.file;
+      if(attempt + 1 < attempts && !(err && err.code === "too-large"))
+        return run(attempt + 1);
+      throw err;
+    });
+  }
+  return run(0).catch(function(err){
     lastErr = err;
     if(err && err.file) lastFile = err.file;
     if(lastFile){
@@ -1240,16 +1299,34 @@ function imagePreview(src, portrait){
    with per-chunk retries because the companion connection sometimes
    drops mid-file. */
 var INVIDIOUS = "https://yt.chocolatemoo53.com";
+/* Call the companion host directly, NOT via INVIDIOUS + "/latest_version":
+   that first 302 redirect carries no Access-Control-Allow-Origin header,
+   so browsers block the whole fetch with a CORS error (verified in
+   Chrome 2026-12-18 — this was why YouTube still showed the stuck
+   fallback). The companion host sends ACAO "*" on its redirect and on
+   the proxied googlevideo response, and honours Range. */
+var COMPANION = "https://yt-comp1.chocolatemoo53.com";
 function companionUrl(id, itag){
-  return INVIDIOUS + "/latest_version?id=" + encodeURIComponent(id) +
+  return COMPANION + "/companion/latest_version?id=" + encodeURIComponent(id) +
          "&itag=" + itag + "&local=true";
 }
 function downloadRanged(url, total, btn, labelFn){
   var CHUNK = 4 * 1024 * 1024;
   if(!total){
-    return fetchFileBlob(url, btn).then(function(blob){
-      return blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
-    });
+    /* Size unknown (metadata lookup failed): probe with a 1-byte range
+       request so the download can still run in retryable chunks. */
+    return fetch(url, {credentials:"omit", headers:{"Range":"bytes=0-0"}})
+      .then(function(resp){
+        var cr = resp.headers.get("content-range") || "";
+        var m = cr.match(/\/(\d+)\s*$/);
+        var probed = m ? Number(m[1]) : 0;
+        return resp.arrayBuffer().catch(function(){}).then(function(){
+          if(probed > 0) return downloadRanged(url, probed, btn, labelFn);
+          return fetchFileBlob(url, btn).then(function(blob){
+            return blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+          });
+        });
+      });
   }
   var parts = [], got = 0;
   function chunk(start){
@@ -1299,7 +1376,7 @@ function loadScript(src){
 }
 function getFFmpeg(btn){
   if(ffmpegPromise) return ffmpegPromise;
-  setBtnProgress(btn, t("preparing"), null);
+  if(btn) setBtnProgress(btn, t("preparing"), null);
   var base = "https://cdn.jsdelivr.net/npm/";
   ffmpegPromise = loadScript(base + "@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js")
     .then(function(){ return loadScript(base + "@ffmpeg/util@0.12.1/dist/umd/index.js"); })
@@ -1347,17 +1424,30 @@ var YT_COBALT = ["https://rue-cobalt.xenon.zone",
                  "https://cobaltapi.cjs.nz"];
 function ytDownload(btn, id, quality, itag, videoSize, audioSize, title){
   var filename = cleanName(title, "youtube-video") + ".mp4";
+  function failFile(){
+    return {url:companionUrl(id, itag), filename:filename, ext:".mp4",
+      titleKey:"ytFailTitle", textKey:"ytFailText", openKey:"ytOpenSilent",
+      retry:function(){ return ytDownload(btn, id, quality, itag, videoSize, audioSize, title); }};
+  }
   return attemptDownload(function(attempt){
     if(attempt === 0){
+      /* One quick cobalt try only: its YouTube tunnels currently return
+         0 bytes, and trying every instance just delays the companion
+         path that actually works. */
       var clean = "https://www.youtube.com/watch?v=" + id;
-      return cobalt(clean, quality, "auto", 0, YT_COBALT).then(function(data){
-        return cobaltFile(data, filename, ".mp4");
-      });
+      return cobalt(clean, quality, "auto", 0, YT_COBALT.slice(0, 1), 12000)
+        .then(function(data){
+          return cobaltFile(data, filename, ".mp4");
+        })
+        .catch(function(err){ err.file = failFile(); throw err; });
     }
+    /* Start loading ffmpeg.wasm in the background while the streams
+       download, so joining does not wait on the 9 MB wasm afterwards. */
+    getFFmpeg(null).catch(function(){});
     var total = (videoSize || 0) + (audioSize || 0);
     if(total > 120 * 1024 * 1024){
       var big = new Error("too-large"); big.code = "too-large";
-      big.file = {url:companionUrl(id, itag), filename:filename, ext:".mp4", noteKey:"fallbackVideoOnly"};
+      big.file = failFile();
       throw big;
     }
     var vGot = 0, aGot = 0;
@@ -1380,19 +1470,26 @@ function ytDownload(btn, id, quality, itag, videoSize, audioSize, title){
       })
       .then(function(blob){ return {blob:blob, filename:filename, ext:".mp4"}; })
       .catch(function(err){
-        err.file = {url:companionUrl(id, itag), filename:filename, ext:".mp4", noteKey:"fallbackVideoOnly"};
+        err.file = failFile();
         throw err;
       });
-  }, btn);
+  }, btn, 3);
 }
 function ytAudioDownload(btn, id, audioSize, title){
   var filename = cleanName(title, "youtube-audio");
+  function failFile(){
+    return {url:companionUrl(id, 140), filename:filename + ".m4a", ext:".m4a",
+      titleKey:"ytFailTitle", textKey:"ytAudioFailText",
+      retry:function(){ return ytAudioDownload(btn, id, audioSize, title); }};
+  }
   return attemptDownload(function(attempt){
     if(attempt === 0){
       var clean = "https://www.youtube.com/watch?v=" + id;
-      return cobalt(clean, "1080", "audio", 0, YT_COBALT).then(function(data){
-        return cobaltFile(data, filename, ".mp3");
-      });
+      return cobalt(clean, "1080", "audio", 0, YT_COBALT.slice(0, 1), 12000)
+        .then(function(data){
+          return cobaltFile(data, filename, ".mp3");
+        })
+        .catch(function(err){ err.file = failFile(); throw err; });
     }
     return downloadRanged(companionUrl(id, 140), audioSize, btn,
         function(g, tot){
@@ -1405,11 +1502,10 @@ function ytAudioDownload(btn, id, audioSize, title){
                 filename:filename + ".m4a", ext:".m4a"};
       })
       .catch(function(err){
-        err.file = {url:companionUrl(id, 140),
-                    filename:filename + ".m4a", ext:".m4a"};
+        err.file = failFile();
         throw err;
       });
-  }, btn);
+  }, btn, 3);
 }
 
 /* ---------------- Per-platform fetchers ---------------- */
@@ -1450,7 +1546,11 @@ function fetchYouTube(url){
         });
         meta.audioSize = meta.sizes["140"] || 0;
       })
-      .catch(function(){});
+      .catch(function(){
+        if(tries < 2)
+          return new Promise(function(r){ setTimeout(r, 1200); })
+            .then(function(){ return invidious(tries + 1); });
+      });
   }
   return Promise.all([oembed, invidious(0)]).then(function(){
     var isShort = /\/shorts\//.test(url);
@@ -1604,6 +1704,40 @@ function fetchTikTok(url){
   });
 }
 
+/* X files: video.twimg.com answers some browsers with 403 and no CORS
+   header (verified in Chrome 2026-12-18), so the direct variant link
+   cannot be pulled into the page reliably. Cobalt with alwaysProxy
+   returns a tunnel on its own host (ACAO "*", real bytes), so that is
+   tried first; the direct variant is the backup. */
+function xVideoDownload(btn, clean, quality, directUrl, filename){
+  return attemptDownload(function(attempt){
+    /* Direct first: it honours the chosen quality (cobalt returns the
+       biggest file whatever quality is asked for). If the browser is
+       refused (403/CORS), the proxied tunnel takes over in the same tap. */
+    if(attempt === 0)
+      return Promise.resolve({url:directUrl, filename:filename, ext:".mp4"});
+    return cobalt(clean, quality, "auto", attempt === 2 ? 1 : 0, null, null,
+        {alwaysProxy:true})
+      .then(function(data){
+        var f = cobaltFile(data, filename, ".mp4");
+        f.filename = filename;
+        return f;
+      });
+  }, btn, 3);
+}
+function xPhotoDownload(btn, clean, directUrl, filename, index){
+  return attemptDownload(function(attempt){
+    if(attempt === 0)
+      return Promise.resolve({url:directUrl, filename:filename, ext:".jpg"});
+    return cobalt(clean, "1080", "auto", 0, null, null, {alwaysProxy:true})
+      .then(function(data){
+        var photos = (data.picker || []).filter(function(x){ return x.type === "photo"; });
+        var item = photos[index] || (data.picker || [])[index];
+        if(item) return {url:item.url, filename:filename, ext:".jpg"};
+        return cobaltFile(data, filename, ".jpg");
+      });
+  }, btn, 2);
+}
 function fetchX(url){
   /* Strip /photo/1 or /video/1: cobalt returns only that photo for
      such links, which hid the video. FxTwitter lists every mp4
@@ -1645,19 +1779,17 @@ function fetchX(url){
         variants.forEach(function(variant, i){
           var res = (variant.url.match(/\/(\d+)x(\d+)\//) || []);
           var resLabel = res.length ? res[1] + "×" + res[2] : "MP4";
-          var approx = variant.bitrate && v.duration
-            ? Math.round(variant.bitrate * v.duration / 8) : 0;
+          var height = res.length ? res[2] : "720";
           opts.push({
             label:(function(rl){ return function(){
               return t("xVideoLabel", {res:rl});
             }; })(resLabel),
-            sub:(function(ap){ return function(){
-              return "MP4" + (ap ? " · " + t("approxSize", {size:fmtBytes(ap)}) : "");
-            }; })(approx),
+            sub:function(){ return t("withSound"); },
             primary: vi === 0 && i === 0,
-            run:(function(u, n){ return function(btn){
-              return downloadDirect(u, base + (n ? "-" + n : "") + ".mp4", btn, ".mp4");
-            }; })(variant.url, vi)
+            run:(function(u, n, h){ return function(btn){
+              return xVideoDownload(btn, clean, h, u,
+                base + (n ? "-" + n : "") + ".mp4");
+            }; })(variant.url, vi, height)
           });
         });
       });
@@ -1668,9 +1800,9 @@ function fetchX(url){
           }; })(i + 1),
           sub:function(){ return t("jpgPhoto"); },
           primary: !videos.length && i === 0,
-          run:(function(u, n){ return function(btn){
-            return downloadDirect(u, base + "-" + n + ".jpg", btn, ".jpg");
-          }; })(ph.url, i + 1)
+          run:(function(u, n, idx){ return function(btn){
+            return xPhotoDownload(btn, clean, u, base + "-" + n + ".jpg", idx);
+          }; })(ph.url, i + 1, i)
         });
       });
       if(!opts.length) throw new Error("fx-empty");
@@ -1875,36 +2007,6 @@ input.addEventListener("input", updateDetect);
 input.addEventListener("keydown", function(e){ if(e.key === "Enter") search(); });
 $("clearBtn").addEventListener("click", function(){
   input.value = ""; updateDetect(); input.focus();
-});
-function pasteHelp(){
-  input.focus();
-  try{ input.select(); }catch(e){}
-  toast(t("pasteHelp"), 8000);
-  $("detect").textContent = t("pasteHelp");
-}
-$("pasteBtn").addEventListener("click", function(){
-  /* Android Chrome often blocks clipboard.readText (permission /
-     not-focused). Try it, then execCommand, then guide the user to
-     long-press Paste — the paste event below auto-searches. */
-  input.focus();
-  if(navigator.clipboard && navigator.clipboard.readText){
-    navigator.clipboard.readText().then(function(text){
-      var url = firstUrl(text) || (text || "").trim();
-      if(url){ input.value = url; updateDetect(); search(); }
-      else pasteHelp();
-    }).catch(function(){
-      var ok = false;
-      try{ ok = document.execCommand("paste"); }catch(e){}
-      var url = firstUrl(input.value);
-      if(ok && url){ updateDetect(); search(); }
-      else pasteHelp();
-    });
-  } else {
-    var ok2 = false;
-    try{ ok2 = document.execCommand("paste"); }catch(e){}
-    if(ok2 && firstUrl(input.value)){ updateDetect(); search(); }
-    else pasteHelp();
-  }
 });
 input.addEventListener("paste", function(){
   setTimeout(function(){
@@ -2111,6 +2213,28 @@ $("installModal").addEventListener("click", function(e){
   applyLang(LANG, false);
   var url = firstUrl(shared);
   if(url){ input.value = url; updateDetect(); search(); }
+})();
+
+/* Stale-cache guard: GitHub Pages serves this file with
+   Cache-Control: max-age=600, so a phone can keep showing the previous
+   version for a while after an update (exactly what the user's
+   01:42 screenshot showed). Fetch a cache-busted copy, compare its
+   app-version, and offer a one-tap update if a newer one exists. */
+(function(){
+  try{
+    fetch("index.html?_=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.text() : ""; })
+      .then(function(html){
+        var m = html.match(/name="app-version" content="(\d+)"/);
+        if(m && Number(m[1]) > APP_VERSION)
+          $("updateBanner").classList.add("show");
+      })
+      .catch(function(){});
+  }catch(e){}
+  $("updateBtn").addEventListener("click", function(){
+    var q = "?v=" + Date.now() + (LANG === "en" ? "&lang=en" : "");
+    location.replace(location.pathname + q);
+  });
 })();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body>
