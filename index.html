@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2f8fe0">
-<meta name="app-version" content="31">
+<meta name="app-version" content="33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,15 +27,16 @@
 <meta property="og:url" content="https://sahed1114.github.io/NexLink/">
 <meta property="og:title" content="NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে">
 <meta property="og:description" content="YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও ডাউনলোড, লাইভ ইন্টারনেট স্পিড টেস্ট আর ইউনিক লিংকে ফ্রি অডিও/ভিডিও কল — লগইন ছাড়াই।">
-<meta property="og:image" content="https://sahed1114.github.io/NexLink/assets/logo-512.png?v=31">
+<meta property="og:image" content="https://sahed1114.github.io/NexLink/assets/logo-512.png?v=33">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল">
 <meta name="twitter:description" content="ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে, লগইন ছাড়াই।">
-<meta name="twitter:image" content="https://sahed1114.github.io/NexLink/assets/logo-512.png?v=31">
+<meta name="twitter:image" content="https://sahed1114.github.io/NexLink/assets/logo-512.png?v=33">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"NexLink","url":"https://sahed1114.github.io/NexLink/","description":"Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram, run a live internet speed test, and make free audio/video calls with a unique link — no login needed.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["bn","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Video, reel, photo and audio downloader","Live internet speed test","Free group audio/video call up to 6 people"]}
 </script>
 <meta name="apple-mobile-web-app-title" content="NexLink">
+<link rel="preconnect" href="https://unified-ram-578.clerk.accounts.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -3076,6 +3077,143 @@ footer.site-footer{
   .about-contact{grid-template-columns:1.1fr .9fr;gap:20px}
   .home-section{margin-top:66px}
 }
+
+/* ============================================================
+   v33 — email-code (OTP) login / sign-up via Clerk, liquid
+   glass. One flow for both: email -> 6-digit code -> in.
+   No password anywhere. Guest use stays fully available.
+   ============================================================ */
+.auth-wrap{position:relative;flex:0 0 auto}
+.auth-btn{min-height:44px;padding:8px 17px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.9);color:#0757c9;font-weight:800;font-size:15px;
+  background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(205,238,255,.55));
+  box-shadow:0 10px 24px rgba(7,60,130,.22),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.auth-btn svg{width:19px;height:19px;stroke:#0a5cff;flex:0 0 19px}
+.auth-btn:active{transform:scale(.97)}
+.auth-user-btn{min-height:44px;padding:5px 13px 5px 6px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.9);color:#073763;font-weight:800;font-size:15px;
+  background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(205,238,255,.55));
+  box-shadow:0 10px 24px rgba(7,60,130,.22),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+  display:inline-flex;align-items:center;gap:9px;max-width:190px}
+.auth-user-btn:active{transform:scale(.97)}
+.auth-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:16px;
+  background:linear-gradient(150deg,#35a7ff,#0a5cff 60%,#2dd4bf);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(10,92,255,.4)}
+.auth-user-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:96px}
+.auth-user-btn>svg{width:16px;height:16px;stroke:#0757c9;flex:0 0 16px}
+.auth-btn:focus-visible,.auth-user-btn:focus-visible,.auth-menu-item:focus-visible,
+.auth-submit:focus-visible,.auth-guest:focus-visible,.auth-link-btn:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.auth-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:96;width:min(86vw,300px);
+  border-radius:20px;padding:10px;color:var(--ink);
+  background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(230,246,255,.94));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 24px 54px rgba(7,60,130,.3),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%)}
+.auth-menu[hidden],.auth-btn[hidden],.auth-user-btn[hidden]{display:none}
+.auth-menu-head{display:flex;align-items:center;gap:12px;padding:8px 10px 12px;
+  border-bottom:1px solid rgba(10,92,255,.16);margin-bottom:8px}
+.auth-menu-head .auth-avatar{width:46px;height:46px;flex-basis:46px;font-size:21px}
+.auth-menu-id{min-width:0}
+.auth-menu-name{font-weight:800;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.auth-menu-email{color:#3d6b8f;font-size:13.5px;overflow-wrap:anywhere}
+.auth-menu-item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  border:0;background:transparent;color:#073763;cursor:pointer;border-radius:13px;
+  padding:12px 11px;min-height:50px;font-weight:700;font-size:16px}
+.auth-menu-item:hover{background:rgba(255,255,255,.75)}
+.auth-menu-item svg{width:21px;height:21px;stroke:#0a5cff;flex:0 0 21px}
+.auth-menu-item.danger{color:#b91c1c}
+.auth-menu-item.danger svg{stroke:#dc2626}
+.auth-modal{max-width:440px}
+.auth-modal .brand-mark{display:block;margin:0 auto 6px}
+.auth-modal h2{text-align:center;margin-bottom:4px}
+.auth-sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:15px}
+.auth-sent{text-align:center;color:var(--muted);margin:0 0 16px;font-size:15px;line-height:1.65}
+.auth-sent b{color:var(--ink);overflow-wrap:anywhere}
+.auth-input-row.code{padding:0 14px}
+.auth-input-row.code input{text-align:center;font-size:27px;font-weight:800;
+  letter-spacing:12px;min-height:64px;font-variant-numeric:tabular-nums}
+.auth-input-row.code input::placeholder{letter-spacing:12px;color:var(--muted);font-weight:600}
+.auth-alt-row{display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-top:12px;flex-wrap:wrap}
+.auth-link-btn{border:0;background:transparent;color:var(--brand-d);cursor:pointer;
+  font-weight:800;font-size:15px;min-height:46px;padding:6px 10px;border-radius:11px}
+.auth-link-btn:active{transform:scale(.97)}
+.auth-link-btn:disabled{color:var(--muted);cursor:default;transform:none}
+.auth-field{margin-bottom:14px}
+.auth-field label{display:block;font-weight:700;font-size:15.5px;margin-bottom:7px}
+.auth-input-row{display:flex;align-items:center;gap:6px;border:2px solid var(--line);
+  border-radius:14px;background:var(--card2);padding:0 8px 0 14px;transition:border-color .15s}
+.auth-input-row:focus-within{border-color:var(--brand)}
+.auth-input-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+  color:var(--ink);min-height:52px;font-size:16px;padding:10px 0}
+.auth-input-row input::placeholder{color:var(--muted)}
+.auth-hint{color:var(--muted);font-size:13.5px;margin:6px 2px 0}
+.auth-error{display:none;background:var(--danger-bg);color:var(--danger);
+  border:1px solid currentColor;border-radius:13px;padding:12px 15px;font-weight:600;
+  margin-bottom:14px;font-size:15px}
+.auth-error.show{display:block}
+.auth-submit{width:100%;min-height:58px;border:0;border-radius:15px;cursor:pointer;
+  background:linear-gradient(150deg,var(--accent),var(--accent-d));color:#fff;
+  font-size:18px;font-weight:800;box-shadow:0 12px 28px rgba(10,92,255,.35)}
+.auth-submit:active{transform:scale(.985)}
+.auth-submit:disabled{opacity:.6;cursor:wait}
+.auth-guest{width:100%;min-height:52px;margin-top:11px;border-radius:14px;cursor:pointer;
+  border:2px solid var(--line);background:transparent;color:var(--ink);
+  font-weight:700;font-size:16px}
+.auth-guest:active{transform:scale(.985)}
+.auth-note{margin:16px 0 0;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6}
+.auth-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;
+  display:grid;place-items:center}
+.auth-x svg{width:19px;height:19px;stroke:currentColor}
+.modal{position:relative}
+.profile-head{display:flex;align-items:center;gap:15px;margin-bottom:6px}
+.profile-head .auth-avatar{width:64px;height:64px;flex-basis:64px;font-size:29px}
+.profile-id{min-width:0}
+.profile-name{font-weight:800;font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+.profile-email{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.profile-since{color:var(--muted);font-size:13.5px;margin-top:2px}
+.profile-sec{margin-top:22px}
+.profile-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile-sec h3{margin:0;font-size:17.5px}
+.profile-go{border:0;background:var(--brand-soft);color:var(--brand-d);cursor:pointer;
+  font-weight:800;font-size:14px;border-radius:999px;padding:8px 15px;min-height:40px}
+.profile-list{margin-top:11px;display:flex;flex-direction:column;gap:8px}
+.profile-item{width:100%;text-align:left;border:1.5px solid var(--line);cursor:pointer;
+  background:var(--card2);color:var(--ink);border-radius:13px;padding:12px 14px;
+  font-size:15px;font-weight:600;overflow-wrap:anywhere;line-height:1.45}
+.profile-item small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:2px}
+.profile-empty{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.profile-name-row{display:flex;gap:9px;margin-top:8px}
+.profile-name-row .auth-input-row{flex:1;min-width:0}
+.profile-name-save{flex:0 0 auto;min-height:52px;padding:0 18px;border:0;border-radius:13px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-d));color:#fff;
+  font-weight:800;font-size:15.5px;cursor:pointer}
+.profile-logout{width:100%;min-height:54px;margin-top:24px;border-radius:14px;cursor:pointer;
+  border:2px solid var(--line);background:transparent;color:var(--ink);
+  font-weight:800;font-size:16.5px}
+.profile-delete{width:100%;min-height:50px;margin-top:11px;border-radius:14px;cursor:pointer;
+  border:0;background:transparent;color:var(--danger);font-weight:700;font-size:15px}
+.profile-delete.armed{background:linear-gradient(150deg,#ef4444,#dc2626);color:#fff}
+@media (max-width:767px){
+  .site-header-inner{gap:7px}
+  .auth-btn{padding:7px 12px;min-height:42px;font-size:14px;gap:6px}
+  .auth-btn svg{width:17px;height:17px;flex-basis:17px}
+  .auth-long{display:none}
+  .auth-user-btn{min-height:42px;padding:4px 10px 4px 5px;font-size:14px;gap:7px}
+  .auth-avatar{width:31px;height:31px;flex-basis:31px;font-size:14.5px}
+  .auth-user-name{max-width:62px}
+  .auth-user-btn>svg{display:none}
+}
+@media (max-width:560px){.site-brand span:last-child{display:none}}
+@media (max-width:380px){
+  .site-lang-btn{padding:6px 8px}
+  .auth-user-name{max-width:46px}
+}
 </style>
 </head>
 <body>
@@ -3147,6 +3285,42 @@ footer.site-footer{
       <div class="site-lang" role="group" aria-label="ভাষা / Language">
         <button type="button" id="siteLangBn" class="site-lang-btn active" aria-pressed="true">বাংলা</button>
         <button type="button" id="siteLangEn" class="site-lang-btn" aria-pressed="false">EN</button>
+      </div>
+      <div class="auth-wrap" id="authWrap">
+        <button type="button" class="auth-btn" id="authOpenBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.6-5.4 8-5.4s6.5 1.8 8 5.4"/></svg>
+          <span><span data-i18n="authLogin">লগইন</span><span class="auth-long"> / <span data-i18n="authSignup">সাইন আপ</span></span></span>
+        </button>
+        <button type="button" class="auth-user-btn" id="authUserBtn" hidden aria-haspopup="menu" aria-expanded="false">
+          <span class="auth-avatar" id="authAvatar" aria-hidden="true">?</span>
+          <span class="auth-user-name" id="authUserName"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="auth-menu" id="authMenu" hidden role="menu">
+          <div class="auth-menu-head">
+            <span class="auth-avatar" id="authMenuAvatar" aria-hidden="true">?</span>
+            <span class="auth-menu-id">
+              <span class="auth-menu-name" id="authMenuName"></span><br>
+              <span class="auth-menu-email" id="authMenuEmail"></span>
+            </span>
+          </div>
+          <button type="button" class="auth-menu-item" data-auth-menu="profile" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.6-5.4 8-5.4s6.5 1.8 8 5.4"/></svg>
+            <span data-i18n="authProfile">আমার প্রোফাইল</span>
+          </button>
+          <button type="button" class="auth-menu-item" data-auth-menu="downloads" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span data-i18n="authDownloads">ডাউনলোড হিস্টোরি</span>
+          </button>
+          <button type="button" class="auth-menu-item" data-auth-menu="calls" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span data-i18n="authCallLinks">কল লিংক</span>
+          </button>
+          <button type="button" class="auth-menu-item danger" data-auth-menu="logout" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5.5A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H9"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+            <span data-i18n="authLogout">লগআউট</span>
+          </button>
+        </div>
       </div>
       <button type="button" class="site-menu-btn" id="siteMenuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="menuDrawer">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
@@ -3322,7 +3496,7 @@ footer.site-footer{
       </div>
       <div class="site-foot-bottom">
         <span data-i18n="footCopyright">© 2026 NexLink. All rights reserved.</span>
-        <span data-i18n="footVersion">সংস্করণ v31</span>
+        <span data-i18n="footVersion">সংস্করণ v33</span>
       </div>
     </div>
   </footer>
@@ -3354,7 +3528,7 @@ footer.site-footer{
     </div>
     <p class="tagline" id="heroTagline" data-i18n="tagline">পাবলিক পোস্টের লিংক পেস্ট করুন — কোয়ালিটি বেছে ডাউনলোড করুন। ফ্রি, লগইন লাগবে না।</p>
     <div class="chips" id="chips" aria-label="সমর্থিত প্ল্যাটফর্ম"></div>
-    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v31 · NexLink</span></div>
+    <div><span class="version-badge" data-i18n="versionBadge">সংস্করণ v33 · NexLink</span></div>
       <div class="web-hero-panel" aria-label="NexLink features">
         <button type="button" class="web-feat" data-enter="download">
           <span class="feature-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></span>
@@ -3831,7 +4005,7 @@ footer.site-footer{
       </div>
       <div class="site-foot-bottom">
         <span data-i18n="footCopyright">© 2026 NexLink. All rights reserved.</span>
-        <span data-i18n="footVersion">সংস্করণ v31</span>
+        <span data-i18n="footVersion">সংস্করণ v33</span>
       </div>
     </div>
   </footer>
@@ -3944,10 +4118,86 @@ footer.site-footer{
     <button type="button" class="close-btn" id="infoClose" data-i18n="installClose">বুঝেছি</button>
   </div>
 </div>
+
+<div class="modal-back" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal auth-modal">
+    <button type="button" class="auth-x" id="authClose" aria-label="বন্ধ করুন">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="brand-mark lg" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nexlinkLogo"/></svg></span>
+    <h2 id="authTitle" data-i18n="authWelcomeTitle">NexLink-এ স্বাগতম</h2>
+    <p class="auth-sub" data-i18n="authWelcomeSub">শুধু ইমেইল দিন — ইমেইলে ৬ সংখ্যার কোড যাবে, কোডটা বসালেই লগইন হয়ে যাবে। নতুন হলে অ্যাকাউন্টও খুলে যাবে।</p>
+    <div class="auth-error" id="authError" role="alert"></div>
+    <form id="authFormEmail" novalidate>
+      <div class="auth-field">
+        <label for="authEmail" data-i18n="authEmail">ইমেইল</label>
+        <div class="auth-input-row"><input id="authEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="আপনার ইমেইল লিখুন"></div>
+        <p class="auth-hint" data-i18n="authCodeHint">পাসওয়ার্ড লাগবে না — প্রতিবার ইমেইলে আসা কোড দিয়েই লগইন হবে।</p>
+      </div>
+      <button type="submit" class="auth-submit" id="authSendBtn" data-i18n="authSendCode">কোড পাঠান</button>
+    </form>
+    <form id="authFormCode" novalidate hidden>
+      <p class="auth-sent" id="authSentTo"></p>
+      <div class="auth-field">
+        <label for="authCode" data-i18n="authCodeLabel">ইমেইলে আসা ৬ সংখ্যার কোড</label>
+        <div class="auth-input-row code"><input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="6" placeholder="------" aria-label="৬ সংখ্যার কোড"></div>
+        <p class="auth-hint" data-i18n="authCodeSpamHint">কোড না এলে ইমেইলের Spam / Junk ফোল্ডারটাও দেখুন।</p>
+      </div>
+      <button type="submit" class="auth-submit" id="authVerifyBtn" data-i18n="authVerifyBtn">যাচাই করে লগইন করুন</button>
+      <div class="auth-alt-row">
+        <button type="button" class="auth-link-btn" id="authResendBtn" data-i18n="authResend">আবার কোড পাঠান</button>
+        <button type="button" class="auth-link-btn" id="authChangeEmailBtn" data-i18n="authChangeEmail">ইমেইল বদলান</button>
+      </div>
+    </form>
+    <button type="button" class="auth-guest" id="authGuestBtn" data-i18n="authGuest">অ্যাকাউন্ট ছাড়াই ব্যবহার করুন</button>
+    <p class="auth-note" data-i18n="authCodeNote">একই ইমেইল দিয়ে যেকোনো ফোনে কোড বসিয়ে লগইন করা যাবে।</p>
+  </div>
+</div>
+
+<div class="modal-back" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName">
+  <div class="modal auth-modal">
+    <button type="button" class="auth-x" id="profileClose" aria-label="বন্ধ করুন">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="profile-head">
+      <span class="auth-avatar" id="profileAvatar" aria-hidden="true">?</span>
+      <div class="profile-id">
+        <div class="profile-name" id="profileName"></div>
+        <div class="profile-email" id="profileEmail"></div>
+        <div class="profile-since" id="profileSince"></div>
+      </div>
+    </div>
+    <div class="auth-field" style="margin-top:18px">
+      <label for="profileNameInput" data-i18n="authNameLabel">আপনার নাম (কলে এই নাম দেখাবে)</label>
+      <div class="profile-name-row">
+        <div class="auth-input-row"><input id="profileNameInput" type="text" maxlength="40" autocomplete="name"></div>
+        <button type="button" class="profile-name-save" id="profileNameSave" data-i18n="authNameSave">নাম সেভ করুন</button>
+      </div>
+    </div>
+    <section class="profile-sec" id="profileDownloadsSec">
+      <div class="profile-sec-head">
+        <h3 data-i18n="authDownloads">ডাউনলোড হিস্টোরি</h3>
+        <button type="button" class="profile-go" id="profileGoDownloads" data-i18n="authOpenDownload">ডাউনলোডে যান</button>
+      </div>
+      <div class="profile-list" id="profileDownloadList"></div>
+    </section>
+    <section class="profile-sec" id="profileCallsSec">
+      <div class="profile-sec-head">
+        <h3 data-i18n="authCallLinks">কল লিংক</h3>
+        <button type="button" class="profile-go" id="profileGoCalls" data-i18n="authOpenCall">কলে যান</button>
+      </div>
+      <div class="profile-list" id="profileCallList"></div>
+    </section>
+    <button type="button" class="profile-logout" id="profileLogout" data-i18n="authLogout">লগআউট</button>
+    <button type="button" class="profile-delete" id="profileDelete" data-i18n="authDelete">অ্যাকাউন্ট মুছে ফেলুন</button>
+    <p class="auth-note" data-i18n="authProfileNote">একই ইমেইল দিয়ে যেকোনো ফোনে কোড বসিয়ে এই অ্যাকাউন্টে লগইন করা যাবে। ডাউনলোড ও কল হিস্টোরি এই ডিভাইসেই থাকে।</p>
+  </div>
+</div>
+<script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_dW5pZmllZC1yYW0tNTc4LmNsZXJrLmFjY291bnRzLmRldiQ" src="https://unified-ram-578.clerk.accounts.dev/npm/@clerk/clerk-js@5/dist/clerk.browser.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 "use strict";
-var APP_VERSION = 31;
+var APP_VERSION = 33;
 var $ = function(id){ return document.getElementById(id); };
 /* ---------------- Language (বাংলা / English) ----------------
    Default Bengali; ?lang=en opens in English. The choice lives only
@@ -4085,12 +4335,12 @@ bn:{
   xPhotoLabel:"ফটো {n}",
   ytAudioSub:"শুধু শব্দ · M4A",
   fallbackVideoOnly:" <b>খেয়াল করুন: এই সরাসরি ফাইলটায় শব্দ থাকবে না। শব্দসহ পেতে কম কোয়ালিটি (480p/360p) বেছে আবার ডাউনলোড করুন।</b>",
-    versionBadge:"সংস্করণ v31 · NexLink",
+    versionBadge:"সংস্করণ v33 · NexLink",
   footServices:"সেবা", footDownload:"ভিডিও ডাউনলোডার",
   footResources:"রিসোর্স", footGuide:"ব্যবহারের গাইড", footInstall:"অ্যাপ ইনস্টল",
   footCompany:"কোম্পানি", footAbout:"আমাদের সম্পর্কে",
   footLegal:"আইনি", footPrivacy:"গোপনীয়তা নীতি", footTerms:"শর্তাবলী",
-  footCopyright:"© 2026 NexLink. All rights reserved.", footVersion:"সংস্করণ v31",
+  footCopyright:"© 2026 NexLink. All rights reserved.", footVersion:"সংস্করণ v33",
   infoAboutTitle:"আমাদের সম্পর্কে",
   infoAboutBody:"<p><b>NexLink</b> — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল, সব এক লিংকে।</p><p>YouTube, Facebook, TikTok, X ও Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও কোয়ালিটি বেছে ডাউনলোড করুন, লাইভ ইন্টারনেট স্পিড টেস্ট করুন, আর ইউনিক লিংক দিয়ে সর্বোচ্চ ৬ জনের ফ্রি অডিও/ভিডিও কল করুন — লগইন ছাড়াই।</p>",
   infoPrivacyTitle:"গোপনীয়তা নীতি",
@@ -4360,7 +4610,7 @@ bn:{
   skipLink:"মূল কনটেন্টে যান",
   installShort:"ইনস্টল",
   homeHowTitle:"কীভাবে কাজ করে",
-  homeHowSub:"তিনটা সহজ ধাপেই সব কাজ — অ্যাকাউন্ট বা লগইন লাগবে না।",
+  homeHowSub:"তিনটা সহজ ধাপেই সব কাজ — চাইলে অ্যাকাউন্ট খুলতে পারেন, না খুললেও চলবে।",
   homeStep1h:"ফিচার বেছে নিন",
   homeStep1p:"ডাউনলোড, স্পিড টেস্ট বা ফ্রি কল — উপরের কার্ড বা মেনু থেকে যেটা দরকার সেটাতে চাপুন।",
   homeStep2h:"লিংক দিন বা শুরু করুন",
@@ -4370,14 +4620,14 @@ bn:{
   homeWhyTitle:"কেন NexLink",
   homeWhySub:"এক লিংকেই তিনটা দরকারি টুল — সহজ, ফ্রি আর সবার জন্য।",
   why1h:"সম্পূর্ণ ফ্রি", why1p:"ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — কোনোটাতেই টাকা লাগে না।",
-  why2h:"অ্যাকাউন্ট লাগবে না", why2p:"লগইন বা সাইন-আপ ছাড়াই সরাসরি ব্যবহার শুরু করুন।",
+  why2h:"অ্যাকাউন্ট ঐচ্ছিক", why2p:"লগইন ছাড়াই সব ব্যবহার করুন — চাইলে ইমেইল দিয়ে অ্যাকাউন্ট খুলে ডাউনলোড ও কল হিস্টোরি নিজের নামে রাখুন।",
   why3h:"সব ডিভাইসে চলে", why3p:"ফোন, ট্যাব বা কম্পিউটার — যেই ডিভাইসেই খুলুন, ঠিকমতো দেখাবে। হোম স্ক্রিনে অ্যাপের মতো ইনস্টলও করা যায়।",
   why4h:"গোপনীয়তা সুরক্ষিত", why4p:"আপনার লিংক এই সাইটের কোনো সার্ভারে জমা থাকে না, আর কলে কোনো রেকর্ডিং হয় না।",
   homeFaqSub:"সবচেয়ে বেশি জিজ্ঞেস করা প্রশ্নগুলোর উত্তর।",
   homeFaq1q:"NexLink কি ফ্রি?",
   homeFaq1a:"হ্যাঁ, সম্পূর্ণ ফ্রি। ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — কোনো ফিচারেই টাকা লাগে না। শুধু আপনার নিজের ইন্টারনেট ডেটা খরচ হবে।",
   homeFaq2q:"অ্যাকাউন্ট বা লগইন লাগবে কি?",
-  homeFaq2a:"না। কোনো অ্যাকাউন্ট, লগইন বা সাইন-আপ ছাড়াই সব ফিচার ব্যবহার করা যায়। কলের জন্য শুধু আপনার নামটা একবার লিখলেই হয়, যাতে বন্ধুরা বুঝতে পারে কে কল করছে।",
+  homeFaq2a:"না, লাগবে না — অ্যাকাউন্ট ছাড়াই সব ফিচার ব্যবহার করা যায়। চাইলে শুধু ইমেইল দিয়ে অ্যাকাউন্ট খুলতে পারেন: ইমেইলে ৬ সংখ্যার কোড যাবে, কোডটা বসালেই লগইন হয়ে যাবে, পাসওয়ার্ড লাগবে না। তখন ডাউনলোড হিস্টোরি আর কল লিংক আপনার অ্যাকাউন্টের নামে থাকবে, আর কলে আপনার নামটা নিজে থেকেই বসে যাবে। একই ইমেইল দিয়ে যেকোনো ফোনে লগইন করা যাবে।",
   homeFaq3q:"কোন কোন প্ল্যাটফর্ম থেকে ডাউনলোড করা যায়?",
   homeFaq3a:"YouTube, Facebook, TikTok, X (Twitter) আর Instagram-এর পাবলিক ভিডিও, রিল, ফটো ও অডিও ডাউনলোড করা যায়। প্রাইভেট পোস্ট বা লগইন লাগে এমন কনটেন্ট নামানো যাবে না।",
   homeFaq4q:"ফ্রি কলে কি ইন্টারনেট লাগবে?",
@@ -4391,6 +4641,43 @@ bn:{
   homeContactSub:"কোনো সমস্যা, মতামত বা পরামর্শ থাকলে জানান — ইমেইল বা সোশ্যাল মিডিয়ায় মেসেজ করুন।",
   homeContactEmail:"ইমেইল",
   homeContactFb:"Facebook-এ মেসেজ করুন",
+  authLogin:"লগইন", authSignup:"সাইন আপ", authWelcomeTitle:"NexLink-এ স্বাগতম",
+  authWelcomeSub:"শুধু ইমেইল দিন — ইমেইলে ৬ সংখ্যার কোড যাবে, কোডটা বসালেই লগইন হয়ে যাবে। নতুন হলে অ্যাকাউন্টও খুলে যাবে।",
+  authEmail:"ইমেইল", authEmailPh:"আপনার ইমেইল লিখুন",
+  authCodeHint:"পাসওয়ার্ড লাগবে না — প্রতিবার ইমেইলে আসা কোড দিয়েই লগইন হবে।",
+  authSendCode:"কোড পাঠান", authSending:"কোড পাঠানো হচ্ছে…",
+  authSentTo:"কোড পাঠানো হয়েছে <b>{email}</b> ঠিকানায়। ইমেইল চেক করে ৬ সংখ্যার কোডটা এখানে বসান।",
+  authCodeLabel:"ইমেইলে আসা ৬ সংখ্যার কোড", authCodeAria:"৬ সংখ্যার কোড",
+  authCodeSpamHint:"কোড না এলে ইমেইলের Spam / Junk ফোল্ডারটাও দেখুন।",
+  authVerifyBtn:"যাচাই করে লগইন করুন", authVerifying:"যাচাই হচ্ছে…",
+  authResend:"আবার কোড পাঠান", authResendIn:"আবার কোড পাঠানো যাবে {n} সেকেন্ড পর",
+  authResent:"নতুন কোড পাঠানো হয়েছে ✓",
+  authChangeEmail:"ইমেইল বদলান",
+  authGuest:"অ্যাকাউন্ট ছাড়াই ব্যবহার করুন",
+  authCodeNote:"একই ইমেইল দিয়ে যেকোনো ফোনে কোড বসিয়ে লগইন করা যাবে।",
+  authProfileNote:"একই ইমেইল দিয়ে যেকোনো ফোনে কোড বসিয়ে এই অ্যাকাউন্টে লগইন করা যাবে। ডাউনলোড ও কল হিস্টোরি এই ডিভাইসেই থাকে।",
+  authErrEmail:"সঠিক ইমেইল ঠিকানা লিখুন।",
+  authErrCodeShort:"৬ সংখ্যার কোডটা বসান।",
+  authErrCodeWrong:"কোডটা মিলছে না — ইমেইলের কোডটা দেখে আবার বসান।",
+  authErrCodeExpired:"কোডের মেয়াদ শেষ — আবার কোড পাঠান।",
+  authErrRate:"অনেকবার চেষ্টা হয়েছে — একটু পরে আবার চেষ্টা করুন।",
+  authErrNetwork:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।",
+  authErrLoad:"লগইন সিস্টেম এখনো লোড হয়নি — একটু পরে আবার চেষ্টা করুন।",
+  authErrGeneric:"কিছু একটা সমস্যা হয়েছে — আবার চেষ্টা করুন।",
+  authWorking:"এক মুহূর্ত…",
+  authWelcomeBack:"স্বাগতম, {name} ✓", authCreated:"অ্যাকাউন্ট খোলা হয়েছে ✓ স্বাগতম, {name}",
+  authLoggedOut:"লগআউট হয়ে গেছে ✓",
+  authProfile:"আমার প্রোফাইল", authDownloads:"ডাউনলোড হিস্টোরি",
+  authCallLinks:"কল লিংক", authLogout:"লগআউট",
+  authNameLabel:"আপনার নাম (কলে এই নাম দেখাবে)", authNameSave:"নাম সেভ করুন",
+  authNameSaved:"নাম সেভ হয়েছে ✓", authNameErr:"নাম লিখুন।",
+  authMemberSince:"অ্যাকাউন্ট খোলা হয়েছে: {when}",
+  authNoDownloads:"এখনো কোনো ডাউনলোড হিস্টোরি নেই।",
+  authNoCalls:"এখনো কোনো কল লিংক নেই।",
+  authOpenDownload:"ডাউনলোডে যান", authOpenCall:"কলে যান",
+  authDelete:"অ্যাকাউন্ট মুছে ফেলুন", authDeleteConfirm:"নিশ্চিত? আবার চাপুন — অ্যাকাউন্ট মুছে যাবে",
+  authDeleted:"অ্যাকাউন্ট মুছে ফেলা হয়েছে ✓",
+  authClose:"বন্ধ করুন",
   welcomeFooter:"NexLink — ডাউনলোড, স্পিড টেস্ট আর ফ্রি কল — সব এক লিংকে। শুধু নিজের ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করুন এবং কনটেন্ট নির্মাতার অধিকারকে সম্মান করুন।"
 },
 en:{
@@ -4523,12 +4810,12 @@ en:{
   xPhotoLabel:"Photo {n}",
   ytAudioSub:"Sound only · M4A",
   fallbackVideoOnly:" <b>Note: this direct file has no sound. For sound, pick a lower quality (480p/360p) and download again.</b>",
-    versionBadge:"Version v31 · NexLink",
+    versionBadge:"Version v33 · NexLink",
   footServices:"SERVICES", footDownload:"Video Downloader",
   footResources:"RESOURCES", footGuide:"User Guide", footInstall:"Install App",
   footCompany:"COMPANY", footAbout:"About Us",
   footLegal:"LEGAL", footPrivacy:"Privacy Policy", footTerms:"Terms of Service",
-  footCopyright:"© 2026 NexLink. All rights reserved.", footVersion:"Version v31",
+  footCopyright:"© 2026 NexLink. All rights reserved.", footVersion:"Version v33",
   infoAboutTitle:"About Us",
   infoAboutBody:"<p><b>NexLink</b> — download, speed test and free calls, all in one link.</p><p>Download public videos, reels, photos and audio from YouTube, Facebook, TikTok, X and Instagram in the quality you choose, run a live internet speed test, and make free audio/video group calls for up to 6 people with one unique link — no login needed.</p>",
   infoPrivacyTitle:"Privacy Policy",
@@ -4798,7 +5085,7 @@ en:{
   skipLink:"Skip to main content",
   installShort:"Install",
   homeHowTitle:"How it works",
-  homeHowSub:"Everything in three easy steps — no account or login needed.",
+  homeHowSub:"Everything in three easy steps — an account is optional.",
   homeStep1h:"Pick a feature",
   homeStep1p:"Download, speed test or free call — tap the one you need from the cards above or the menu.",
   homeStep2h:"Paste a link or start",
@@ -4808,14 +5095,14 @@ en:{
   homeWhyTitle:"Why NexLink",
   homeWhySub:"Three useful tools in one link — simple, free and for everyone.",
   why1h:"Completely free", why1p:"Download, speed test and free calls — none of them cost anything.",
-  why2h:"No account needed", why2p:"Start using it right away, with no login or sign-up.",
+  why2h:"Account is optional", why2p:"Use everything without logging in — or log in with an email code to keep your download and call history under your name.",
   why3h:"Works on every device", why3p:"Phone, tablet or computer — it fits properly on whichever device you open it. You can also install it on your home screen like an app.",
   why4h:"Privacy protected", why4p:"Your links are not stored on any server of this site, and calls are never recorded.",
   homeFaqSub:"Answers to the questions people ask most.",
   homeFaq1q:"Is NexLink free?",
   homeFaq1a:"Yes, completely free. Download, speed test and free calls — no feature costs anything. Only your own internet data is used.",
   homeFaq2q:"Do I need an account or login?",
-  homeFaq2a:"No. Every feature works without an account, login or sign-up. For calls you only write your name once, so friends know who is calling.",
+  homeFaq2a:"No. Every feature works without an account, login or sign-up. If you want an account, just enter your email: a 6-digit code is sent to it, and entering the code logs you in — no password. Your download history and call links then stay under your account, your name is filled in for calls automatically, and you can log in on any phone with the same email.",
   homeFaq3q:"Which platforms can I download from?",
   homeFaq3a:"Public videos, reels, photos and audio from YouTube, Facebook, TikTok, X (Twitter) and Instagram. Private posts or content that needs a login cannot be downloaded.",
   homeFaq4q:"Does the free call need internet?",
@@ -4829,6 +5116,43 @@ en:{
   homeContactSub:"Problems, feedback or suggestions? Let us know — send an email or message on social media.",
   homeContactEmail:"Email",
   homeContactFb:"Message on Facebook",
+  authLogin:"Log in", authSignup:"Sign up", authWelcomeTitle:"Welcome to NexLink",
+  authWelcomeSub:"Just enter your email — a 6-digit code will be sent to it. Enter the code and you are in. New here? Your account is created at the same time.",
+  authEmail:"Email", authEmailPh:"Write your email",
+  authCodeHint:"No password needed — you log in with the code sent to your email, every time.",
+  authSendCode:"Send code", authSending:"Sending code…",
+  authSentTo:"A code was sent to <b>{email}</b>. Check your email and enter the 6-digit code here.",
+  authCodeLabel:"6-digit code from your email", authCodeAria:"6-digit code",
+  authCodeSpamHint:"If the code does not arrive, check your Spam / Junk folder too.",
+  authVerifyBtn:"Verify and log in", authVerifying:"Verifying…",
+  authResend:"Send code again", authResendIn:"You can resend in {n} seconds",
+  authResent:"A new code was sent ✓",
+  authChangeEmail:"Change email",
+  authGuest:"Continue without an account",
+  authCodeNote:"You can log in on any phone with the same email and code.",
+  authProfileNote:"You can log in to this account on any phone with the same email and code. Download and call history stay on this device.",
+  authErrEmail:"Write a valid email address.",
+  authErrCodeShort:"Enter the 6-digit code.",
+  authErrCodeWrong:"That code does not match — check the code in your email and try again.",
+  authErrCodeExpired:"That code has expired — send a new code.",
+  authErrRate:"Too many tries — please wait a little and try again.",
+  authErrNetwork:"No internet connection — check your connection and try again.",
+  authErrLoad:"The login system has not loaded yet — please try again in a moment.",
+  authErrGeneric:"Something went wrong — please try again.",
+  authWorking:"One moment…",
+  authWelcomeBack:"Welcome, {name} ✓", authCreated:"Account created ✓ Welcome, {name}",
+  authLoggedOut:"Logged out ✓",
+  authProfile:"My profile", authDownloads:"Download history",
+  authCallLinks:"Call links", authLogout:"Log out",
+  authNameLabel:"Your name (shown in calls)", authNameSave:"Save name",
+  authNameSaved:"Name saved ✓", authNameErr:"Write a name.",
+  authMemberSince:"Account created: {when}",
+  authNoDownloads:"No download history yet.",
+  authNoCalls:"No call links yet.",
+  authOpenDownload:"Go to downloads", authOpenCall:"Go to calls",
+  authDelete:"Delete account", authDeleteConfirm:"Sure? Tap again — the account will be deleted",
+  authDeleted:"Account deleted ✓",
+  authClose:"Close",
   welcomeFooter:"NexLink — download, speed test and free calls — all in one link. Download only for your own personal use, and respect the content creator's rights."
 }};
 function t(key, vars){
@@ -5635,7 +5959,7 @@ function loadPersisted(){
             return r && typeof r.url === "string" &&
                    typeof r.title === "string" &&
                    typeof r.platform === "string";
-          }).slice(0, 6);
+          }).slice(0, 30);
       }
     }
   }catch(e){}
@@ -5666,7 +5990,7 @@ function persistSnapshot(snap){
   savePersisted();
 }
 function persistRecent(){
-  loadPersisted().recent = recentItems.slice(0, 6);
+  loadPersisted().recent = recentItems.slice(0, 30);
   savePersisted();
 }
 function forgetPersistedResult(){
@@ -8428,7 +8752,8 @@ function callHistoryLoad(){
         mode:o.mode === "audio" ? "audio" : "video",
         createdAt:Number(o.createdAt) || 0,
         lastUsedAt:Number(o.lastUsedAt) || Number(o.createdAt) || 0,
-        label:String(o.label || "").slice(0, 60)
+        label:String(o.label || "").slice(0, 60),
+        owner:String(o.owner || "guest")
       });
     });
     out.sort(function(a, b){ return b.createdAt - a.createdAt; });
@@ -8446,11 +8771,15 @@ function callHistoryUpsert(room, mode, createdAt){
   if(found){
     found.mode = mode === "audio" ? "audio" : "video";
     found.lastUsedAt = Date.now();
+    if((!found.owner || found.owner === "guest") &&
+       typeof authOwnerKey === "function" && authOwnerKey() !== "guest")
+      found.owner = authOwnerKey();
     if(!found.createdAt && createdAt) found.createdAt = createdAt;
   } else {
     list.unshift({
       room:room, mode:mode === "audio" ? "audio" : "video",
-      createdAt:createdAt || Date.now(), lastUsedAt:Date.now(), label:""
+      createdAt:createdAt || Date.now(), lastUsedAt:Date.now(), label:"",
+      owner:(typeof authOwnerKey === "function") ? authOwnerKey() : "guest"
     });
   }
   callHistorySave(list.slice(0, 50));
@@ -10413,7 +10742,10 @@ function renderCallHistory(){
   if(active && active.classList &&
      active.classList.contains("hist-label-input")) return;
   var st = callState;
-  var list = callHistoryLoad();
+  var owner = (typeof authOwnerKey === "function") ? authOwnerKey() : "guest";
+  var list = callHistoryLoad().filter(function(o){
+    return (o.owner || "guest") === owner;
+  });
   var saved = callLoadHost();
   var activeRoom = (st.role === "host" && st.room) ? st.room
     : (saved ? saved.room : "");
@@ -10737,7 +11069,10 @@ $("callClearAllBtn").addEventListener("click", function(){
   if(Date.now() < callClearAllArmUntil){
     callClearAllArmUntil = 0;
     clearTimeout(callClearAllArmTimer);
-    callHistorySave([]);
+    callHistorySave(callHistoryLoad().filter(function(o){
+      return (o.owner || "guest") !==
+        ((typeof authOwnerKey === "function") ? authOwnerKey() : "guest");
+    }));
     if(callState.role === "host" &&
        (callState.phase === "waiting" ||
         callState.phase === "connecting" ||
@@ -10963,7 +11298,7 @@ var pendingSearch = false, lastSearchUrl = "";
 var SEARCH_WATCHDOG_MS = 150000;
 /* Recent downloads are restored from this browser's localStorage
    (see Persistence above), so a refresh keeps the list too. */
-var recentItems = loadPersisted().recent.slice(0, 6);
+var recentItems = loadPersisted().recent.slice(0, 30);
 
 var statusState = null; /* {step, platform} while a search runs */
 var lastErrorFn = null;
@@ -11025,7 +11360,11 @@ input.addEventListener("paste", function(){
 
 function renderRecent(){
   var list = $("recentList"); list.innerHTML = "";
-  recentItems.forEach(function(r){
+  var owner = (typeof authOwnerKey === "function") ? authOwnerKey() : "guest";
+  var mine = recentItems.filter(function(r){
+    return (r.owner || "guest") === owner;
+  }).slice(0, 6);
+  mine.forEach(function(r){
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = platName(r.platform) + " · " + r.title;
@@ -11035,12 +11374,16 @@ function renderRecent(){
     });
     list.appendChild(b);
   });
-  $("recent").classList.toggle("show", recentItems.length > 0);
+  $("recent").classList.toggle("show", mine.length > 0);
 }
 function addRecent(url, title, platform){
-  recentItems = recentItems.filter(function(r){ return r.url !== url; });
-  recentItems.unshift({url:url, title:title || platName(platform), platform:platform});
-  recentItems = recentItems.slice(0, 6);
+  var owner = (typeof authOwnerKey === "function") ? authOwnerKey() : "guest";
+  recentItems = recentItems.filter(function(r){
+    return !(r.url === url && (r.owner || "guest") === owner);
+  });
+  recentItems.unshift({url:url, title:title || platName(platform),
+                       platform:platform, owner:owner, at:Date.now()});
+  recentItems = recentItems.slice(0, 30);
   renderRecent();
   persistRecent();
 }
@@ -11275,6 +11618,7 @@ function applyLang(lang, updateUrl){
   $("menuNameInput").placeholder = t("callNamePlaceholder");
   $("menuNameInput").setAttribute("aria-label", t("callNamePlaceholder"));
   renderCall();
+  if(typeof authRender === "function") authRender();
   if(currentDownload){
     $("downloadBarText").textContent = downloadBarText(currentDownload);
     $("downloadCancelBtn").textContent = currentDownload.cancelled
@@ -11406,6 +11750,659 @@ $("installClose").addEventListener("click", function(){
 $("installModal").addEventListener("click", function(e){
   if(e.target === this) this.classList.remove("show");
 });
+
+
+/* ---------------- Email-code login / sign-up (v33) ----------------
+   Real accounts via Clerk (email_code only, no password):
+   enter email -> 6-digit code is emailed -> enter code -> in.
+   The same flow covers sign-up and login: an existing email
+   goes through signIn, a new email through signUp, and the
+   user never has to choose. Only Clerk's publishable key is
+   in this page (safe to expose); sessions persist via Clerk.
+   Guest use needs no account at all. Download history + call
+   links are stamped with the owner (account email, or
+   "guest") and only the current owner's history is shown;
+   guest history is claimed on login. The old v32 device-only
+   password accounts are removed on first load. */
+var authCurrent = null; /* {email, name, createdAt} */
+var authDeleteArmUntil = 0;
+var authPending = null; /* {mode, email, signIn, signUp, emailAddressId} */
+var authLastEmail = "";
+var authBusyKind = ""; /* "", "send", "verify", "resend" */
+var authResendUntil = 0;
+var authResendTimer = null;
+var clerkReadyPromise = null;
+function authOwnerKey(){ return authCurrent ? authCurrent.email : "guest"; }
+function authNameFromEmail(email){
+  var prefix = String(email || "").split("@")[0]
+    .replace(/[._-]+/g, " ").replace(/\s+/g, " ").trim();
+  if(!prefix) return "NexLink User";
+  return prefix.replace(/(^|\s)\S/g, function(c){ return c.toUpperCase(); })
+               .slice(0, 40);
+}
+function authValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+function authInitial(name, email){
+  var src = String(name || email || "?").trim();
+  return (src.charAt(0) || "?").toUpperCase();
+}
+function authClaimGuestHistory(email){
+  var changed = false;
+  recentItems.forEach(function(r){
+    if(!r.owner || r.owner === "guest"){ r.owner = email; changed = true; }
+  });
+  if(changed) persistRecent();
+  var calls = callHistoryLoad(), callChanged = false;
+  calls.forEach(function(o){
+    if(!o.owner || o.owner === "guest"){ o.owner = email; callChanged = true; }
+  });
+  if(callChanged) callHistorySave(calls);
+}
+/* ClerkJS loads async; wait for it, then load() once. A failed
+   load clears the cached promise so the next tap retries, and
+   guest features never depend on any of this. */
+function clerkInstance(){
+  return (window.Clerk && typeof window.Clerk.load === "function")
+    ? window.Clerk : null;
+}
+function authClerkReady(){
+  if(clerkReadyPromise) return clerkReadyPromise;
+  clerkReadyPromise = new Promise(function(resolve, reject){
+    var started = Date.now();
+    (function poll(){
+      var clerk = clerkInstance();
+      if(clerk){
+        clerk.load().then(function(){ resolve(clerk); },
+          function(err){ clerkReadyPromise = null; reject(err); });
+        return;
+      }
+      if(Date.now() - started > 20000){
+        clerkReadyPromise = null;
+        reject(new Error("clerk_load_timeout"));
+        return;
+      }
+      setTimeout(poll, 150);
+    })();
+  });
+  return clerkReadyPromise;
+}
+function authErrCodes(err){
+  var list = (err && err.errors) || [];
+  return list.map(function(e){ return e && e.code; }).filter(Boolean);
+}
+function authHasCode(err, code){
+  return authErrCodes(err).indexOf(code) !== -1;
+}
+function authMapError(err, context){
+  var codes = authErrCodes(err);
+  function has(c){ return codes.indexOf(c) !== -1; }
+  if(err && err.message === "clerk_load_timeout") return "authErrLoad";
+  if(has("verification_expired") || has("verification_already_verified"))
+    return "authErrCodeExpired";
+  if(has("too_many_requests") || has("rate_limit_exceeded") ||
+     (err && err.status === 429)) return "authErrRate";
+  if(has("form_code_incorrect") || has("verification_failed"))
+    return "authErrCodeWrong";
+  if(has("form_param_format_invalid"))
+    return context === "code" ? "authErrCodeWrong" : "authErrEmail";
+  if(has("form_identifier_not_found") || has("form_identifier_exists") ||
+     has("session_exists")) return "authErrGeneric";
+  var msg = String((err && err.message) || "");
+  if(/failed to fetch|network|load failed/i.test(msg))
+    return "authErrNetwork";
+  return "authErrGeneric";
+}
+function authUserInfo(user){
+  var email = "";
+  if(user.primaryEmailAddress)
+    email = user.primaryEmailAddress.emailAddress || "";
+  if(!email && user.emailAddresses && user.emailAddresses[0])
+    email = user.emailAddresses[0].emailAddress || "";
+  email = String(email).trim().toLowerCase();
+  var meta = user.unsafeMetadata || {};
+  var name = String(meta.displayName || user.fullName || "").trim() ||
+             authNameFromEmail(email);
+  var createdAt = user.createdAt
+    ? new Date(user.createdAt).getTime() : 0;
+  return {email:email, name:name.slice(0, 40),
+          createdAt:isNaN(createdAt) ? 0 : createdAt};
+}
+function authSyncFromClerk(toastKey){
+  var clerk = clerkInstance();
+  var user = clerk && clerk.user;
+  if(!user){
+    if(authCurrent){
+      authCurrent = null;
+      $("authMenu").hidden = true;
+      $("profileModal").classList.remove("show");
+      authRender();
+      authRefreshHistories();
+    }
+    return;
+  }
+  var info = authUserInfo(user);
+  if(!info.email) return;
+  var changed = !authCurrent || authCurrent.email !== info.email;
+  authCurrent = info;
+  if(changed){
+    authClaimGuestHistory(info.email);
+    /* Account name becomes the free-call name automatically. */
+    callSaveName(info.name);
+    ["callNameInput", "callJoinNameInput", "callStageNameInput"]
+      .forEach(function(id){ if($(id)) $(id).value = info.name; });
+  }
+  authRender();
+  authRefreshHistories();
+  if(toastKey) toast(t(toastKey, {name:info.name}), 4500);
+}
+function authRender(){
+  var loggedIn = !!authCurrent;
+  $("authOpenBtn").hidden = loggedIn;
+  $("authUserBtn").hidden = !loggedIn;
+  if(!loggedIn) $("authMenu").hidden = true;
+  if(loggedIn){
+    var initial = authInitial(authCurrent.name, authCurrent.email);
+    $("authAvatar").textContent = initial;
+    $("authUserName").textContent = authCurrent.name;
+    $("authUserBtn").setAttribute("aria-label",
+      authCurrent.name + " — " + t("authProfile"));
+    $("authMenuAvatar").textContent = initial;
+    $("authMenuName").textContent = authCurrent.name;
+    $("authMenuEmail").textContent = authCurrent.email;
+  }
+  $("authEmail").placeholder = t("authEmailPh");
+  $("authCode").setAttribute("aria-label", t("authCodeAria"));
+  $("authSendBtn").textContent =
+    t(authBusyKind === "send" ? "authSending" : "authSendCode");
+  $("authVerifyBtn").textContent =
+    t(authBusyKind === "verify" ? "authVerifying" : "authVerifyBtn");
+  if(authPending)
+    $("authSentTo").innerHTML =
+      t("authSentTo", {email:esc(authPending.email)});
+  authUpdateResendBtn();
+  $("profileNameInput").setAttribute("aria-label", t("authNameLabel"));
+  $("authClose").setAttribute("aria-label", t("authClose"));
+  $("profileClose").setAttribute("aria-label", t("authClose"));
+  if(loggedIn && $("profileModal").classList.contains("show"))
+    authRenderProfile();
+}
+function authRefreshHistories(){
+  renderRecent();
+  if(typeof renderCallHistory === "function") renderCallHistory();
+}
+function authError(key){
+  var box = $("authError");
+  box.textContent = key ? t(key) : "";
+  box.classList.toggle("show", !!key);
+}
+function authBusy(kind){
+  authBusyKind = kind || "";
+  var busy = !!authBusyKind;
+  $("authSendBtn").disabled = busy;
+  $("authVerifyBtn").disabled = busy;
+  $("authChangeEmailBtn").disabled = busy;
+  $("authGuestBtn").disabled = busy;
+  authRender();
+}
+function authUpdateResendBtn(){
+  var btn = $("authResendBtn");
+  if(!btn) return;
+  var left = Math.ceil((authResendUntil - Date.now()) / 1000);
+  if(authBusyKind === "resend"){
+    btn.disabled = true;
+    btn.textContent = t("authSending");
+  } else if(left > 0){
+    btn.disabled = true;
+    btn.textContent = t("authResendIn", {n:numFmt(left)});
+  } else {
+    btn.disabled = !!authBusyKind;
+    btn.textContent = t("authResend");
+  }
+}
+function authStartResendTimer(){
+  authResendUntil = Date.now() + 30000;
+  if(authResendTimer) clearInterval(authResendTimer);
+  authUpdateResendBtn();
+  authResendTimer = setInterval(function(){
+    authUpdateResendBtn();
+    if(Date.now() >= authResendUntil){
+      clearInterval(authResendTimer);
+      authResendTimer = null;
+    }
+  }, 500);
+}
+function authStopResendTimer(){
+  if(authResendTimer) clearInterval(authResendTimer);
+  authResendTimer = null;
+  authResendUntil = 0;
+}
+function authShowEmailStep(){
+  $("authFormEmail").hidden = false;
+  $("authFormCode").hidden = true;
+  authError("");
+}
+function authShowCodeStep(){
+  $("authFormEmail").hidden = true;
+  $("authFormCode").hidden = false;
+  authError("");
+  $("authCode").value = "";
+  authRender();
+  setTimeout(function(){ $("authCode").focus(); }, 60);
+}
+function authOpen(){
+  if(authCurrent){ authOpenProfile(); return; }
+  authPending = null;
+  authStopResendTimer();
+  authShowEmailStep();
+  if(authLastEmail && !$("authEmail").value)
+    $("authEmail").value = authLastEmail;
+  $("authModal").classList.add("show");
+  /* Warm up Clerk while the user types their email. */
+  authClerkReady().then(function(){ authSyncFromClerk(null); })
+    .catch(function(){});
+  setTimeout(function(){ $("authEmail").focus(); }, 60);
+}
+function authCloseModal(){
+  $("authModal").classList.remove("show");
+  authError("");
+  $("authCode").value = "";
+  authPending = null;
+  authStopResendTimer();
+  authBusy("");
+}
+/* Existing email: signIn + email_code first factor. */
+function authStartSignIn(clerk, email, allowSignUpFallback){
+  return clerk.client.signIn.create({identifier:email})
+    .then(function(signIn){
+      var factor = (signIn.supportedFirstFactors || [])
+        .filter(function(f){ return f.strategy === "email_code"; })[0];
+      if(!factor) throw new Error("email_code_unavailable");
+      return signIn.prepareFirstFactor({strategy:"email_code",
+        emailAddressId:factor.emailAddressId})
+        .then(function(prepared){
+          authPending = {mode:"signin", email:email,
+            signIn:prepared || signIn,
+            emailAddressId:factor.emailAddressId};
+        });
+    })
+    .catch(function(err){
+      if(allowSignUpFallback &&
+         (authHasCode(err, "form_identifier_not_found") ||
+          authHasCode(err, "identifier_not_found")))
+        return authStartSignUp(clerk, email, false);
+      throw err;
+    });
+}
+/* New email: signUp + email verification code. */
+function authStartSignUp(clerk, email, allowSignInFallback){
+  return clerk.client.signUp.create({emailAddress:email})
+    .then(function(signUp){
+      return signUp.prepareEmailAddressVerification(
+        {strategy:"email_code"})
+        .then(function(prepared){
+          authPending = {mode:"signup", email:email,
+            signUp:prepared || signUp};
+        });
+    })
+    .catch(function(err){
+      if(allowSignInFallback &&
+         authHasCode(err, "form_identifier_exists"))
+        return authStartSignIn(clerk, email, false);
+      throw err;
+    });
+}
+function authSendCode(email){
+  authBusy("send");
+  authError("");
+  authClerkReady().then(function(clerk){
+    if(clerk.user){
+      authBusy("");
+      authCloseModal();
+      authSyncFromClerk(null);
+      return null;
+    }
+    return authStartSignIn(clerk, email, true);
+  }).then(function(){
+    if(!authPending) return;
+    authBusy("");
+    authShowCodeStep();
+    authStartResendTimer();
+  }).catch(function(err){
+    authBusy("");
+    authError(authMapError(err, "email"));
+  });
+}
+function authResendCode(){
+  if(!authPending || authBusyKind) return;
+  var email = authPending.email;
+  authBusy("resend");
+  authError("");
+  var resend;
+  if(authPending.mode === "signup" && authPending.signUp){
+    /* Re-prepare on the same sign-up attempt. */
+    resend = authPending.signUp.prepareEmailAddressVerification(
+      {strategy:"email_code"}).then(function(prepared){
+        if(prepared) authPending.signUp = prepared;
+      });
+  } else {
+    resend = authClerkReady().then(function(clerk){
+      return authStartSignIn(clerk, email, true);
+    });
+  }
+  resend.then(function(){
+    authBusy("");
+    authShowCodeStep();
+    authStartResendTimer();
+    toast(t("authResent"), 3500);
+  }).catch(function(err){
+    authBusy("");
+    authError(authMapError(err, "code"));
+    authUpdateResendBtn();
+  });
+}
+function authVerifyCode(code){
+  if(!authPending){ authShowEmailStep(); return; }
+  var mode = authPending.mode;
+  authBusy("verify");
+  authError("");
+  var attempt = mode === "signup"
+    ? authPending.signUp.attemptEmailAddressVerification({code:code})
+    : authPending.signIn.attemptFirstFactor(
+        {strategy:"email_code", code:code});
+  attempt.then(function(res){
+    if(!res || res.status !== "complete" || !res.createdSessionId)
+      throw new Error("auth_incomplete");
+    return authClerkReady().then(function(clerk){
+      return clerk.setActive({session:res.createdSessionId});
+    });
+  }).then(function(){
+    authBusy("");
+    authPending = null;
+    authStopResendTimer();
+    authCloseModal();
+    authSyncFromClerk(mode === "signup" ? "authCreated"
+                                        : "authWelcomeBack");
+  }).catch(function(err){
+    authBusy("");
+    authError(authMapError(err, "code"));
+    $("authCode").focus();
+    $("authCode").select();
+  });
+}
+function authLogout(){
+  $("authMenu").hidden = true;
+  $("profileModal").classList.remove("show");
+  authClerkReady().then(function(clerk){
+    return clerk.signOut();
+  }).then(function(){
+    authCurrent = null;
+    authRender();
+    authRefreshHistories();
+    toast(t("authLoggedOut"), 3500);
+  }).catch(function(){
+    toast(t("authErrGeneric"), 3500);
+    authSyncFromClerk(null);
+  });
+}
+$("authOpenBtn").addEventListener("click", authOpen);
+$("authClose").addEventListener("click", authCloseModal);
+$("authGuestBtn").addEventListener("click", authCloseModal);
+$("authModal").addEventListener("click", function(e){
+  if(e.target === this) authCloseModal();
+});
+$("authFormEmail").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(authBusyKind) return;
+  var email = $("authEmail").value.trim().toLowerCase();
+  if(!authValidEmail(email)){
+    authError("authErrEmail");
+    $("authEmail").focus();
+    return;
+  }
+  authLastEmail = email;
+  authSendCode(email);
+});
+$("authFormCode").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(authBusyKind) return;
+  var code = $("authCode").value.replace(/\D/g, "");
+  if(code.length !== 6){
+    authError("authErrCodeShort");
+    $("authCode").focus();
+    return;
+  }
+  authVerifyCode(code);
+});
+$("authCode").addEventListener("input", function(){
+  var digits = this.value.replace(/\D/g, "").slice(0, 6);
+  if(this.value !== digits) this.value = digits;
+  if(digits.length === 6 && !authBusyKind && authPending)
+    authVerifyCode(digits);
+});
+$("authResendBtn").addEventListener("click", authResendCode);
+$("authChangeEmailBtn").addEventListener("click", function(){
+  if(authBusyKind) return;
+  authPending = null;
+  authStopResendTimer();
+  authShowEmailStep();
+  setTimeout(function(){ $("authEmail").focus(); }, 60);
+});
+/* Profile menu */
+$("authUserBtn").addEventListener("click", function(e){
+  e.stopPropagation();
+  var menu = $("authMenu");
+  menu.hidden = !menu.hidden;
+  $("authUserBtn").setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+});
+document.addEventListener("click", function(e){
+  var menu = $("authMenu");
+  if(!menu.hidden && !$("authWrap").contains(e.target)){
+    menu.hidden = true;
+    $("authUserBtn").setAttribute("aria-expanded", "false");
+  }
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-auth-menu]"),
+  function(btn){
+    btn.addEventListener("click", function(){
+      $("authMenu").hidden = true;
+      $("authUserBtn").setAttribute("aria-expanded", "false");
+      var kind = btn.getAttribute("data-auth-menu");
+      if(kind === "logout"){ authLogout(); return; }
+      if(kind === "profile"){ authOpenProfile(); return; }
+      if(kind === "downloads"){
+        enterApp("download");
+        setTimeout(function(){
+          var recent = $("recent");
+          if(recent && recent.classList.contains("show")){
+            recent.open = true;
+            recent.scrollIntoView({behavior:"smooth", block:"center"});
+          } else toast(t("authNoDownloads"), 3500);
+        }, 350);
+        return;
+      }
+      if(kind === "calls"){
+        enterApp("call");
+        setTimeout(function(){
+          var hist = $("callHistory");
+          if(hist) hist.scrollIntoView({behavior:"smooth", block:"start"});
+        }, 350);
+      }
+    });
+  });
+/* Profile modal */
+function authRenderProfile(){
+  if(!authCurrent) return;
+  $("profileAvatar").textContent =
+    authInitial(authCurrent.name, authCurrent.email);
+  $("profileName").textContent = authCurrent.name;
+  $("profileEmail").textContent = authCurrent.email;
+  $("profileSince").textContent = authCurrent.createdAt
+    ? t("authMemberSince", {when:callHistoryWhen(authCurrent.createdAt)}) : "";
+  if(document.activeElement !== $("profileNameInput"))
+    $("profileNameInput").value = authCurrent.name;
+  var dl = $("profileDownloadList"); dl.innerHTML = "";
+  var mine = recentItems.filter(function(r){
+    return (r.owner || "guest") === authCurrent.email;
+  }).slice(0, 10);
+  if(!mine.length){
+    var empty = document.createElement("p");
+    empty.className = "profile-empty";
+    empty.textContent = t("authNoDownloads");
+    dl.appendChild(empty);
+  }
+  mine.forEach(function(r){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "profile-item";
+    b.textContent = platName(r.platform) + " · " + r.title;
+    var small = document.createElement("small");
+    small.textContent = r.url;
+    b.appendChild(small);
+    b.addEventListener("click", function(){
+      $("profileModal").classList.remove("show");
+      enterApp("download");
+      input.value = r.url; updateDetect(); search();
+    });
+    dl.appendChild(b);
+  });
+  var cl = $("profileCallList"); cl.innerHTML = "";
+  var calls = callHistoryLoad().filter(function(o){
+    return (o.owner || "guest") === authCurrent.email;
+  }).slice(0, 10);
+  if(!calls.length){
+    var empty2 = document.createElement("p");
+    empty2.className = "profile-empty";
+    empty2.textContent = t("authNoCalls");
+    cl.appendChild(empty2);
+  }
+  calls.forEach(function(o){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "profile-item";
+    b.textContent = o.label ||
+      (t("callHistoryUntitled") + " · …" + o.room.slice(-6));
+    var small = document.createElement("small");
+    small.textContent = t(o.mode === "audio" ? "callAudio" : "callVideo") +
+      (o.createdAt ? " · " + callHistoryWhen(o.createdAt) : "");
+    b.appendChild(small);
+    b.addEventListener("click", function(){
+      $("profileModal").classList.remove("show");
+      enterApp("call");
+      setTimeout(function(){
+        var hist = $("callHistory");
+        if(hist) hist.scrollIntoView({behavior:"smooth", block:"start"});
+      }, 350);
+    });
+    cl.appendChild(b);
+  });
+  var del = $("profileDelete");
+  var armed = Date.now() < authDeleteArmUntil;
+  del.classList.toggle("armed", armed);
+  del.textContent = t(armed ? "authDeleteConfirm" : "authDelete");
+}
+function authOpenProfile(){
+  if(!authCurrent){ authOpen(); return; }
+  authRenderProfile();
+  $("profileModal").classList.add("show");
+}
+$("profileClose").addEventListener("click", function(){
+  $("profileModal").classList.remove("show");
+});
+$("profileModal").addEventListener("click", function(e){
+  if(e.target === this) this.classList.remove("show");
+});
+$("profileNameSave").addEventListener("click", function(){
+  if(!authCurrent) return;
+  var name = $("profileNameInput").value.trim().slice(0, 40);
+  if(!name){ toast(t("authNameErr"), 3500); $("profileNameInput").focus(); return; }
+  authCurrent.name = name;
+  callSaveName(name);
+  ["callNameInput", "callJoinNameInput", "callStageNameInput"]
+    .forEach(function(id){ if($(id)) $(id).value = name; });
+  authRender();
+  authRenderProfile();
+  /* Persist the display name on the Clerk account so it follows
+     the user to any phone; the call name is already saved here. */
+  authClerkReady().then(function(clerk){
+    if(!clerk.user) return null;
+    var parts = name.split(/\s+/);
+    var meta = {};
+    var old = clerk.user.unsafeMetadata || {};
+    Object.keys(old).forEach(function(k){ meta[k] = old[k]; });
+    meta.displayName = name;
+    return clerk.user.update({firstName:parts[0],
+      lastName:parts.slice(1).join(" ") || undefined,
+      unsafeMetadata:meta});
+  }).then(function(){
+    toast(t("authNameSaved"), 3500);
+  }).catch(function(){
+    toast(t("authErrGeneric"), 3500);
+  });
+});
+$("profileGoDownloads").addEventListener("click", function(){
+  $("profileModal").classList.remove("show");
+  enterApp("download");
+});
+$("profileGoCalls").addEventListener("click", function(){
+  $("profileModal").classList.remove("show");
+  enterApp("call");
+});
+$("profileLogout").addEventListener("click", authLogout);
+$("profileDelete").addEventListener("click", function(){
+  if(!authCurrent) return;
+  if(Date.now() >= authDeleteArmUntil){
+    authDeleteArmUntil = Date.now() + 5000;
+    authRenderProfile();
+    setTimeout(function(){
+      if(Date.now() >= authDeleteArmUntil && authCurrent) authRenderProfile();
+    }, 5100);
+    return;
+  }
+  var email = authCurrent.email;
+  authDeleteArmUntil = 0;
+  authClerkReady().then(function(clerk){
+    if(!clerk.user) throw new Error("no_user");
+    return clerk.user.delete();
+  }).then(function(){
+    recentItems = recentItems.filter(function(r){
+      return (r.owner || "guest") !== email;
+    });
+    persistRecent();
+    callHistorySave(callHistoryLoad().filter(function(o){
+      return (o.owner || "guest") !== email;
+    }));
+    authCurrent = null;
+    $("profileModal").classList.remove("show");
+    authRender();
+    authRefreshHistories();
+    toast(t("authDeleted"), 4500);
+  }).catch(function(){
+    toast(t("authErrGeneric"), 3500);
+    if(authCurrent) authRenderProfile();
+  });
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Escape") return;
+  if($("authModal").classList.contains("show")) authCloseModal();
+  $("profileModal").classList.remove("show");
+  $("authMenu").hidden = true;
+});
+/* Restore the Clerk session (persists across visits/phones) and
+   drop the old device-only password accounts for good. */
+(function(){
+  try{
+    localStorage.removeItem("nexlink-accounts-v1");
+    localStorage.removeItem("nexlink-session-v1");
+  }catch(e){}
+  authRender();
+  authClerkReady().then(function(clerk){
+    if(typeof clerk.addListener === "function")
+      clerk.addListener(function(){ authSyncFromClerk(null); });
+    authSyncFromClerk(null);
+  }).catch(function(){
+    /* Clerk unreachable: guest mode keeps working, and opening
+       the login dialog retries the load. */
+  });
+})();
 
 /* Opening the page:
    - A call link in ANY form (?view=call&c=ID, old ?c=ID /
